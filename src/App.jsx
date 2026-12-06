@@ -1464,8 +1464,7 @@ export default function App() {
 
                 <p className="statement">
                   <StatementLine delay={1.65} reduce={reduce}>My work sits where product strategy,</StatementLine>
-                  <StatementLine delay={1.78} reduce={reduce}>craft and team health meet,</StatementLine>
-                  <StatementLine delay={1.91} reduce={reduce}>because they are one job, not three.</StatementLine>
+                  <StatementLine delay={1.78} reduce={reduce}>craft and team health meet.</StatementLine>
                 </p>
               </section>
 
