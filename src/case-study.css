@@ -1142,6 +1142,91 @@
   color: rgba(246, 244, 239, .58);
 }
 
+.native-design-section h2 {
+  max-width: none;
+}
+
+.native-design-feature,
+.native-design-card {
+  min-width: 0;
+  margin: 0;
+}
+
+.native-design-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-4);
+}
+
+.native-design-preview {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-2);
+  aspect-ratio: 1.72;
+  padding: var(--space-6);
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 1rem;
+  background: repeating-linear-gradient(
+    130deg,
+    #f3f0e9,
+    #f3f0e9 14px,
+    #ebe7df 14px,
+    #ebe7df 15px
+  );
+  text-align: center;
+}
+
+.native-design-preview::before {
+  position: absolute;
+  inset: .6rem;
+  border: 1px dashed rgba(26, 25, 23, .28);
+  border-radius: .65rem;
+  content: '';
+}
+
+.native-design-preview strong,
+.native-design-preview span {
+  position: relative;
+  max-width: 28rem;
+}
+
+.native-design-preview strong {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+}
+
+.native-design-preview span {
+  font-family: var(--font-sans);
+  font-size: .875rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.native-design-caption {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.native-design-caption b {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--copper);
+}
+
+.native-design-caption span {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
 .native-tool-lifts {
   margin-top: var(--space-5);
 }
@@ -1236,6 +1321,10 @@
     grid-template-columns: 1fr;
   }
 
+  .native-design-grid {
+    grid-template-columns: 1fr;
+  }
+
   .native-speed article {
     grid-template-columns: 5rem 1fr;
     align-items: center;
@@ -1250,6 +1339,11 @@
 @media (max-width: 420px) {
   .native-lift {
     grid-template-columns: 1fr 3.6rem;
+  }
+
+  .native-design-caption {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
   }
 
   .native-lift-track {
@@ -2064,6 +2158,10 @@
   border-left: 0;
   background: var(--copper);
   color: #fff;
+}
+
+.native-page .native-quote {
+  padding: var(--space-6);
 }
 
 .native-page .native-quote > span,

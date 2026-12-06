@@ -1051,6 +1051,39 @@ const NativeImageEditorCase = ({ onBack }) => {
           </blockquote>
         </motion.section>
 
+        <motion.section className="native-section native-design-section" {...reveal(0.75)}>
+          <h2>The designs, up close</h2>
+          <figure className="native-design-feature">
+            <div className="native-design-preview">
+              <strong>Web vs. native, side by side</strong>
+              <span>Demo from the Phase 1 launch email</span>
+            </div>
+            <figcaption className="native-design-caption">
+              <b>Speed</b>
+              <span>The same edit on the same device: the native editor loads and finishes long before the web version.</span>
+            </figcaption>
+          </figure>
+          <div className="native-design-grid">
+            {[
+              ['Native focused editor', 'Screenshot: Express Photo Editor SOT, mobile', 'Focused', 'One image, everyday tools in one row, no design-editor clutter.'],
+              ['Prompt bar variants', 'Screenshot: Prompt-based photo editing, “Option C”', 'Options', 'Variants for where the prompt bar, suggestions and tools sit together.'],
+              ['Suggestion pills', 'Screenshot: suggestion pills with S2 icons', 'Inspire', 'Ready-made prompts so nobody has to start from a blank box.'],
+              ['Logged-out flow', 'Screenshot: logged-out prompt flow', 'Sign-in', 'Keeping the photo and edits safe through sign-up and sign-in.'],
+            ].map(([previewTitle, previewDescription, title, text]) => (
+              <figure className="native-design-card" key={title}>
+                <div className="native-design-preview">
+                  <strong>{previewTitle}</strong>
+                  <span>{previewDescription}</span>
+                </div>
+                <figcaption className="native-design-caption">
+                  <b>{title}</b>
+                  <span>{text}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </motion.section>
+
         <motion.section className="native-section" {...reveal(0.8)}>
           <p className="native-kicker">Learnings and next steps</p>
           <h2>Keep the foundation reliable</h2>
