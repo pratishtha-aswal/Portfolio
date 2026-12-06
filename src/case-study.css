@@ -734,9 +734,7 @@
 
 .native-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(270px, .75fr);
-  gap: clamp(var(--space-8), 6vw, var(--space-16));
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .native-hero h1 {
@@ -794,195 +792,6 @@
 .native-meta b {
   color: rgba(246, 244, 239, .9);
   margin-right: .25rem;
-}
-
-.native-demo {
-  min-width: 0;
-}
-
-.native-mode {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-bottom: var(--space-4);
-}
-
-.native-mode button {
-  border: 1px solid rgba(246, 244, 239, .22);
-  border-radius: 999px;
-  padding: .4rem .72rem;
-  background: transparent;
-  color: rgba(246, 244, 239, .68);
-  font: 500 .65rem var(--font-sans);
-  cursor: pointer;
-}
-
-.native-mode button[aria-pressed="true"] {
-  background: var(--paper);
-  border-color: var(--paper);
-  color: var(--ink);
-}
-
-.native-phone {
-  width: min(292px, 100%);
-  margin: 0 auto;
-  padding: 9px;
-  border: 1px solid rgba(246, 244, 239, .2);
-  border-radius: 31px;
-  background: #101412;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, .35);
-}
-
-.native-screen {
-  min-height: 480px;
-  border-radius: 23px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  background: #1c2220;
-  color: #eef3f0;
-  font-family: var(--font-sans);
-}
-
-.native-topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 14px 13px 8px;
-  font-size: .7rem;
-}
-
-.native-topbar b {
-  font-size: .68rem;
-  font-weight: 500;
-}
-
-.native-export {
-  border-radius: 999px;
-  padding: 4px 10px;
-  background: #fff;
-  color: #111;
-  font-size: .64rem;
-  font-weight: 600;
-}
-
-.native-canvas {
-  flex: 1;
-  min-height: 205px;
-  display: grid;
-  place-items: center;
-  padding: 8px 14px 12px;
-}
-
-.native-canvas svg {
-  display: block;
-  width: 100%;
-  max-height: 250px;
-  border-radius: 9px;
-  transition: filter .35s ease;
-}
-
-.native-prompt-area {
-  padding-bottom: 4px;
-}
-
-.native-suggestions {
-  display: flex;
-  gap: 5px;
-  overflow-x: auto;
-  padding: 5px 9px 8px;
-  scrollbar-width: none;
-}
-
-.native-suggestions::-webkit-scrollbar {
-  display: none;
-}
-
-.native-suggestions button {
-  flex: 0 0 auto;
-  border: 0;
-  border-radius: 999px;
-  padding: 6px 9px;
-  background: #fff;
-  color: #171717;
-  font: 600 .59rem var(--font-sans);
-  cursor: pointer;
-}
-
-.native-suggestions button::first-letter {
-  color: #7b5cff;
-}
-
-.native-prompt-input {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 10px 8px;
-  padding: 6px 7px 6px 11px;
-  border-radius: 14px;
-  background: #2b3431;
-  color: rgba(238, 243, 240, .62);
-  font-size: .65rem;
-}
-
-.native-prompt-input span {
-  flex: 1;
-}
-
-.native-prompt-input button {
-  width: 26px;
-  height: 26px;
-  border: 0;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #7b5cff, #ff6fa8);
-  color: white;
-  font-size: .9rem;
-  cursor: pointer;
-}
-
-.native-toolrow {
-  display: flex;
-  justify-content: space-around;
-  padding: 8px 4px 12px;
-  border-top: 1px solid #2b3431;
-}
-
-.native-toolrow button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  border: 0;
-  padding: 3px 4px;
-  background: transparent;
-  color: #c9d3cf;
-  font: 500 .55rem var(--font-sans);
-  cursor: pointer;
-}
-
-.native-toolrow button i {
-  width: 19px;
-  height: 19px;
-  display: block;
-  border-radius: 6px;
-  background: #36413d;
-}
-
-.native-toolrow button.is-selected {
-  color: #fff;
-}
-
-.native-toolrow button.is-selected i {
-  background: var(--copper);
-}
-
-.native-demo-caption {
-  margin: var(--space-4) 0 0;
-  text-align: center;
-  font-family: var(--font-sans);
-  font-size: .72rem;
-  color: rgba(246, 244, 239, .48);
 }
 
 .native-section {
@@ -1302,10 +1111,6 @@
 }
 
 @media (max-width: 760px) {
-  .native-hero {
-    grid-template-columns: 1fr;
-  }
-
   .native-phases,
   .native-results,
   .native-decisions,
@@ -1898,7 +1703,6 @@
 .native-page .native-lede,
 .native-page .native-body,
 .native-page .native-meta span,
-.native-page .native-demo-caption,
 .native-page .native-phases p,
 .native-page .native-decisions p,
 .native-page .native-learnings p,
@@ -1926,17 +1730,6 @@
 .native-page .native-lift b,
 .native-page .native-timeline b {
   color: var(--ink);
-}
-
-.native-page .native-mode button {
-  border-color: rgba(26, 25, 23, .2);
-  color: var(--ink-soft);
-}
-
-.native-page .native-mode button[aria-pressed="true"] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
 }
 
 .native-page .native-quote,

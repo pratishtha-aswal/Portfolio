@@ -765,29 +765,12 @@ const CropV2Case = ({ onBack }) => {
 /* ─── Native Image Editor case study ────────────────────────── */
 const NativeImageEditorCase = ({ onBack }) => {
   const reduce = useReducedMotion()
-  const [mode, setMode] = useState('prompt')
-  const [effect, setEffect] = useState('')
-  const [selectedTool, setSelectedTool] = useState('')
 
   const reveal = (delay) => ({
     initial: { opacity: 0, y: 14 },
     animate: { opacity: 1, y: 0 },
     transition: { duration: reduce ? 0 : 0.7, ease: EASE, delay: reduce ? 0 : delay },
   })
-
-  const filters = {
-    enhance: 'saturate(1.25) contrast(1.08)',
-    adjust: 'brightness(1.12) contrast(1.05)',
-    filter: 'sepia(.45) saturate(1.2)',
-    golden: 'sepia(.35) saturate(1.5) hue-rotate(-12deg) brightness(1.05)',
-    moody: 'contrast(1.35) saturate(.75) brightness(.85)',
-    bw: 'grayscale(1) contrast(1.15)',
-  }
-
-  const applyEdit = (key, tool = '') => {
-    setEffect(filters[key] || '')
-    setSelectedTool(tool)
-  }
 
   const phases = [
     ['01', 'Make single-image editing simple', 'Move photo editing out of the multi-element design editor and into a native, focused editor with everyday tools front and centre.'],
@@ -824,73 +807,14 @@ const NativeImageEditorCase = ({ onBack }) => {
             <h1>Native Image Editor: one photo, one job</h1>
             <p className="native-lede">
               Most people who open Express to fix one photo want a good-looking image, quickly.
-              We built a focused editor around the outcome, not the toolbox — first native and fast,
-              then conversational, with every tool still one tap away.
+              We built a focused native editor around that need. After making it fast and simple,
+              we added prompt-based edits while keeping everyday tools within reach.
             </p>
             <div className="native-meta">
               <span><b>Role</b> Design manager, strategy and direction</span>
               <span><b>Team</b> Design team led hands-on execution</span>
               <span><b>Surface</b> Android native editor</span>
             </div>
-          </div>
-
-          <div className="native-demo">
-            <div className="native-mode" role="group" aria-label="Editor demo mode">
-              <button type="button" aria-pressed={mode === 'manual'} onClick={() => setMode('manual')}>Phase 1: tools</button>
-              <button type="button" aria-pressed={mode === 'prompt'} onClick={() => setMode('prompt')}>Phase 2: tools + prompt</button>
-            </div>
-            <div className="native-phone">
-              <div className="native-screen">
-                <div className="native-topbar"><span aria-hidden="true">←</span><b>Photo Editor</b><span className="native-export">Export</span></div>
-                <div className="native-canvas">
-                  <svg viewBox="0 0 300 380" role="img" aria-label="Illustration of a lake at sunset" style={{ filter: effect }}>
-                    <defs>
-                      <linearGradient id="native-sky" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0" stopColor="#3FA6C9" />
-                        <stop offset=".6" stopColor="#9FD6C8" />
-                        <stop offset="1" stopColor="#F7E4B0" />
-                      </linearGradient>
-                    </defs>
-                    <rect width="300" height="380" fill="url(#native-sky)" />
-                    <circle cx="205" cy="150" r="34" fill="#FFF4CF" />
-                    <path d="M0 220 L60 160 L110 205 L170 140 L240 210 L300 170 V260 H0Z" fill="#2F6B5E" />
-                    <rect y="250" width="300" height="130" fill="#4F9DB3" />
-                    <path d="M0 262 H300 M20 290 H140 M170 300 H290 M40 330 H200" stroke="#BDE3EC" strokeWidth="3" opacity=".6" />
-                    <path d="M90 300 l40 -8 l40 8 l-6 10 h-68z" fill="#C7623F" />
-                  </svg>
-                </div>
-                {mode === 'prompt' && (
-                  <div className="native-prompt-area">
-                    <div className="native-suggestions" aria-label="Suggested edits">
-                      <button type="button" onClick={() => applyEdit('golden')}>✦ Golden hour</button>
-                      <button type="button" onClick={() => applyEdit('moody')}>✦ Moody</button>
-                      <button type="button" onClick={() => applyEdit('bw')}>✦ Black &amp; white</button>
-                    </div>
-                    <div className="native-prompt-input"><span>Describe your edit</span><button type="button" aria-label="Apply golden hour edit" onClick={() => applyEdit('golden')}>↑</button></div>
-                  </div>
-                )}
-                <div className="native-toolrow" aria-label="Editing tools">
-                  {[
-                    ['enhance', 'Enhance'],
-                    ['crop', 'Crop'],
-                    ['adjust', 'Adjust'],
-                    ['filter', 'Filters'],
-                    ['erase', 'Erase'],
-                  ].map(([key, label]) => (
-                    <button
-                      type="button"
-                      className={selectedTool === key ? 'is-selected' : ''}
-                      aria-pressed={selectedTool === key}
-                      key={key}
-                      onClick={() => applyEdit(key, key)}
-                    >
-                      <i aria-hidden="true" />{label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-            <p className="native-demo-caption">Tap a tool or try a suggestion. Both paths stay open.</p>
           </div>
         </motion.header>
 
