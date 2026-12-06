@@ -270,7 +270,7 @@
   width: 100%;
   margin: 0 auto;
   display: grid;
-  gap: clamp(var(--space-12), 10vh, var(--space-20));
+  gap: var(--space-12);
 }
 
 .crop-hero {
@@ -414,7 +414,7 @@
 .crop-section {
   display: grid;
   gap: var(--space-5);
-  padding-top: var(--space-8);
+  padding-top: var(--space-12);
   border-top: 1px solid rgba(246, 244, 239, .14);
 }
 
@@ -493,6 +493,7 @@
 
 .crop-insight {
   padding: var(--space-10);
+  padding-top: var(--space-12);
   border: 1px solid rgba(246, 244, 239, .14);
   background: rgba(246, 244, 239, .025);
 }
@@ -699,6 +700,7 @@
 
   .crop-insight {
     padding: var(--space-7);
+    padding-top: var(--space-12);
   }
 
   .crop-instruction {
@@ -1787,6 +1789,22 @@
   color: var(--copper);
 }
 
+.crop-page .crop-insight {
+  border-color: var(--copper);
+  background: var(--copper);
+  color: #fff;
+}
+
+.crop-page .crop-insight .crop-kicker,
+.crop-page .crop-insight .crop-body {
+  color: #fff;
+}
+
+.crop-page .crop-insight h2 {
+  max-width: none;
+  white-space: nowrap;
+}
+
 .native-page .native-lede,
 .native-page .native-body,
 .native-page .native-meta span,
@@ -1961,6 +1979,18 @@
 .native-page .deck-return:hover,
 .expressive-page .deck-return:hover {
   color: var(--ink);
+}
+
+@media (max-width: 620px) {
+  .crop-page .crop-insight h2 {
+    white-space: normal;
+  }
+}
+
+.crop-page h3,
+.crop-page .crop-design figcaption b {
+  font-family: var(--font-sans);
+  font-weight: 600;
 }
 
 .crop-page .crop-section h2 {
