@@ -431,27 +431,25 @@
 .crop-feedback-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-4);
+  column-gap: var(--space-8);
+  row-gap: var(--space-10);
 }
 
-.crop-feedback-card {
+.crop-feedback-item {
   display: grid;
   align-content: start;
   gap: var(--space-3);
   min-width: 0;
-  padding: var(--space-5);
-  border: 1px solid var(--hairline);
-  background: #fff;
 }
 
-.crop-feedback-card h3 {
+.crop-feedback-item h3 {
   font-family: var(--font-serif);
   font-size: 1.05rem;
   font-weight: 400;
   line-height: 1.2;
 }
 
-.crop-feedback-card p {
+.crop-feedback-item p {
   font-size: .84rem;
   line-height: 1.65;
 }
