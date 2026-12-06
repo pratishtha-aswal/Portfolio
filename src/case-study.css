@@ -2219,7 +2219,7 @@
 
 .native-page .native-band--one .native-speed article {
   align-items: start;
-  gap: var(--space-1);
+  gap: 2px;
   padding: 0;
   border: 0;
 }
