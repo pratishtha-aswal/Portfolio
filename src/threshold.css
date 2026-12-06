@@ -12,6 +12,55 @@
   overflow-y: auto;
 }
 
+.top-nav {
+  position: fixed;
+  z-index: 40;
+  top: clamp(1.25rem, 3vh, 2rem);
+  right: clamp(1.5rem, 5vw, 4rem);
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  padding: 0.55rem 0.85rem 0.1rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-box);
+  background: var(--paper);
+  box-shadow: 0 4px 14px rgba(26, 25, 23, 0.08);
+  color: var(--ink);
+}
+
+.top-nav--dark {
+  border-color: rgba(246, 244, 239, 0.14);
+  background: var(--ink);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  color: var(--paper);
+}
+
+.top-nav button {
+  border: 0;
+  padding: 0 0 0.45rem;
+  background: none;
+  color: inherit;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  opacity: 0.72;
+  transition: opacity 0.25s var(--ease-out-soft);
+}
+
+.top-nav button:hover,
+.top-nav button:focus-visible,
+.top-nav button[aria-current='page'] {
+  opacity: 1;
+}
+
+@media (max-width: 600px) {
+  .top-nav {
+    right: var(--space-4);
+    gap: var(--space-4);
+  }
+}
+
 /* ——— Composition: one column, centred, quiet ——— */
 .threshold {
   min-height: 100dvh;
@@ -238,6 +287,10 @@
   border-bottom-color: rgba(26, 25, 23, 0.45);
 }
 
+.gate-input:hover {
+  border-bottom-color: var(--copper);
+}
+
 /* The copper sentinel — appears only here, only on focus */
 .gate-dot {
   width: 5px;
@@ -331,7 +384,7 @@
   color: var(--ink-soft);
 }
 
-/* The Resume footer link — quiet, hairline draws beneath on hover */
+/* The Resume footer link */
 .foot-resume {
   appearance: none;
   background: none;
@@ -355,8 +408,8 @@
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 1px;
-  background: var(--ink);
+  height: 3px;
+  background: var(--copper);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 0.35s var(--ease-out-soft);
@@ -366,7 +419,7 @@
   color: var(--ink);
 }
 
-.foot-resume:hover::after {
+.foot-resume:is(:hover, :focus-visible)::after {
   transform: scaleX(1);
 }
 
@@ -378,8 +431,8 @@
   position: fixed;
   inset: 0;
   z-index: 20;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
   display: grid;
   grid-template-rows: 1fr auto;
   padding: clamp(2rem, 5vw, 4rem);
@@ -395,23 +448,16 @@
   gap: 2.5rem;
 }
 
-.deck-name {
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  font-style: italic;
-  color: rgba(246, 244, 239, 0.65);
-}
-
 .deck-center {
   display: grid;
   gap: 2.5rem;
 }
 
-/* ——— Case studies index — the dark room, blank pattern ——— */
+/* ——— Case studies index ——— */
 
 .case-index {
   display: grid;
-  border-top: 1px solid rgba(246, 244, 239, 0.14);
+  border-top: 1px solid var(--hairline);
 }
 
 .case-row {
@@ -419,47 +465,65 @@
   align-items: baseline;
   gap: 1.5rem;
   padding: 1.6rem 0;
-  border-bottom: 1px solid rgba(246, 244, 239, 0.14);
+  border-bottom: 1px solid var(--hairline);
   min-height: 72px;
+}
+
+.case-row--filled {
+  appearance: none;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  transition: background-color 0.25s ease;
+}
+
+.case-row--filled:hover,
+.case-row--filled:focus-visible {
+  background: rgba(196, 87, 46, 0.045);
+}
+
+.case-row--filled:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 3px;
 }
 
 .case-numeral {
   font-family: var(--font-serif);
   font-size: 0.85rem;
   letter-spacing: 0.08em;
-  color: rgba(246, 244, 239, 0.4);
+  color: var(--copper);
   min-width: 2ch;
+  transition: transform 0.3s var(--ease-out-soft);
 }
 
 .case-title {
   font-family: var(--font-serif);
   font-size: 1.35rem;
   line-height: 1.15;
-  color: rgba(246, 244, 239, 0.9);
+  color: var(--ink);
+  transition: color 0.3s ease, transform 0.3s var(--ease-out-soft);
 }
 
-.case-title--link {
-  appearance: none;
-  background: none;
-  border: none;
-  padding: 0;
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  line-height: 1.15;
-  text-align: left;
-  color: rgba(246, 244, 239, 0.9);
-  cursor: pointer;
-  transition: color 0.3s ease;
+.case-row--filled:hover .case-title,
+.case-row--filled:focus-visible .case-title {
+  color: var(--copper);
 }
 
-.case-title--link:hover {
-  color: var(--paper);
+.case-row--filled:hover .case-numeral,
+.case-row--filled:focus-visible .case-numeral,
+.case-row--filled:hover .case-title,
+.case-row--filled:focus-visible .case-title {
+  transform: translateX(var(--space-3));
 }
 
 .case-title--empty {
   flex: 1;
   height: 1em;
-  border-bottom: 1px solid rgba(246, 244, 239, 0.12);
+  border-bottom: 1px solid var(--hairline);
   max-width: 220px;
 }
 
@@ -467,7 +531,13 @@
   margin-left: auto;
   font-family: var(--font-sans);
   font-size: 1rem;
-  color: rgba(246, 244, 239, 0.35);
+  color: var(--ink-soft);
+  transition: color 0.3s ease;
+}
+
+.case-row--filled:hover .case-chevron,
+.case-row--filled:focus-visible .case-chevron {
+  color: var(--copper);
 }
 
 .deck-title {
@@ -500,6 +570,19 @@
   color: rgba(246, 244, 239, 0.5);
 }
 
+.deck:not(.deck--case) .deck-return {
+  color: var(--ink-soft);
+}
+
+.deck:not(.deck--case) .deck-return:hover {
+  color: var(--ink);
+}
+
+.deck:not(.deck--case) .foot--deck {
+  border-top-color: var(--hairline);
+  color: var(--ink-soft);
+}
+
 /* ——— Reduced motion: everything instant, silent ——— */
 @media (prefers-reduced-motion: reduce) {
   .gate-row--error .gate-input {
@@ -509,7 +592,9 @@
   .gate-dot,
   .gate-enter,
   .foot-resume,
-  .foot-resume::after {
+  .foot-resume::after,
+  .case-numeral,
+  .case-title {
     transition: none;
   }
 }
@@ -518,6 +603,8 @@
   display: block;
   padding: 0;
   overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .deck--case .hairline {

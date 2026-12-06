@@ -5,6 +5,7 @@
   --ink-soft: #6b675f;
   --hairline: rgba(26, 25, 23, 0.14);
   --copper: #c4572e;
+  --radius-box: 4px;
 
   /* Type */
   --font-serif: 'Didot', 'Didot Title', Georgia, 'Times New Roman', serif;
@@ -86,6 +87,68 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   overflow: hidden;
+}
+
+.custom-cursor {
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--copper);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: opacity 120ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site,
+  .site *,
+  .top-nav,
+  .top-nav * {
+    cursor: none !important;
+  }
+}
+
+.site a:not(.scroll-cue):not(.resume-link),
+.site button:not(.foot-resume),
+.top-nav button {
+  position: relative;
+}
+
+.site a:not(.resume-link)::after,
+.site button:not(.foot-resume)::after,
+.top-nav button::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--copper);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease-out-soft);
+  pointer-events: none;
+}
+
+.site a:not(.resume-link):not(.scroll-cue):hover::after,
+.site a:not(.resume-link):focus-visible::after,
+.site button:not(.foot-resume):hover::after,
+.site button:not(.foot-resume):focus-visible::after,
+.top-nav button:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site a::after,
+  .site button::after,
+  .top-nav button::after {
+    transition: none;
+  }
 }
 
 ::selection {

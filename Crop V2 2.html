@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crop V2: a design case study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F8FA; --card:#FFFFFF; --ink:#12151C; --soft:#555E6D; --line:#DCE0E7;
+  --violet:#3A34E8; --violet-wash:#ECECFD; --sun:#FFE08A; --peach:#FFC7B0; --mint:#BFEBD5; --sky:#CFE2FF;
+  --dim:rgba(28,22,48,.58); --win:#12805C;
+  color-scheme:light;
+}
+
+
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Futura,"Futura PT",Jost,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.62;overflow-x:hidden;font-variant-numeric:lining-nums;font-feature-settings:"lnum"}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.15;margin:0;letter-spacing:-.005em}
+h2{font-size:clamp(1.9rem,4.2vw,2.8rem);margin-bottom:1.2rem;max-width:20ch}
+h3{font-size:1.4rem;margin-bottom:.4rem}
+p{margin:0 0 1rem}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1.5rem}
+.prose{max-width:38rem}
+.soft{color:var(--soft)}
+.hand{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;color:var(--violet);font-size:1.15rem;line-height:1.3}
+section{padding:5rem 0;position:relative}
+a{color:var(--violet)}
+:focus-visible{outline:2.5px solid var(--violet);outline-offset:3px}
+
+/* ---------- Hero ---------- */
+.hero{padding:4rem 0 3rem}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:3.5rem;align-items:center}
+@media (max-width:880px){.hero-grid{grid-template-columns:1fr;gap:2.5rem}}
+.hero h1{font-size:clamp(2.6rem,6.4vw,4.6rem);font-weight:700;max-width:12ch}
+.hero .lede{font-size:clamp(1.12rem,2vw,1.3rem);margin-top:1.4rem;max-width:34rem}
+.who{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem;font-size:.92rem}
+.pill b{font-weight:600}
+
+.playground{position:relative}
+.photo{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(50,30,120,.45);transform:rotate(-1.5deg);touch-action:none;user-select:none;-webkit-user-select:none;background:#FFC9A8}
+.photo svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.crop{position:absolute;box-shadow:0 0 0 2000px var(--dim);outline:2px solid #fff;cursor:move}
+.crop .thirds{position:absolute;inset:0;opacity:0;transition:opacity .2s;pointer-events:none;
+  background:linear-gradient(to right,transparent 33%,rgba(255,255,255,.7) 33%,rgba(255,255,255,.7) calc(33% + 1px),transparent calc(33% + 1px),transparent 66%,rgba(255,255,255,.7) 66%,rgba(255,255,255,.7) calc(66% + 1px),transparent calc(66% + 1px)),
+  linear-gradient(to bottom,transparent 33%,rgba(255,255,255,.7) 33%,rgba(255,255,255,.7) calc(33% + 1px),transparent calc(33% + 1px),transparent 66%,rgba(255,255,255,.7) 66%,rgba(255,255,255,.7) calc(66% + 1px),transparent calc(66% + 1px))}
+.crop.active .thirds{opacity:1}
+.hd{position:absolute;width:30px;height:30px;touch-action:none}
+.hd::after{content:"";position:absolute;background:#fff;border-radius:3px}
+.hd.c::after{width:20px;height:20px;background:none;border:5px solid #fff;border-radius:4px}
+.hd.nw{left:-9px;top:-9px;cursor:nwse-resize}.hd.nw::after{left:4px;top:4px;border-right:0;border-bottom:0}
+.hd.ne{right:-9px;top:-9px;cursor:nesw-resize}.hd.ne::after{right:4px;top:4px;border-left:0;border-bottom:0}
+.hd.sw{left:-9px;bottom:-9px;cursor:nesw-resize}.hd.sw::after{left:4px;bottom:4px;border-right:0;border-top:0}
+.hd.se{right:-9px;bottom:-9px;cursor:nwse-resize}.hd.se::after{right:4px;bottom:4px;border-left:0;border-top:0}
+.hd.n,.hd.s{left:50%;margin-left:-15px;cursor:ns-resize}.hd.n{top:-15px}.hd.s{bottom:-15px}
+.hd.n::after,.hd.s::after{width:24px;height:5px;left:3px;top:12px}
+.hd.w,.hd.e{top:50%;margin-top:-15px;cursor:ew-resize}.hd.w{left:-15px}.hd.e{right:-15px}
+.hd.w::after,.hd.e::after{width:5px;height:24px;left:12px;top:3px}
+.try{position:absolute;right:-.5rem;bottom:-3.2rem;transform:rotate(-3deg);text-align:right}
+.try svg{display:inline-block;vertical-align:middle;margin-right:.3rem}
+@media (max-width:880px){.try{position:static;transform:rotate(-2deg);margin-top:1.4rem;text-align:left}}
+
+/* ---------- Stickies ---------- */
+.notes{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2.5rem;align-items:flex-start}
+.sticky{flex:1 1 16rem;max-width:21rem;padding:1.4rem 1.3rem 1.2rem;border-radius:4px 4px 18px 4px;box-shadow:0 14px 24px -16px rgba(40,20,80,.5)}
+.sticky:nth-child(1){background:var(--sun);transform:rotate(-2.2deg)}
+.sticky:nth-child(2){background:var(--peach);transform:rotate(1.6deg) translateY(1.4rem)}
+.sticky:nth-child(3){background:var(--mint);transform:rotate(-.8deg) translateY(.4rem)}
+.sticky:nth-child(4){background:var(--sky);transform:rotate(2deg) translateY(1rem)}
+.sticky q{display:block;font-family:"Playfair Display",serif;font-size:1.28rem;line-height:1.28;quotes:"\201C" "\201D"}
+.sticky small{display:block;margin-top:.8rem;font-size:.85rem;opacity:.8}
+
+/* ---------- Themes as scribbled list ---------- */
+.scribbles{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2.2rem 2.5rem;margin-top:2.2rem}
+.scribble h3{font-size:1.25rem;position:relative;display:inline-block;margin-bottom:.5rem}
+.scribble h3 svg{position:absolute;left:-6px;right:-6px;bottom:-8px;width:calc(100% + 12px);height:12px;overflow:visible}
+.scribble h3 svg path{fill:none;stroke:var(--violet);stroke-width:3;stroke-linecap:round;opacity:.55}
+.scribble p{color:var(--soft);font-size:.98rem;margin:0}
+
+/* ---------- Insight band ---------- */
+.band{background:var(--violet-wash);color:var(--ink);border-radius:48px 48px 120px 48px;margin:0 1rem;padding:4.5rem 0}
+.band h2{color:var(--ink)}
+.band .prose p{color:var(--ink)}
+.band .hand{color:var(--violet)}
+
+
+
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2.5rem}
+@media (max-width:700px){.compare{grid-template-columns:1fr}}
+.compare figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:1.2rem}
+.compare svg{width:100%;height:auto;display:block}
+.compare figcaption{margin-top:.8rem;font-size:.98rem;color:var(--soft)}
+.compare .hand{font-size:1.2rem;display:block;margin-bottom:.2rem}
+
+/* ---------- Screens board ---------- */
+.board{display:grid;grid-template-columns:repeat(12,1fr);gap:2rem 1.6rem;margin-top:3rem}
+.shot{grid-column:span 6;margin:0}
+.shot.wide{grid-column:span 12}
+.shot.tilt-l .frame{transform:rotate(-1.2deg)}
+.shot.tilt-r .frame{transform:rotate(1.1deg)}
+@media (max-width:760px){.shot,.shot.wide{grid-column:span 12}}
+.frame{background:var(--card);border-radius:20px;padding:.7rem;box-shadow:0 24px 40px -28px rgba(40,20,90,.55);border:1px solid var(--line)}
+.frame img{display:block;width:100%;height:auto;border-radius:14px}
+.slot{aspect-ratio:16/9;border-radius:14px;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;padding:1.5rem;background:repeating-linear-gradient(-45deg,transparent 0 14px,var(--violet-wash) 14px 15px)}
+.slot span{font-size:.9rem;color:var(--soft);max-width:26ch}
+.slot b{display:block;font-family:"Playfair Display",serif;font-size:1.15rem;color:var(--ink);margin-bottom:.3rem}
+.shot figcaption{display:flex;gap:1rem;align-items:baseline;margin-top:1rem;padding:0 .4rem}
+.shot figcaption .hand{flex:0 0 auto;font-size:1.15rem}
+.shot figcaption p{margin:0;font-size:.97rem;color:var(--soft)}
+
+/* ---------- Principles ---------- */
+.principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem;margin-top:2.5rem}
+@media (max-width:760px){.principles{grid-template-columns:1fr}}
+.principle{background:var(--card);border-radius:28px;padding:1.8rem 1.7rem;border:1px solid var(--line)}
+.principle:nth-child(1){border-radius:28px 28px 28px 80px}
+.principle:nth-child(2){border-radius:80px 28px 28px 28px}
+.principle:nth-child(3){border-radius:28px 80px 28px 28px}
+.principle:nth-child(4){border-radius:28px 28px 80px 28px}
+.principle .blob{width:44px;height:44px;border-radius:46% 54% 38% 62%/52% 40% 60% 48%;margin-bottom:1rem}
+.principle:nth-child(1) .blob{background:var(--sun)}
+.principle:nth-child(2) .blob{background:var(--peach)}
+.principle:nth-child(3) .blob{background:var(--mint)}
+.principle:nth-child(4) .blob{background:var(--sky)}
+.principle ul{margin:.9rem 0 0;padding:0;list-style:none}
+.principle li{padding:.45rem 0 .45rem 1.3rem;position:relative;font-size:.98rem}
+.principle li::before{content:"";position:absolute;left:0;top:.95rem;width:8px;height:8px;border-radius:50%;background:var(--violet)}
+.principle li b{font-weight:600}
+.principle .fixes{margin-top:.9rem;font-size:1.05rem}
+
+/* ---------- Results ---------- */
+.results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;margin-top:2.5rem}
+@media (max-width:720px){.results-grid{grid-template-columns:1fr}}
+.metric{position:relative;padding:2.4rem 2rem 2rem;background:var(--card);border-radius:60% 40% 48% 52%/22% 26% 20% 24%;border:1px solid var(--line)}
+.metric .num{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(4rem,10vw,6.2rem);line-height:1;color:var(--win);letter-spacing:-.03em}
+.metric .label{font-family:"Playfair Display",serif;font-size:1.4rem;margin:.5rem 0 .3rem}
+.metric p{color:var(--soft);font-size:.97rem}
+.bars{display:grid;gap:.55rem;margin-top:1rem}
+.bar{display:grid;grid-template-columns:4.8rem 1fr 3.4rem;gap:.7rem;align-items:center;font-size:.9rem}
+.bar .t{height:14px;border-radius:999px;background:var(--violet-wash);position:relative;overflow:hidden}
+.bar .f{position:absolute;inset:0 auto 0 0;border-radius:999px;background:var(--soft);opacity:.45}
+.bar.v2 .f{background:var(--violet);opacity:1}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums}
+.setup{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+.aside{margin-top:2.4rem;max-width:40rem;transform:rotate(-1deg)}
+
+/* ---------- Journey ---------- */
+.journey{position:relative;margin-top:2.5rem}
+.journey svg.path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.journey svg.path path{fill:none;stroke:var(--violet);stroke-width:2.5;stroke-dasharray:2 9;stroke-linecap:round;opacity:.6}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1rem;position:relative}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1rem .9rem;font-size:.92rem}
+.steps li:nth-child(odd){margin-top:2.5rem}
+.steps .when{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:1.1rem;color:var(--violet);display:block;line-height:1.1}
+@media (max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:nth-child(odd){margin-top:0}.journey svg.path{display:none}}
+
+.closing{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:3rem}
+@media (max-width:820px){.closing{grid-template-columns:1fr}}
+.lesson{margin-bottom:1.6rem}
+.lesson h3{font-size:1.3rem}
+.team{background:var(--card);border-radius:32px 32px 32px 90px;padding:1.8rem;border:1px solid var(--line)}
+.team dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.55rem 1.2rem;font-size:.95rem}
+.team dt{color:var(--soft)}
+.team dd{margin:0}
+footer{padding:3rem 0 4rem;text-align:center}
+footer .hand{font-size:1.2rem}
+
+/* ---------- Leadership ---------- */
+.northstar{background:var(--card);border:1px solid var(--line);border-radius:32px 32px 32px 90px;padding:2rem 2rem 1.8rem;margin-top:2rem;max-width:44rem}
+.northstar q{display:block;font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.15;quotes:"\201C" "\201D"}
+.northstar .hand{display:block;margin-bottom:.6rem}
+.lead-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;margin-top:2.5rem}
+@media (max-width:760px){.lead-grid{grid-template-columns:1fr}}
+.lead-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:1.5rem 1.5rem 1.3rem}
+.lead-card h3{font-size:1.2rem}
+.lead-card p{margin:0;color:var(--soft);font-size:.98rem}
+.team-credit{margin-top:2rem;background:var(--violet-wash);border-radius:24px;padding:1.4rem 1.6rem;max-width:44rem}
+.team-credit p{margin:0}
+
+.site{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem 1rem;flex-wrap:wrap;max-width:70rem;margin:0 auto;padding:1.4rem 1.5rem 0;font-size:1rem}
+.site a{color:var(--soft);text-decoration:none}
+.site a:hover{color:var(--ink);text-decoration:underline}
+.site .name{color:var(--ink);font-weight:600}
+.site nav{display:flex;gap:1.4rem;flex-wrap:wrap}
+.site a[aria-current="page"]{color:var(--ink);font-weight:600}
+.next{display:flex;justify-content:center;gap:.6rem 2rem;flex-wrap:wrap;margin:1.2rem 0 0;font-size:1rem}
+.next a{color:var(--violet)}
+/* ---------- Formal refinements ---------- */
+.pill{border-radius:4px}
+.sticky{border-radius:6px;box-shadow:none;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--violet)}
+.sticky:nth-child(n){background:var(--card);transform:none}
+.sticky q{font-size:1.12rem;line-height:1.4}
+.aside{transform:none}
+.shot.tilt-l .frame,.shot.tilt-r .frame{transform:none}
+.frame{border-radius:8px;box-shadow:0 1px 3px rgba(18,21,28,.1)}
+.frame img,.slot{border-radius:4px}
+.metric{border-radius:8px}
+.band{border-radius:12px;margin:0 1.5rem}
+.team{border-radius:8px}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);max-width:18ch;line-height:1.15}
+.photo{transform:none;border-radius:8px;box-shadow:0 1px 3px rgba(18,21,28,.12)}
+.try{transform:none}
+.scribble h3 svg{display:none}
+.scribble{border-top:1px solid var(--line);padding-top:1rem}
+.principle:nth-child(n){border-radius:8px}
+.principle .blob{display:none}
+.compare figure{border-radius:8px}
+.steps li{border-radius:8px}
+.steps li:nth-child(odd){margin-top:0}
+.journey svg.path{display:none}
+.closing{grid-template-columns:minmax(0,46rem)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="site"><a class="name" href="https://claude.ai/artifact/JE8uWMUxPMuirbe8xokmWu" target="_blank" rel="noopener">Pratishtha Aswal</a><nav aria-label="Portfolio"><a href="https://claude.ai/artifact/JE8uWMUxPMuirbe8xokmWu" target="_blank" rel="noopener">Portfolio</a><a href="#" aria-current="page">Crop V2</a><a href="https://claude.ai/artifact/SyVV2gfjzyt8Qbh8VWXu2H" target="_blank" rel="noopener">Native Image Editor</a><a href="https://claude.ai/artifact/YL8dPJsDtTyR45uyegYALC" target="_blank" rel="noopener">Expressive text</a></nav></div>
+
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Crop V2: the frame is the control</h1>
+      <p class="lede">Crop is one of the most-used edits in Adobe Express, and in the multi-element editor it worked against people at every step. We rebuilt it around a single rule: the frame stays put, and the photo moves beneath it. More crops became finished exports, and more people came back.</p>
+      <div class="who">
+        <span class="pill"><b>My role</b> Design manager, Imaging: direction and strategy</span>
+        <span class="pill"><b>Hands-on design</b> The design team</span>
+        <span class="pill"><b>Surfaces</b> Express editor, desktop and mobile</span>
+        <span class="pill"><b>When</b> March to October 2026</span>
+      </div>
+    </div>
+    <div class="playground">
+      <div class="photo" id="photo">
+        <svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7D5CFF"/><stop offset=".55" stop-color="#FF9FB2"/><stop offset="1" stop-color="#FFD39A"/></linearGradient>
+          </defs>
+          <rect width="400" height="300" fill="url(#sky)"/>
+          <circle cx="262" cy="150" r="44" fill="#FFF1C9"/>
+          <path d="M0 210 C60 170 110 175 160 200 S260 160 320 185 S380 200 400 190 V300 H0Z" fill="#6B3FA8"/>
+          <path d="M0 240 C70 215 130 230 190 245 S300 220 400 238 V300 H0Z" fill="#3E2470"/>
+          <path d="M0 268 C90 255 170 262 250 272 S350 262 400 266 V300 H0Z" fill="#24143F"/>
+          <g fill="#24143F"><path d="M88 262 l8 -38 l8 38z"/><path d="M104 266 l6 -28 l6 28z"/><path d="M318 264 l9 -44 l9 44z"/></g>
+        </svg>
+        <div class="crop" id="crop" tabindex="0" role="group" aria-label="Crop frame. Use arrow keys to move it, shift plus arrow keys to resize.">
+          <span class="thirds"></span>
+          <span class="hd c nw" data-h="nw"></span><span class="hd c ne" data-h="ne"></span>
+          <span class="hd c sw" data-h="sw"></span><span class="hd c se" data-h="se"></span>
+          <span class="hd n" data-h="n"></span><span class="hd s" data-h="s"></span>
+          <span class="hd w" data-h="w"></span><span class="hd e" data-h="e"></span>
+        </div>
+      </div>
+      <p class="hand try">Try it: drag a handle.<br>The frame can’t leave the photo.</p>
+    </div>
+  </div>
+</header>
+
+<section id="leadership">
+  <div class="wrap">
+    <h2>Direction, and who delivered it</h2>
+    <div class="prose">
+      <p>I led Crop V2 as design manager. The design team did most of the hands-on work. My job was to keep everyone aimed at one idea.</p>
+    </div>
+    <div class="northstar">
+      <span class="hand">Our north star</span>
+      <q>Help people who aren’t experts get professional-quality results without having to learn professional tools.</q>
+    </div>
+    <div class="lead-grid">
+      <div class="lead-card"><h3>I made the problem legible</h3><p>Crop complaints were scattered across research, testers, partner teams and a bug closed as “working as designed.” I gathered them onto one board and asked one question: does crop behave the way people expect from a photo editor?</p></div>
+      <div class="lead-card"><h3>I tested every call against the north star</h3><p>Anchoring the frame and moving the photo passes that test: it removes a skill people should never have needed.</p></div>
+      <div class="lead-card"><h3>I turned fixes into principles</h3><p>Four principles gave ten interaction changes a shared logic. The team could make calls without waiting for me, and the work now travels to other surfaces.</p></div>
+      <div class="lead-card"><h3>I made the bet testable</h3><p>I worked with product to turn a design conviction into an experiment, with export rate as the main measure, and signed off on the build alongside our PM before the A/B test went live.</p></div>
+    </div>
+    <div class="team-credit">
+      <p><b>The craft belongs to the team.</b> The design team owned the execution: interaction details, edge cases, and the desktop and mobile designs that went to build. The screens below are their work.</p>
+    </div>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="wrap">
+    <h2>Crop was broken. The bug report disagreed.</h2>
+    <div class="prose">
+      <p>The complaints came from everywhere: research sessions, internal testers, partner teams and the feedback channel. The January 2026 cross-team research share-out named crop a major pain point. One partner team filed it as a bug, and it was closed as “working as designed.” Both things were true. The controls did what they were built to do. They did not do what people expected crop to do.</p>
+      <p>Before designing anything, I pulled every crop signal I could find onto one board, so the team could plan against evidence instead of assumptions.</p>
+    </div>
+    <div class="notes">
+      <div class="sticky"><q>I can't figure out where I can edit it from here.</q><small>Research participant, desktop</small></div>
+      <div class="sticky"><q>To crop, I have to get out of it, then jump through hoops to find the crop option.</q><small>User feedback, escalated to Imaging</small></div>
+      <div class="sticky"><q>I want to be able to see it fully, what it's going to look like as a viewer.</q><small>Research participant, mobile</small></div>
+      <div class="sticky"><q>Having two separate frames creates confusion about which frame to interact with.</q><small>Our own audit of the mobile editor</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="themes">
+  <div class="wrap">
+    <h2>Five patterns in the feedback</h2>
+    <div class="scribbles">
+      <div class="scribble"><h3>The wrong mental model<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C25 2 50 11 98 5"/></svg></h3><p>People arrived with photo-editing expectations. The editor treated crop as a layout operation, so it behaved unpredictably.</p></div>
+      <div class="scribble"><h3>Hard to find<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C30 10 60 2 98 7"/></svg></h3><p>No visible label, and some people had to pick a format size before they could crop at all.</p></div>
+      <div class="scribble"><h3>Too many frames<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 C20 3 70 10 98 4"/></svg></h3><p>The image and the crop frame moved independently, so nobody could tell what a drag would move. Only corners responded; edges didn’t.</p></div>
+      <div class="scribble"><h3>Lost handles on mobile<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C35 11 55 1 98 8"/></svg></h3><p>When an image hung off the canvas, its handles went with it, and the rotate icon disappeared.</p></div>
+      <div class="scribble"><h3>Noise and jumps<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C40 2 60 10 98 6"/></svg></h3><p>Unexpected zooms, images that shifted on the first drag, and a crowded canvas during a precise edit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="insight" class="band">
+  <div class="wrap">
+    <p class="hand">Key insight</p>
+    <h2>Anchor the frame. Move the photo.</h2>
+    <div class="prose">
+      <p>The single-image photo editor had already solved most of this. The hard case was cropping in context, where the image is one element among many and can sit half off the canvas.</p>
+      <p>Handles pinned to the image meant every control depended on whether the image happened to be fully visible. So we flipped the model. The crop frame stays anchored and on screen. You drag, pinch and twist the image beneath it, as people already do in Instagram and Photoshop on mobile.</p>
+    </div>
+    <div class="compare">
+      <figure>
+        <svg viewBox="0 0 320 210" role="img" aria-labelledby="b1"><title id="b1">Before: handles sit on the image and fall off-screen when the image extends past the viewport.</title>
+          <rect x="34" y="28" width="210" height="150" rx="10" fill="rgba(58,52,232,.10)"/>
+          <rect x="130" y="58" width="176" height="124" rx="8" fill="#FFC7B0" opacity=".85"/>
+          <g fill="#3A34E8"><circle cx="130" cy="58" r="7"/><circle cx="130" cy="182" r="7"/></g>
+          <g fill="none" stroke="#3A34E8" stroke-width="2" stroke-dasharray="3 4"><circle cx="306" cy="58" r="7"/><circle cx="306" cy="182" r="7"/></g>
+          <path d="M268 6 V204" stroke="#3A34E8" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="210" y="20" fill="#3A34E8" font-family="Playfair Display,Georgia,serif" font-style="italic" font-size="14" font-weight="500">screen edge</text>
+        </svg>
+        <figcaption><span class="hand">Before</span>Handles belong to the image. Push it past the edge and the controls leave with it.</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 320 210" role="img" aria-labelledby="a1"><title id="a1">After: the crop frame stays inside the screen with handles on every side while the image moves underneath.</title>
+          <rect x="34" y="28" width="210" height="150" rx="10" fill="rgba(58,52,232,.10)"/>
+          <rect x="66" y="38" width="216" height="160" rx="8" fill="#FFC7B0" opacity=".35"/>
+          <rect x="88" y="56" width="140" height="104" rx="4" fill="#FFC7B0"/>
+          <rect x="88" y="56" width="140" height="104" rx="4" fill="none" stroke="#3A34E8" stroke-width="2.5"/>
+          <g fill="#3A34E8"><circle cx="88" cy="56" r="7"/><circle cx="228" cy="56" r="7"/><circle cx="88" cy="160" r="7"/><circle cx="228" cy="160" r="7"/>
+          <rect x="150" y="53" width="16" height="6" rx="3"/><rect x="150" y="157" width="16" height="6" rx="3"/><rect x="85" y="100" width="6" height="16" rx="3"/><rect x="225" y="100" width="6" height="16" rx="3"/></g>
+          <path d="M268 6 V204" stroke="#3A34E8" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="210" y="20" fill="#3A34E8" font-family="Playfair Display,Georgia,serif" font-style="italic" font-size="14" font-weight="500">screen edge</text>
+        </svg>
+        <figcaption><span class="hand">After</span>The frame is anchored and always reachable. The image does the moving.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2>The designs</h2>
+    <p class="prose soft">From the mobile proposal for the editor. The same rules carry over to desktop.</p>
+    <div class="board">
+      <figure class="shot wide">
+        <div class="frame"><div class="slot" data-shot="problem"><span><b>Where we started</b>Screenshot: "Problem, current scenario" frame</span></div></div>
+        <figcaption><span class="hand">Starting point</span><p>Frames drift apart, empty space appears, the crop area outgrows the image, and the rotate icon hides behind it.</p></figcaption>
+      </figure>
+      <figure class="shot tilt-l">
+        <div class="frame"><div class="slot" data-shot="frame"><span><b>One frame, one control</b>Screenshot: "Crop Frame" frame</span></div></div>
+        <figcaption><span class="hand">One frame</span><p>One bounding box is the crop frame, so there is one obvious thing to grab.</p></figcaption>
+      </figure>
+      <figure class="shot tilt-r">
+        <div class="frame"><div class="slot" data-shot="area"><span><b>Always filled</b>Screenshot: "Crop Area" frame</span></div></div>
+        <figcaption><span class="hand">Always filled</span><p>The crop stays inside the image, and the image always fills the frame.</p></figcaption>
+      </figure>
+      <figure class="shot tilt-r">
+        <div class="frame"><div class="slot" data-shot="focus"><span><b>Focus mode for crop</b>Screenshot: "Crop Feature" frame</span></div></div>
+        <figcaption><span class="hand">Focus mode</span><p>Entering crop dims everything else on the canvas. Only the image you're editing stays bright.</p></figcaption>
+      </figure>
+      <figure class="shot tilt-l">
+        <div class="frame"><div class="slot" data-shot="gestures"><span><b>Gestures</b>Screenshot: "Gestures" frame</span></div></div>
+        <figcaption><span class="hand">Gestures</span><p>One finger drags, two fingers pinch to zoom or twist to rotate, and the handles resize.</p></figcaption>
+      </figure>
+      <figure class="shot wide">
+        <div class="frame"><div class="slot" data-shot="edge"><span><b>Edge cases</b>Screenshot: "Edge Cases" frame</span></div></div>
+        <figcaption><span class="hand">Edge cases</span><p>If the frame would run off-screen, the canvas pans so every handle stays visible and reachable.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="principles">
+  <div class="wrap">
+    <h2>Four principles, ten changes</h2>
+    <p class="prose">Crop V2 shipped ten interaction changes. Each traces to a principle, and each principle answers something people told us. Together they are the north star made visible: nothing in this interface asks anyone to think like an expert.</p>
+    <div class="principles">
+      <div class="principle"><div class="blob" aria-hidden="true"></div>
+        <h3>Focus on the crop, not the clutter</h3>
+        <ul><li><b>Focus ghosting.</b> The active image stays sharp while everything else fades back.</li><li><b>Idle and active opacity.</b> The area outside the crop dims differently at rest and mid-drag.</li><li><b>Clean frame.</b> Decorations are hidden while you crop.</li><li><b>Grid on demand.</b> The thirds grid shows up only while you're dragging.</li></ul>
+        <p class="hand fixes">Answers: noise and jumps</p></div>
+      <div class="principle"><div class="blob" aria-hidden="true"></div>
+        <h3>Never lose the controls</h3>
+        <ul><li><b>Always-visible handles.</b> They stay on screen and can't be panned away.</li><li><b>Side handles.</b> Edges can be dragged, not just corners.</li><li><b>Handle guardrails.</b> Handles stay within valid limits.</li><li><b>Bounded dragging.</b> Handles can't be pulled past the image.</li></ul>
+        <p class="hand fixes">Answers: too many frames, lost handles</p></div>
+      <div class="principle"><div class="blob" aria-hidden="true"></div>
+        <h3>Never leave the frame empty</h3>
+        <ul><li><b>Scale and rotate to fill.</b> Rotating scales the image so no empty corners appear.</li><li><b>Image snap.</b> The image always covers the crop area.</li><li><b>Rotate guardrails.</b> Rotation stays in a valid range.</li></ul>
+        <p class="hand fixes">Answers: the wrong mental model</p></div>
+      <div class="principle"><div class="blob" aria-hidden="true"></div>
+        <h3>Respect what you meant</h3>
+        <ul><li><b>Intent-aware cropping.</b> Your composition holds when you adjust the image or switch aspect ratio, and the frame stays inside the image.</li></ul>
+        <p class="hand fixes">Answers: the wrong mental model, format-first friction</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <h2>The A/B test: both metrics moved</h2>
+    <p class="prose"><b>The hypothesis:</b> if cropping feels intuitive, with better image positioning, controls that are always reachable, intent-aware behaviour and clearer feedback, more people will finish their crop and export.</p>
+    <div class="setup">
+      <span class="pill"><b>Test</b> existing crop vs. Crop V2</span>
+      <span class="pill"><b>Who</b> editor users who opened crop</span>
+      <span class="pill"><b>Where</b> desktop and mobile</span>
+      <span class="pill"><b>When</b> Aug 14 to Sep 11, 2026</span>
+      <span class="pill"><b>Main metric</b> export rate</span>
+    </div>
+    <div class="results-grid">
+      <div class="metric">
+        <div class="num">+3.0%</div>
+        <p class="label">Export rate</p>
+        <p>More people who opened crop went on to export. Statistically significant.</p>
+        <div class="bars" role="img" aria-label="Export rate: existing crop 56.9 percent, Crop V2 58.6 percent">
+          <div class="bar"><span>Before</span><span class="t"><span class="f" style="width:56.9%"></span></span><span class="n">56.9%</span></div>
+          <div class="bar v2"><span>Crop V2</span><span class="t"><span class="f" style="width:58.6%"></span></span><span class="n">58.6%</span></div>
+        </div>
+      </div>
+      <div class="metric">
+        <div class="num">+2.5%</div>
+        <p class="label">Day 2 to 7 retention</p>
+        <p>People who cropped with Crop V2 came back more in their first week. Statistically significant.</p>
+        <div class="bars" role="img" aria-label="Day 2 to 7 retention: existing crop 44.1 percent, Crop V2 45.2 percent">
+          <div class="bar"><span>Before</span><span class="t"><span class="f" style="width:44.1%"></span></span><span class="n">44.1%</span></div>
+          <div class="bar v2"><span>Crop V2</span><span class="t"><span class="f" style="width:45.2%"></span></span><span class="n">45.2%</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="hand aside">These are relative lifts: 1.7 points on exports and 1.1 on retention. A fix to an existing tool that moves retention as well as completion has improved the whole experience, not just the task.</p>
+  </div>
+</section>
+
+<section id="impact">
+  <div class="wrap">
+    <h2>Outcome: roll it out to everyone</h2>
+    <div class="prose">
+      <p>Data science recommended rolling Crop V2 out to everyone. Their read: snap and guardrails remove the fiddly, error-prone parts, so people land the crop they meant on the first try, and are more likely to finish and return.</p>
+      <p>Our PM read it as proof of the process: we sensed the pain through research and community feedback, made it a focused investment, and solving real friction moved business numbers. Next are global rollout and measuring the effect on monthly active users and month-one retention.</p>
+    </div>
+    <div class="journey">
+      <svg class="path" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M20 150 C120 40 200 40 290 120 S460 200 560 110 S760 20 860 110 S960 150 990 90"/></svg>
+      <ol class="steps">
+        <li><span class="when">Jan</span>Research share-out flags crop as a major pain point</li>
+        <li><span class="when">Feb</span>Feedback consolidated on one board</li>
+        <li><span class="when">Mar</span>Discovery begins, single-frame idea proposed</li>
+        <li><span class="when">Apr</span>Desktop and mobile designs handed off</li>
+        <li><span class="when">Jul</span>Design and PM sign off on the build</li>
+        <li><span class="when">Aug</span>A/B test goes live</li>
+        <li><span class="when">Oct</span>Both metrics up, rollout recommended</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="close">
+  <div class="wrap closing">
+    <div>
+      <h2>Key takeaways</h2>
+      <div class="lesson"><h3>Hold the direction, trust the craft</h3><p class="soft">My job wasn’t to draw the best crop frame. It was to make sure the people drawing it always knew what “better” meant, then get out of their way.</p></div>
+      <div class="lesson"><h3>Collect before you design</h3><p class="soft">Putting scattered feedback in one place turned a vague “crop feels clunky” into a list the whole team could agree on.</p></div>
+      <div class="lesson"><h3>Design for the hardest case</h3><p class="soft">An image hanging off a phone screen was the hardest case. Solving it produced a model that also works when everything fits.</p></div>
+      <div class="lesson"><h3>Name the principle, not just the fix</h3><p class="soft">Four principles made ten changes easier to review and build, and easier to carry to other surfaces. They also let the team decide without me in the room.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><p class="hand">Case study by Pratishtha Aswal, Adobe Express Imaging</p><p class="next"><a href="https://claude.ai/artifact/JE8uWMUxPMuirbe8xokmWu" target="_blank" rel="noopener">Back to portfolio</a><a href="https://claude.ai/artifact/SyVV2gfjzyt8Qbh8VWXu2H" target="_blank" rel="noopener">Next case study: Native Image Editor</a></p></footer>
+
+<script>
+(function(){
+  var photo=document.getElementById('photo'), crop=document.getElementById('crop');
+  var r={x:18,y:16,w:52,h:62}, MIN=18;
+  function draw(){crop.style.left=r.x+'%';crop.style.top=r.y+'%';crop.style.width=r.w+'%';crop.style.height=r.h+'%';}
+  function clamp(){
+    r.w=Math.max(MIN,Math.min(100,r.w));r.h=Math.max(MIN,Math.min(100,r.h));
+    r.x=Math.max(0,Math.min(100-r.w,r.x));r.y=Math.max(0,Math.min(100-r.h,r.y));
+  }
+  draw();
+  var drag=null;
+  function pct(e){var b=photo.getBoundingClientRect();return{x:(e.clientX-b.left)/b.width*100,y:(e.clientY-b.top)/b.height*100};}
+  crop.addEventListener('pointerdown',function(e){
+    var h=e.target.getAttribute('data-h')||'move';
+    drag={h:h,start:pct(e),o:{x:r.x,y:r.y,w:r.w,h:r.h}};
+    crop.classList.add('active');crop.setPointerCapture(e.pointerId);e.preventDefault();
+  });
+  crop.addEventListener('pointermove',function(e){
+    if(!drag)return;var p=pct(e),dx=p.x-drag.start.x,dy=p.y-drag.start.y,o=drag.o,h=drag.h;
+    if(h==='move'){r.x=o.x+dx;r.y=o.y+dy;r.w=o.w;r.h=o.h;clamp();draw();return;}
+    var L=o.x,T=o.y,R=o.x+o.w,B=o.y+o.h;
+    if(h.indexOf('w')>-1)L=Math.max(0,Math.min(R-MIN,o.x+dx));
+    if(h.indexOf('e')>-1)R=Math.min(100,Math.max(L+MIN,R+dx));
+    if(h.indexOf('n')>-1)T=Math.max(0,Math.min(B-MIN,o.y+dy));
+    if(h.indexOf('s')>-1)B=Math.min(100,Math.max(T+MIN,B+dy));
+    r={x:L,y:T,w:R-L,h:B-T};draw();
+  });
+  function end(){drag=null;crop.classList.remove('active');}
+  crop.addEventListener('pointerup',end);crop.addEventListener('pointercancel',end);
+  crop.addEventListener('keydown',function(e){
+    var k=e.key,s=2;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(k)<0)return;
+    e.preventDefault();
+    if(e.shiftKey){if(k==='ArrowLeft')r.w-=s;if(k==='ArrowRight')r.w+=s;if(k==='ArrowUp')r.h-=s;if(k==='ArrowDown')r.h+=s;}
+    else{if(k==='ArrowLeft')r.x-=s;if(k==='ArrowRight')r.x+=s;if(k==='ArrowUp')r.y-=s;if(k==='ArrowDown')r.y+=s;}
+    clamp();draw();
+  });
+})();
+</script>
+</body>
+</html>

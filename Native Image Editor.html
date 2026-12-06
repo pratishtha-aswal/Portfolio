@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Native Image Editor: a design case study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F8FA; --card:#FFFFFF; --ink:#12151C; --soft:#555E6D; --line:#DCE0E7;
+  --teal:#3A34E8; --teal-wash:#ECECFD; --sun:#FFDD7A; --coral:#FFB29A; --lilac:#DCD4FF; --sky:#CDE6FF;
+  --win:#12805C; --ai1:#7B5CFF; --ai2:#FF6FA8;
+  color-scheme:light;
+}
+
+
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Futura,"Futura PT",Jost,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.62;overflow-x:hidden;font-variant-numeric:lining-nums;font-feature-settings:"lnum"}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.15;margin:0;letter-spacing:-.005em}
+h2{font-size:clamp(1.9rem,4.2vw,2.8rem);margin-bottom:1.2rem;max-width:20ch}
+h3{font-size:1.35rem;margin-bottom:.4rem}
+p{margin:0 0 1rem}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1.5rem}
+.prose{max-width:38rem}
+.soft{color:var(--soft)}
+.hand{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;color:var(--teal);font-size:1.15rem;line-height:1.3}
+section{padding:5rem 0;position:relative}
+a{color:var(--teal)}
+:focus-visible{outline:2.5px solid var(--teal);outline-offset:3px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem;font-size:.92rem;display:inline-block}
+.pill b{font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+
+/* ---------- Hero ---------- */
+.hero{padding:4rem 0 3rem}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:3rem;align-items:center}
+@media (max-width:880px){.hero-grid{grid-template-columns:1fr;gap:2.5rem}}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:700;max-width:12ch}
+.hero .lede{font-size:clamp(1.12rem,2vw,1.3rem);margin-top:1.4rem;max-width:34rem}
+
+.phone-wrap{position:relative;display:flex;justify-content:center}
+.phone{width:min(330px,88vw);background:#121614;border-radius:42px;padding:12px;box-shadow:0 40px 70px -35px rgba(10,60,50,.6);transform:rotate(2deg)}
+.screen{background:#1C2220;border-radius:32px;overflow:hidden;display:flex;flex-direction:column;aspect-ratio:9/18.5;color:#EEF3F0;font-size:.82rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 6px;font-weight:600}
+.topbar .exp{background:#fff;color:#111;border-radius:999px;padding:4px 12px;font-size:.78rem}
+.canvas{flex:1;display:grid;place-items:center;padding:10px 16px;position:relative}
+.canvas svg{width:100%;height:auto;border-radius:10px;transition:filter .6s ease;display:block}
+.canvas .shimmer{position:absolute;inset:10px 16px;border-radius:10px;pointer-events:none;opacity:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);background-size:250% 100%}
+.canvas.busy .shimmer{opacity:1;animation:sweep .9s linear infinite}
+@keyframes sweep{from{background-position:120% 0}to{background-position:-120% 0}}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 12px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:0;border-radius:999px;padding:7px 12px;font:600 .76rem Futura,"Futura PT",Jost,sans-serif;cursor:pointer;background:#2B3431;color:#EEF3F0}
+.chip.ai{background:#fff;color:#1b1b1b}
+.chip.ai::before{content:"\2726 ";color:var(--ai1)}
+.chip[aria-pressed="true"]{outline:2px solid #fff}
+.promptbar{margin:2px 12px 8px;background:#2B3431;border-radius:16px;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px}
+.promptbar span{flex:1;opacity:.7}
+.promptbar .go{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--ai1),var(--ai2));display:grid;place-items:center;color:#fff;font-weight:700}
+.toolrow{display:flex;justify-content:space-around;padding:8px 6px 16px;border-top:1px solid #2B3431}
+.tool{background:none;border:0;color:#C9D3CF;font:500 .68rem Futura,"Futura PT",Jost,sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:4px}
+.tool i{width:22px;height:22px;border-radius:7px;background:#36413D;display:block}
+.tool[aria-pressed="true"]{color:#fff}.tool[aria-pressed="true"] i{background:var(--teal)}
+.mode{display:flex;gap:6px;justify-content:center;margin-bottom:.9rem}
+.mode button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:.35rem .9rem;font:600 .85rem Futura,"Futura PT",Jost,sans-serif;cursor:pointer}
+.mode button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.demo-note{text-align:center;margin-top:1rem;transform:rotate(-2deg)}
+
+/* ---------- Two-phase road ---------- */
+.road{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:2.4rem}
+@media (max-width:760px){.road{grid-template-columns:1fr}}
+.stop{background:var(--card);border:1px solid var(--line);padding:1.8rem 1.7rem;position:relative}
+.stop:first-child{border-radius:28px 28px 28px 90px}
+.stop:last-child{border-radius:90px 28px 28px 28px}
+.stop .num{font-family:"Playfair Display",serif;font-weight:700;font-size:4rem;line-height:.9;color:var(--teal);opacity:.9}
+.stop:last-child .num{color:var(--teal)}
+.stop h3{margin-top:.6rem}
+.stop p{color:var(--soft);margin:0}
+
+/* ---------- Phase bands ---------- */
+.band{margin:0 1rem;border-radius:48px 48px 120px 48px;padding:4.5rem 0}
+.band.one{background:var(--teal-wash);color:var(--ink)}
+.band.two{background:#F1ECFB;color:var(--ink);border-radius:120px 48px 48px 48px}
+
+
+.band h2{color:var(--ink)}
+.band .prose p,.band p{color:var(--ink)}
+.band .hand{color:var(--teal)}
+
+
+.speed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-top:2.2rem}
+@media (max-width:640px){.speed{grid-template-columns:1fr}}
+.speed div{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:1.3rem 1.4rem}
+.speed b{display:block;font-family:"Playfair Display",serif;font-size:2.8rem;line-height:1;font-weight:600;color:var(--teal)}
+.speed span{font-size:.97rem;color:var(--soft)}
+.decisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;margin-top:2.2rem}
+@media (max-width:760px){.decisions{grid-template-columns:1fr}}
+.decision{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:1.4rem 1.5rem}
+.decision h3{color:var(--ink);font-size:1.25rem}
+.decision p{margin:0;font-size:.98rem}
+
+/* ---------- Results ---------- */
+.results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;margin-top:2.2rem}
+@media (max-width:720px){.results-grid{grid-template-columns:1fr}}
+.metric{padding:2.3rem 2rem 2rem;background:var(--card);border:1px solid var(--line);border-radius:60% 40% 48% 52%/22% 26% 20% 24%}
+.metric .num{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(4rem,10vw,6rem);line-height:1;color:var(--win);letter-spacing:-.03em}
+.metric .label{font-family:"Playfair Display",serif;font-size:1.4rem;margin:.5rem 0 .3rem}
+.metric p{color:var(--soft);font-size:.97rem}
+.bars{display:grid;gap:.55rem;margin-top:1rem}
+.bar{display:grid;grid-template-columns:5.2rem 1fr 3.6rem;gap:.7rem;align-items:center;font-size:.9rem}
+.bar .t{height:14px;border-radius:999px;background:var(--teal-wash);position:relative;overflow:hidden}
+.bar .f{position:absolute;inset:0 auto 0 0;border-radius:999px;background:var(--soft);opacity:.45}
+.bar.v2 .f{background:var(--teal);opacity:1}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums}
+.tools{margin-top:2.6rem}
+.tools-row{display:grid;grid-template-columns:8rem 1fr 4.2rem;gap:.9rem;align-items:center;padding:.5rem 0;border-bottom:1px dashed var(--line)}
+.tools-row .t{height:18px;border-radius:999px;background:var(--teal-wash);position:relative;overflow:hidden}
+.tools-row .f{position:absolute;inset:0 auto 0 0;border-radius:999px;background:var(--teal)}
+.tools-row .n{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.aside{margin-top:2.2rem;max-width:42rem;transform:rotate(-1deg)}
+.ai .metric .num{color:var(--win)}
+
+/* ---------- Screens ---------- */
+.board{display:grid;grid-template-columns:repeat(12,1fr);gap:2rem 1.6rem;margin-top:2.6rem}
+.shot{grid-column:span 6;margin:0}
+.shot.wide{grid-column:span 12}
+.shot.tilt-l .frame{transform:rotate(-1.2deg)}
+.shot.tilt-r .frame{transform:rotate(1.1deg)}
+@media (max-width:760px){.shot,.shot.wide{grid-column:span 12}}
+.frame{background:var(--card);border-radius:20px;padding:.7rem;box-shadow:0 24px 40px -28px rgba(10,60,50,.55);border:1px solid var(--line)}
+.frame img{display:block;width:100%;height:auto;border-radius:14px}
+.slot{aspect-ratio:16/9;border-radius:14px;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;padding:1.5rem;background:repeating-linear-gradient(-45deg,transparent 0 14px,var(--teal-wash) 14px 15px)}
+.slot span{font-size:.9rem;color:var(--soft);max-width:28ch}
+.slot b{display:block;font-family:"Playfair Display",serif;font-size:1.15rem;color:var(--ink);margin-bottom:.3rem}
+.shot figcaption{display:flex;gap:1rem;align-items:baseline;margin-top:1rem;padding:0 .4rem}
+.shot figcaption .hand{flex:0 0 auto;font-size:1.15rem}
+.shot figcaption p{margin:0;font-size:.97rem;color:var(--soft)}
+
+/* ---------- Next / learnings ---------- */
+.notes{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2.2rem;align-items:flex-start}
+.sticky{flex:1 1 16rem;max-width:22rem;padding:1.4rem 1.3rem 1.2rem;border-radius:4px 4px 18px 4px;box-shadow:0 14px 24px -16px rgba(20,60,50,.5)}
+.sticky:nth-child(1){background:var(--sun);transform:rotate(-2deg)}
+.sticky:nth-child(2){background:var(--lilac);transform:rotate(1.4deg) translateY(1.2rem)}
+.sticky:nth-child(3){background:var(--coral);transform:rotate(-.8deg) translateY(.4rem)}
+.sticky h3{font-size:1.2rem}
+.sticky p{margin:0;font-size:.97rem}
+.closing{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:3rem}
+@media (max-width:820px){.closing{grid-template-columns:1fr}}
+.team{background:var(--card);border-radius:32px 32px 32px 90px;padding:1.8rem;border:1px solid var(--line)}
+.team dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.55rem 1.2rem;font-size:.95rem}
+.team dt{color:var(--soft)}
+.team dd{margin:0}
+.journey{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1rem}
+.journey li{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1rem .9rem;font-size:.92rem}
+.journey li:nth-child(even){margin-top:2.2rem}
+.journey .when{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:1.1rem;color:var(--teal);display:block;line-height:1.1}
+@media (max-width:900px){.journey{grid-template-columns:repeat(2,minmax(0,1fr))}.journey li:nth-child(even){margin-top:0}}
+footer{padding:3rem 0 4rem;text-align:center}
+footer .hand{font-size:1.2rem}
+/* ---------- Leadership ---------- */
+.northstar{background:var(--card);border:1px solid var(--line);border-radius:32px 32px 32px 90px;padding:2rem 2rem 1.8rem;margin-top:2rem;max-width:44rem}
+.northstar q{display:block;font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.15;quotes:"\201C" "\201D"}
+.northstar .hand{display:block;margin-bottom:.6rem}
+.lead-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;margin-top:2.5rem}
+@media (max-width:760px){.lead-grid{grid-template-columns:1fr}}
+.lead-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:1.5rem 1.5rem 1.3rem}
+.lead-card h3{font-size:1.2rem}
+.lead-card p{margin:0;color:var(--soft);font-size:.98rem}
+.team-credit{margin-top:2rem;background:var(--teal-wash);border-radius:24px;padding:1.4rem 1.6rem;max-width:44rem}
+.team-credit p{margin:0}
+.lesson{margin-top:1.4rem}
+.lesson h3{font-size:1.25rem}
+.lesson p{margin:0}
+.site{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem 1rem;flex-wrap:wrap;max-width:70rem;margin:0 auto;padding:1.4rem 1.5rem 0;font-size:1rem}
+.site a{color:var(--soft);text-decoration:none}
+.site a:hover{color:var(--ink);text-decoration:underline}
+.site .name{color:var(--ink);font-weight:600}
+.site nav{display:flex;gap:1.4rem;flex-wrap:wrap}
+.site a[aria-current="page"]{color:var(--ink);font-weight:600}
+.next{display:flex;justify-content:center;gap:.6rem 2rem;flex-wrap:wrap;margin:1.2rem 0 0;font-size:1rem}
+.next a{color:var(--teal)}
+/* ---------- Formal refinements ---------- */
+.pill{border-radius:4px}
+.sticky{border-radius:6px;box-shadow:none;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--teal)}
+.sticky:nth-child(n){background:var(--card);transform:none}
+.sticky q{font-size:1.12rem;line-height:1.4}
+.aside{transform:none}
+.shot.tilt-l .frame,.shot.tilt-r .frame{transform:none}
+.frame{border-radius:8px;box-shadow:0 1px 3px rgba(18,21,28,.1)}
+.frame img,.slot{border-radius:4px}
+.metric{border-radius:8px}
+.band{border-radius:12px;margin:0 1.5rem}
+.team{border-radius:8px}
+.hero h1{font-size:clamp(2.2rem,4.8vw,3.4rem);max-width:18ch;line-height:1.15}
+.phone{transform:none}
+.demo-note{transform:none}
+.stop:first-child,.stop:last-child{border-radius:8px}
+.band.two{border-radius:12px}
+.speed div,.decision{border-radius:8px}
+.journey li{border-radius:8px}
+.journey li:nth-child(even){margin-top:0}
+.closing{grid-template-columns:minmax(0,46rem)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="site"><a class="name" href="https://claude.ai/artifact/JE8uWMUxPMuirbe8xokmWu" target="_blank" rel="noopener">Pratishtha Aswal</a><nav aria-label="Portfolio"><a href="https://claude.ai/artifact/JE8uWMUxPMuirbe8xokmWu" target="_blank" rel="noopener">Portfolio</a><a href="https://claude.ai/artifact/2Vevf6iTyVD5BrYoAgFZdT" target="_blank" rel="noopener">Crop V2</a><a href="#" aria-current="page">Native Image Editor</a><a href="https://claude.ai/artifact/YL8dPJsDtTyR45uyegYALC" target="_blank" rel="noopener">Expressive text</a></nav></div>
+
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Native Image Editor: one photo, one job</h1>
+      <p class="lede">Most people who open Express to fix one photo are not creative professionals. They want a good-looking image, quickly. Our strategy was to meet that intent with a focused editor built around the outcome, not the toolbox, so people could finish one job well. We delivered it in two phases: first a native, fast, focused editor, then a prompt bar that lets people ask for the edit they want, with every tool still one tap away.</p>
+      <div class="pills">
+        <span class="pill"><b>My role</b> Design manager, Imaging: strategy and direction</span>
+        <span class="pill"><b>Hands-on design</b> The design team</span>
+        <span class="pill"><b>Surface</b> Android Native Image Editor</span>
+        <span class="pill"><b>When</b> 2026</span>
+      </div>
+    </div>
+    <div>
+      <div class="mode" role="group" aria-label="Demo mode">
+        <button type="button" data-mode="manual" aria-pressed="false">Phase 1: tools</button>
+        <button type="button" data-mode="prompt" aria-pressed="true">Phase 2: tools + prompt</button>
+      </div>
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="screen">
+            <div class="topbar"><span>&#8592;</span><span class="exp">Export</span></div>
+            <div class="canvas" id="canvas">
+              <svg id="photo" viewBox="0 0 300 380" aria-label="Sample photo of a lake at sunset" role="img">
+                <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FA6C9"/><stop offset=".6" stop-color="#9FD6C8"/><stop offset="1" stop-color="#F7E4B0"/></linearGradient></defs>
+                <rect width="300" height="380" fill="url(#sk)"/>
+                <circle cx="205" cy="150" r="34" fill="#FFF4CF"/>
+                <path d="M0 220 L60 160 L110 205 L170 140 L240 210 L300 170 V260 H0Z" fill="#2F6B5E"/>
+                <rect y="250" width="300" height="130" fill="#4F9DB3"/>
+                <path d="M0 262 H300 M20 290 H140 M170 300 H290 M40 330 H200" stroke="#BDE3EC" stroke-width="3" opacity=".6"/>
+                <path d="M90 300 l40 -8 l40 8 l-6 10 h-68z" fill="#C7623F"/>
+              </svg>
+              <span class="shimmer"></span>
+            </div>
+            <div id="aiArea">
+              <div class="chips" aria-label="Suggested prompts">
+                <button class="chip ai" data-fx="golden">Make it golden hour</button>
+                <button class="chip ai" data-fx="moody">Moody and dramatic</button>
+                <button class="chip ai" data-fx="bw">Classic black and white</button>
+              </div>
+              <div class="promptbar"><span>Describe your edit</span><span class="go" aria-hidden="true">&#8593;</span></div>
+            </div>
+            <div class="toolrow" aria-label="Editing tools">
+              <button class="tool" data-fx="enhance"><i></i>Enhance</button>
+              <button class="tool" data-fx="none"><i></i>Crop</button>
+              <button class="tool" data-fx="adjust"><i></i>Adjust</button>
+              <button class="tool" data-fx="filter"><i></i>Filters</button>
+              <button class="tool" data-fx="none"><i></i>Erase</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="hand demo-note">Tap a tool, or ask for it. Both paths stay open.</p>
+    </div>
+  </div>
+</header>
+
+<section id="strategy">
+  <div class="wrap">
+    <h2>The strategy: one image, one job, done well</h2>
+    <div class="prose">
+      <p>I led this as design manager: shaping the strategy with product and keeping the work aimed at it, while the design team carried most of the hands-on design.</p>
+    </div>
+    <div class="northstar">
+      <span class="hand">The strategy in one line</span>
+      <q>People who come to edit a single image should land in a focused image editor, not the full multi-media Express editor.</q>
+    </div>
+    <div class="lead-grid">
+      <div class="lead-card"><h3>Know who it’s for</h3><p>Our segment isn’t creative professionals. It’s people who want good-looking photos and have no wish to learn a toolbox to get them. Every decision was checked against that person.</p></div>
+      <div class="lead-card"><h3>Outcomes over tools</h3><p>The editor starts from what someone wants to end up with, not from the tools that get them there. Everyday tools sit in one row, and the prompt bar later led with ready-made outcomes such as “Make it golden hour.”</p></div>
+      <div class="lead-card"><h3>Route intent to the right door</h3><p>Someone who opens Express to fix one photo shouldn’t have to cross an editor built for whole designs. Landing them in a focused one was job number one.</p></div>
+      <div class="lead-card"><h3>A finished job is the first taste of Express</h3><p>Success meant a completed edit: a good-looking photo, exported. We measured export rate because finishing one job well is the best first taste of what Express can do.</p></div>
+    </div>
+    <p class="hand" style="margin-top:2rem;max-width:40rem">Same north star as Crop V2: help people who aren’t experts get professional-quality results without having to learn professional tools.</p>
+    <div class="team-credit">
+      <p><b>The craft belongs to the team.</b> The design team carried most of the hands-on work: bringing the focused editor to native, closing the gaps found in every build, and designing and testing the prompt bar. My part was the strategy, the sequencing, and protecting the focus.</p>
+    </div>
+  </div>
+</section>
+
+<section id="road">
+  <div class="wrap">
+    <h2>Two phases, in the right order</h2>
+    <p class="prose">We didn’t jump straight to AI. A prompt bar on top of a slow, cluttered editor would just make a slow, cluttered editor with a text box. So we sequenced the strategy: first make sure people land in a focused editor that works, then make getting the outcome conversational.</p>
+    <div class="road">
+      <div class="stop"><div class="num">1</div><h3>Make single-image editing simple</h3><p>Move photo editing out of the multi-element design editor and into a native, focused editor built for one image, with the everyday tools front and centre.</p></div>
+      <div class="stop"><div class="num">2</div><h3>Make editing agentic</h3><p>Add a prompt bar and suggestions so people can describe an edit in words, while keeping every manual tool one tap away.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="phase1" class="band one">
+  <div class="wrap">
+    <p class="hand">Phase 1: Native Focused Mode</p>
+    <h2>Speed was the first feature</h2>
+    <div class="prose">
+      <p>On Android, single-image edits ran through the web-based focused editor or the full design editor, which was built for layouts with many elements. For someone who just wanted to brighten a photo, that meant slow loads and a crowded screen.</p>
+      <p>We brought the focused editor design to a native Android build on Adobe’s ImageCore engine. Engineering went from research spikes to production in about six weeks. Design’s job was to keep the experience faithful to the focused editor while the platform beneath it changed entirely, and to close the gaps we found in every build, such as crop padding, overlay colours and inconsistent trays.</p>
+    </div>
+    <div class="speed">
+      <div><b>3x</b><span>faster load time than the web focused editor</span></div>
+      <div><b>4x</b><span>faster background removal</span></div>
+      <div><b>2x</b><span>faster export</span></div>
+    </div>
+    <p class="hand" style="margin-top:1.6rem">Stable from day one: 99.8% crash-free users, and most edits finish in about a second.</p>
+  </div>
+</section>
+
+<section id="results1">
+  <div class="wrap">
+    <h2>Phase 1: faster, and more finished</h2>
+    <p class="prose">We ran an A/B test with new Android users from April 28 to May 18, 2026. The treatment was the native build with a lean image editor, so any lift came from speed and focus alone.</p>
+    <div class="results-grid">
+      <div class="metric">
+        <div class="num">+51%</div>
+        <p class="label">Overall export rate</p>
+        <p>Statistically significant at 95%.</p>
+        <div class="bars" role="img" aria-label="Overall export rate: web 12.85 percent, native 19.46 percent">
+          <div class="bar"><span>Before</span><span class="t"><span class="f" style="width:46%"></span></span><span class="n">12.85%</span></div>
+          <div class="bar v2"><span>Native</span><span class="t"><span class="f" style="width:70%"></span></span><span class="n">19.46%</span></div>
+        </div>
+      </div>
+      <div class="metric">
+        <div class="num">+3.7%</div>
+        <p class="label">Day 2 to 7 return rate</p>
+        <p>Directionally positive. Significant at 90%, not at 95%.</p>
+        <div class="bars" role="img" aria-label="Day 2 to 7 return rate: before 10.8 percent, native 11.2 percent">
+          <div class="bar"><span>Before</span><span class="t"><span class="f" style="width:54%"></span></span><span class="n">10.8%</span></div>
+          <div class="bar v2"><span>Native</span><span class="t"><span class="f" style="width:56%"></span></span><span class="n">11.2%</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tools">
+      <h3>Exports rose. So did editing.</h3>
+      <p class="soft">Lift in tool usage, native vs. before, all significant at 95%.</p>
+      <div role="img" aria-label="Tool usage lifts: Erase 601 percent, Filters 256 percent, Auto-enhance 173 percent, Transform 133 percent, Adjustments 78 percent, Crop 64 percent, Remove background 30 percent">
+        <div class="tools-row"><span>Erase</span><span class="t"><span class="f" style="width:100%"></span></span><span class="n">+601%</span></div>
+        <div class="tools-row"><span>Filters</span><span class="t"><span class="f" style="width:43%"></span></span><span class="n">+256%</span></div>
+        <div class="tools-row"><span>Auto-enhance</span><span class="t"><span class="f" style="width:29%"></span></span><span class="n">+173%</span></div>
+        <div class="tools-row"><span>Transform</span><span class="t"><span class="f" style="width:22%"></span></span><span class="n">+133%</span></div>
+        <div class="tools-row"><span>Adjustments</span><span class="t"><span class="f" style="width:13%"></span></span><span class="n">+78%</span></div>
+        <div class="tools-row"><span>Crop</span><span class="t"><span class="f" style="width:11%"></span></span><span class="n">+64%</span></div>
+        <div class="tools-row"><span>Remove background</span><span class="t"><span class="f" style="width:5%"></span></span><span class="n">+30%</span></div>
+      </div>
+    </div>
+    <p class="hand aside">Exports from the old design-editor path fell about 29%. That is editing moving to where it belongs: total exports rose, and nearly every tool was used more. The treatment was rolled out to everyone.</p>
+  </div>
+</section>
+
+<section id="phase2" class="band two">
+  <div class="wrap">
+    <p class="hand">Phase 2: Prompt bar in the native editor</p>
+    <h2>Tools or prompt: which should lead?</h2>
+    <div class="prose">
+      <p>With a fast, focused editor in place, we could ask the bigger question: would people rather tap through tools or describe the edit? We built the experiment to answer exactly that, manual-first versus prompt-first, and designed it to fit the shared mobile framework so the winner could carry into the next-generation app.</p>
+    </div>
+    <div class="decisions">
+      <div class="decision"><h3>Keep the tools in sight</h3><p>A user study and usage data both said manual tools mattered, so they were never tucked behind a secondary button. The prompt bar joined them; it did not replace them.</p></div>
+      <div class="decision"><h3>Suggestions to get started</h3><p>A blank text box is intimidating. Suggestion pills offered ready-made generative edits, with S2 icons. They began as hardcoded prompts, cached after first load to stay fast.</p></div>
+      <div class="decision"><h3>Preserve work through sign-in</h3><p>We explored two logged-out flows: sign in when a tool is tapped, or let people pick a prompt first and sign in on send. Either way, the image and any manual edits survive sign-in.</p></div>
+      <div class="decision"><h3>Draw on familiar patterns</h3><p>We checked ChatGPT, Gemini and Firefly on Android. None shows a scrollbar on long prompts, so ours grows to a maximum height instead. Processing animations followed shared mobile patterns, so we built them once.</p></div>
+    </div>
+    <p class="hand" style="margin-top:2rem">The hardest part was keeping the test narrow. Adding one more feature to an experiment is always tempting. We held it to the one question we needed answered.</p>
+  </div>
+</section>
+
+<section id="results2" class="ai">
+  <div class="wrap">
+    <h2>Phase 2: far more people started editing</h2>
+    <p class="prose">After reviewing the results in Amplitude, the team raised the prompt bar experiment to 100% of new users in late June, and it has since rolled out fully.</p>
+    <div class="results-grid">
+      <div class="metric">
+        <div class="num">+93.8%</div>
+        <p class="label">First-time action rate</p>
+        <p>Nearly twice as many people took their first editing action.</p>
+      </div>
+      <div class="metric">
+        <div class="num">+2.0%</div>
+        <p class="label">Export rate</p>
+        <p>A modest lift on top of Phase 1’s gains.</p>
+      </div>
+    </div>
+    <p class="hand aside">In the Imaging FY26 review, the prompt bar in the Android Native Image Editor was one of the year’s top Generative AI retention wins, adding about 3,300 retained users per quarter.</p>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2>The designs</h2>
+    <div class="board">
+      <figure class="shot wide">
+        <div class="frame"><div class="slot"><span><b>Web vs. native, side by side</b>Demo from the Phase 1 launch email</span></div></div>
+        <figcaption><span class="hand">Speed</span><p>The same edit on the same device: the native editor loads and finishes long before the web version.</p></figcaption>
+      </figure>
+      <figure class="shot tilt-l">
+        <div class="frame"><div class="slot"><span><b>Native focused editor</b>Screenshot: Express Photo Editor SOT, mobile</span></div></div>
+        <figcaption><span class="hand">Focused</span><p>One image, everyday tools in one row, no design-editor clutter.</p></figcaption>
+      </figure>
+      <figure class="shot tilt-r">
+        <div class="frame"><div class="slot"><span><b>Prompt bar variants</b>Screenshot: Prompt-based photo editing, "Option C"</span></div></div>
+        <figcaption><span class="hand">Options</span><p>Variants for how the prompt bar, suggestions and tools sit together.</p></figcaption>
+      </figure>
+      <figure class="shot tilt-r">
+        <div class="frame"><div class="slot"><span><b>Suggestion pills</b>Screenshot: suggestion pills with S2 icons</span></div></div>
+        <figcaption><span class="hand">Suggestions</span><p>Ready-made prompts so nobody has to start from a blank box.</p></figcaption>
+      </figure>
+      <figure class="shot tilt-l">
+        <div class="frame"><div class="slot"><span><b>Logged-out flow</b>Screenshot: logged-out prompt flow</span></div></div>
+        <figcaption><span class="hand">Sign-in</span><p>Keeping the photo and edits safe through sign-up and sign-in.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="next">
+  <div class="wrap">
+    <h2>Learnings and next steps</h2>
+    <div class="notes">
+      <div class="sticky"><h3>Foundations first</h3><p>The biggest lift came from a native build with a lean image editor. Speed and focus came before any AI, and they made the AI phase possible.</p></div>
+      <div class="sticky"><h3>AI earns trust through reliability</h3><p>A follow-up phase that routed prompts through a planner didn’t support full rollout. Timeouts, unsupported requests and errors cost exports. The team is fixing those before re-running it.</p></div>
+      <div class="sticky"><h3>The work travels</h3><p>The focused editing experience now ships in the AI-led Express app for Android, and the focused editor is being tested on iOS.</p></div>
+    </div>
+    <ol class="journey">
+      <li><span class="when">Feb to Apr</span>Native build goes from research spike to release in about six weeks</li>
+      <li><span class="when">Apr 10</span>Native editor released to 2% of new users</li>
+      <li><span class="when">Apr 28</span>Phase 1 A/B test begins</li>
+      <li><span class="when">May 28</span>Results: +51% exports, rolled out</li>
+      <li><span class="when">May to Jun</span>Prompt bar designed and tested</li>
+      <li><span class="when">Late Jun</span>Prompt bar to 100% of new users</li>
+    </ol>
+  </div>
+</section>
+
+<section id="close">
+  <div class="wrap closing">
+    <div class="prose">
+      <h2>Why it worked</h2>
+      <p>The strategy stayed simple, and we protected that: one image, one job, one good outcome. We resisted putting AI on top of an editor that wasn’t ready for it. Phase 1 proved that a fast, single-purpose editor changes behaviour on its own. Phase 2 then answered one clear question, tools or prompt, and the answer was both, side by side.</p>
+      <p class="soft">The FY26 review put it well: AI-assisted experiences and traditional editing improvements both moved the numbers, and strong foundations, reliable workflows and easy-to-find entry points mattered just as much.</p>
+      <div class="lesson"><h3>Sequence the strategy</h3><p class="soft">Foundations before AI. Speed and focus made the AI phase worth running.</p></div>
+      <div class="lesson"><h3>Protect the single question</h3><p class="soft">Each experiment answered one thing. Leaving features out was a leadership job as much as a design one.</p></div>
+      <div class="lesson"><h3>Keep people’s choice open</h3><p class="soft">Tools and prompt side by side, because our users told us they wanted both.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><p class="hand">Case study by Pratishtha Aswal, Adobe Express Imaging</p><p class="next"><a href="https://claude.ai/artifact/JE8uWMUxPMuirbe8xokmWu" target="_blank" rel="noopener">Back to portfolio</a><a href="https://claude.ai/artifact/2Vevf6iTyVD5BrYoAgFZdT" target="_blank" rel="noopener">Previous case study: Crop V2</a><a href="https://claude.ai/artifact/YL8dPJsDtTyR45uyegYALC" target="_blank" rel="noopener">Next case study: Expressive text</a></p></footer>
+
+<script>
+(function(){
+  var photo=document.getElementById('photo'),canvas=document.getElementById('canvas'),ai=document.getElementById('aiArea');
+  var fx={none:'',enhance:'saturate(1.25) contrast(1.08)',adjust:'brightness(1.12) contrast(1.05)',filter:'sepia(.45) saturate(1.2)',
+    golden:'sepia(.35) saturate(1.5) hue-rotate(-12deg) brightness(1.05)',moody:'contrast(1.35) saturate(.75) brightness(.85)',bw:'grayscale(1) contrast(1.15)'};
+  function clearPressed(){document.querySelectorAll('.tool,.chip').forEach(function(b){b.setAttribute('aria-pressed','false');});}
+  document.querySelectorAll('.tool').forEach(function(b){b.addEventListener('click',function(){
+    clearPressed();b.setAttribute('aria-pressed','true');photo.style.filter=fx[b.dataset.fx]||'';});});
+  document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){
+    clearPressed();b.setAttribute('aria-pressed','true');canvas.classList.add('busy');
+    setTimeout(function(){canvas.classList.remove('busy');photo.style.filter=fx[b.dataset.fx];},900);});});
+  document.querySelectorAll('.mode button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.mode button').forEach(function(x){x.setAttribute('aria-pressed','false');});
+    b.setAttribute('aria-pressed','true');ai.style.display=b.dataset.mode==='manual'?'none':'block';});});
+})();
+</script>
+</body>
+</html>

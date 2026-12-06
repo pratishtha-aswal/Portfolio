@@ -156,7 +156,7 @@
 .resume-row-company {
   font-family: var(--font-sans);
   font-size: 0.74rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--ink-soft);
 }
@@ -217,7 +217,7 @@
   align-items: center;
 }
 
-/* LinkedIn link — quiet, hairline draws beneath on hover */
+/* LinkedIn link */
 .resume-link {
   color: var(--ink-soft);
   text-decoration: none;
@@ -232,8 +232,8 @@
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 1px;
-  background: var(--ink);
+  height: 3px;
+  background: var(--copper);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 0.35s var(--ease-out-soft);
@@ -243,7 +243,7 @@
   color: var(--ink);
 }
 
-.resume-link:hover::after {
+.resume-link:is(:hover, :focus-visible)::after {
   transform: scaleX(1);
 }
 

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pratishtha Aswal, Design Manager, Adobe Express Imaging</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F8FA; --ink:#12151C; --soft:#555E6D; --line:#DCE0E7; --accent:#3A34E8; --win:#12805C;
+  color-scheme:light;
+}
+
+
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:Futura,"Futura PT",Jost,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums;font-feature-settings:"lnum";
+}
+h1,h2,h3,p,dl,dd,ul{margin:0}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.5rem}
+.serif{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:500}
+
+/* ---------- Header ---------- */
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.6rem 0;flex-wrap:wrap}
+.top .name{font-weight:600;color:var(--ink);text-decoration:none}
+.top nav{display:flex;gap:.4rem 1.6rem;flex-wrap:wrap}
+.top nav a{color:var(--soft);text-decoration:none}
+.top nav a:hover{color:var(--ink);text-decoration:underline}
+
+/* ---------- Hero ---------- */
+.hero{padding:clamp(3.5rem,9vw,7rem) 0 clamp(3rem,7vw,5rem)}
+.hero h1{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.2;letter-spacing:0;max-width:30ch}
+.hero .sub{margin-top:1.6rem;font-size:1.2rem;color:var(--soft);max-width:36rem}
+
+/* ---------- North star, framed like a crop ---------- */
+.star{padding:1rem 0 clamp(3.5rem,8vw,6rem)}
+.frame{
+  --c:var(--accent);--t:3px;--l:30px;
+  padding:clamp(2rem,5vw,3.4rem);max-width:50rem;
+  background:
+    linear-gradient(var(--c),var(--c)) top left/var(--l) var(--t) no-repeat,
+    linear-gradient(var(--c),var(--c)) top left/var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c),var(--c)) top right/var(--l) var(--t) no-repeat,
+    linear-gradient(var(--c),var(--c)) top right/var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c),var(--c)) bottom left/var(--l) var(--t) no-repeat,
+    linear-gradient(var(--c),var(--c)) bottom left/var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c),var(--c)) bottom right/var(--l) var(--t) no-repeat,
+    linear-gradient(var(--c),var(--c)) bottom right/var(--t) var(--l) no-repeat;
+}
+.frame .lead{color:var(--soft);margin-bottom:.9rem}
+.frame q{display:block;font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.6rem,3.6vw,2.3rem);line-height:1.25;quotes:none}
+.star .belief{margin-top:2rem;max-width:40rem;color:var(--soft)}
+
+/* ---------- Sections ---------- */
+section.block{padding:clamp(2.5rem,6vw,4.5rem) 0;border-top:1px solid var(--line)}
+section.block h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:clamp(1.7rem,3vw,2.2rem);line-height:1.2;margin-bottom:.8rem}
+.intro{color:var(--soft);max-width:36rem}
+
+.ways{margin-top:2.4rem;display:grid;gap:0}
+.way{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1rem 3rem;padding:1.6rem 0;border-top:1px solid var(--line)}
+.way:first-child{border-top:0;padding-top:0}
+.way h3{font-size:1.05rem;font-weight:600;line-height:1.35}
+.way p{max-width:38rem}
+@media (max-width:720px){.way{grid-template-columns:1fr;gap:.4rem}}
+
+/* ---------- Work ---------- */
+.work{margin-top:2.4rem}
+.study{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,16rem);gap:1.4rem 3rem;padding:2rem 0;border-top:1px solid var(--line)}
+.study:first-child{border-top:0;padding-top:0}
+@media (max-width:720px){.study{grid-template-columns:1fr}}
+.study h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:1.6rem;line-height:1.2;margin-bottom:.6rem}
+.study p{max-width:36rem}
+.study .role{margin-top:.8rem;color:var(--soft);font-size:.97rem}
+.study .go{display:inline-block;margin-top:1rem;font-weight:500}
+.metrics{display:grid;gap:1.1rem;align-content:start}
+.metric b{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:2.1rem;line-height:1;color:var(--win)}
+.metric span{display:block;margin-top:.25rem;font-size:.93rem;color:var(--soft);line-height:1.4}
+
+.metric.fact b{color:var(--accent)}
+footer{padding:2.5rem 0 3.5rem;border-top:1px solid var(--line);color:var(--soft);font-size:.95rem}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="#top">Pratishtha Aswal</a>
+    <nav aria-label="Page sections">
+      <a href="#lead">How I lead</a>
+      <a href="#work">Selected work</a>
+      <a href="https://claude.ai/artifact/2Vevf6iTyVD5BrYoAgFZdT" target="_blank" rel="noopener">Crop V2</a>
+      <a href="https://claude.ai/artifact/SyVV2gfjzyt8Qbh8VWXu2H" target="_blank" rel="noopener">Native Image Editor</a>
+      <a href="https://claude.ai/artifact/YL8dPJsDtTyR45uyegYALC" target="_blank" rel="noopener">Expressive text</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="intro-h">
+      <h1 id="intro-h">I’m a Design Manager at Adobe. I lead the design team behind image editing in Adobe Express, from the Focused Image Editor to the Native Image Editor.</h1>
+      <p class="sub">My work sits where product strategy, craft and team health meet, because they are one job, not three.</p>
+    </section>
+
+    <section class="star" aria-label="North star">
+      <div class="frame">
+        <p class="lead">My north star is simple:</p>
+        <q>Help people who aren’t experts get professional-quality results without having to learn professional tools.</q>
+      </div>
+      <p class="belief">It shapes what we build: a reimagined Crop, a vision for the Photo Editor, and AI edits that behave predictably instead of like a gamble.</p>
+    </section>
+
+    <section class="block" id="lead" aria-labelledby="lead-h">
+      <h2 id="lead-h">How I lead</h2>
+      <p class="intro">Four habits define how I lead.</p>
+      <div class="ways">
+        <div class="way">
+          <h3>I give ambiguity a direction.</h3>
+          <p>I turn open-ended opportunities into clear points of view, through competitive audits, vision work, and an imaging charter that gives the team a shared answer to “what are we building toward, and what are we not?”</p>
+        </div>
+        <div class="way">
+          <h3>I keep the quality bar visible.</h3>
+          <p>I stay hands-on with strategy and prototyping, so my feedback comes from the work itself, not from opinion.</p>
+        </div>
+        <div class="way">
+          <h3>I build teams through experience, not mandate.</h3>
+          <p>I would rather co-create than hand off, and I would rather design a moment that helps a team see a pattern than issue a directive about it. I hire carefully, give feedback that is specific and kind, and build the conditions in which designers grow.</p>
+        </div>
+        <div class="way">
+          <h3>I treat the system as part of the design.</h3>
+          <p>I work closely with product and engineering, and I fix process friction as readily as design problems, because good design needs a healthy system around it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="work" aria-labelledby="work-h">
+      <h2 id="work-h">Selected work</h2>
+      <p class="intro">Three projects: two with measured results, and one vision still in early exploration.</p>
+      <div class="work">
+
+        <article class="study">
+          <div>
+            <h3>Crop V2</h3>
+            <p>Crop is one of the most-used edits in Adobe Express, and in the multi-element editor it worked against people. We rebuilt it around a single rule: the frame stays put, and the photo moves beneath it.</p>
+            <p class="role">I set the direction and tied every decision to the north star. The design team led the hands-on design.</p>
+            <a class="go" href="https://claude.ai/artifact/2Vevf6iTyVD5BrYoAgFZdT" target="_blank" rel="noopener">Read the Crop V2 case study</a>
+          </div>
+          <div class="metrics">
+            <div class="metric"><b>+3.0%</b><span>Export rate, statistically significant</span></div>
+            <div class="metric"><b>+2.5%</b><span>Day 2 to 7 retention, statistically significant</span></div>
+          </div>
+        </article>
+
+        <article class="study">
+          <div>
+            <h3>Native Image Editor</h3>
+            <p>Someone who opens Express to fix one photo should land in an editor built for exactly that. We built it native and outcome-led for Android, then added a prompt bar so people can ask for the edit they want, with every tool still one tap away.</p>
+            <p class="role">I shaped the strategy and protected its focus. The design team led the hands-on design.</p>
+            <a class="go" href="https://claude.ai/artifact/SyVV2gfjzyt8Qbh8VWXu2H" target="_blank" rel="noopener">Read the Native Image Editor case study</a>
+          </div>
+          <div class="metrics">
+            <div class="metric"><b>+51%</b><span>Export rate for new Android users, native vs. before</span></div>
+            <div class="metric"><b>+93.8%</b><span>First-time action rate with the prompt bar</span></div>
+          </div>
+        </article>
+
+        <article class="study">
+          <div>
+            <h3>Expressive text in imaging</h3>
+            <p>Strategy for closing the design-skill gap between a photo and a finished composition, through text recipes that make good results reliable. It set the order of next year’s roadmap.</p>
+            <p class="role">All the text tools were already present. Users just didn't know how to reach a good-looking result. So we flipped the approach: show the outcome first through presets or recipes, let users add their text, and keep editing simple.</p>
+            <a class="go" href="https://claude.ai/artifact/YL8dPJsDtTyR45uyegYALC" target="_blank" rel="noopener">Read the Expressive text case study</a>
+          </div>
+          <div class="metrics">
+            <div class="metric fact"><b>4</b><span>Tiers of recipe intelligence, from generic to bespoke</span></div>
+            <div class="metric fact"><b>14</b><span>Recipes defined, each with editable text</span></div>
+          </div>
+        </article>
+
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Pratishtha Aswal, Design Manager, Adobe Express Imaging</p>
+  </footer>
+</div>
+
+</body>
+</html>

@@ -32,10 +32,10 @@ const StatementLine = ({ children, delay, reduce }) => (
 
 /* ─── Case studies — the dark room behind the gate ───────────── */
 const CASE_STUDIES = [
-  { id: 1, title: 'Crop V2', slug: 'crop-v2' },
-  { id: 2, title: 'Native Image Editor', slug: 'native-image-editor' },
-  { id: 3, title: 'Expressive Text', slug: 'expressive-text' },
-  { id: 4, title: 'Uprio', slug: 'uprio' },
+  { id: 1, title: 'Crop improvements: Give users precise control that leads to fewer redo steps', slug: 'crop-v2' },
+  { id: 2, title: 'Simplified image editor: Clear path from intent to result', slug: 'native-image-editor' },
+  { id: 3, title: 'Visual text presets: Less trial and error, more confident choices', slug: 'expressive-text' },
+  { id: 4, title: 'Uprio: An AI-powered ed-tech platform for personalised coaching', slug: 'uprio' },
 ]
 
 /* ─── Uprio — distilled from CaseStudy- Uprio/Content/Text.md ── */
@@ -210,7 +210,7 @@ const FORMATION = {
   years: '2009 – 2013',
 }
 
-const LINKEDIN_URL = 'https://linkedin.com/in/pratishtha-aswal2436366a'
+const LINKEDIN_URL = 'https://www.linkedin.com/in/pratishtha-aswal-2436366a/'
 
 /* ─── Uprio case study view ──────────────────────────────────── */
 const UprioCase = ({ onBack }) => {
@@ -396,90 +396,15 @@ const UprioCase = ({ onBack }) => {
   )
 }
 
-/* ─── Crop V2 case study view ───────────────────────────────── */
+/* ─── Crop improvements case study view ─────────────────────── */
 const CropV2Case = ({ onBack }) => {
   const reduce = useReducedMotion()
-  const photoRef = useRef(null)
-  const dragRef = useRef(null)
-  const [crop, setCrop] = useState({ x: 18, y: 16, w: 52, h: 62 })
-  const [dragging, setDragging] = useState(false)
 
   const reveal = (delay) => ({
     initial: { opacity: 0, y: 14 },
     animate: { opacity: 1, y: 0 },
     transition: { duration: reduce ? 0 : 0.7, ease: EASE, delay: reduce ? 0 : delay },
   })
-
-  const clamp = (next) => {
-    const w = Math.max(18, Math.min(100, next.w))
-    const h = Math.max(18, Math.min(100, next.h))
-    return {
-      w,
-      h,
-      x: Math.max(0, Math.min(100 - w, next.x)),
-      y: Math.max(0, Math.min(100 - h, next.y)),
-    }
-  }
-
-  const pointerPercent = (event) => {
-    const bounds = photoRef.current.getBoundingClientRect()
-    return {
-      x: ((event.clientX - bounds.left) / bounds.width) * 100,
-      y: ((event.clientY - bounds.top) / bounds.height) * 100,
-    }
-  }
-
-  const startDrag = (event) => {
-    const handle = event.target.dataset.handle || 'move'
-    dragRef.current = {
-      handle,
-      start: pointerPercent(event),
-      original: crop,
-    }
-    setDragging(true)
-    event.currentTarget.setPointerCapture(event.pointerId)
-  }
-
-  const moveDrag = (event) => {
-    const drag = dragRef.current
-    if (!drag) return
-    const point = pointerPercent(event)
-    const dx = point.x - drag.start.x
-    const dy = point.y - drag.start.y
-    const original = drag.original
-
-    if (drag.handle === 'move') {
-      setCrop(clamp({ ...original, x: original.x + dx, y: original.y + dy }))
-      return
-    }
-
-    let left = original.x
-    let top = original.y
-    let right = original.x + original.w
-    let bottom = original.y + original.h
-    if (drag.handle.includes('w')) left = Math.max(0, Math.min(right - 18, original.x + dx))
-    if (drag.handle.includes('e')) right = Math.min(100, Math.max(left + 18, right + dx))
-    if (drag.handle.includes('n')) top = Math.max(0, Math.min(bottom - 18, original.y + dy))
-    if (drag.handle.includes('s')) bottom = Math.min(100, Math.max(top + 18, bottom + dy))
-    setCrop({ x: left, y: top, w: right - left, h: bottom - top })
-  }
-
-  const endDrag = () => {
-    dragRef.current = null
-    setDragging(false)
-  }
-
-  const onCropKeyDown = (event) => {
-    const step = event.shiftKey ? 5 : 2
-    let next = { ...crop }
-    if (event.key === 'ArrowLeft') next = event.shiftKey ? { ...next, w: next.w - step } : { ...next, x: next.x - step }
-    else if (event.key === 'ArrowRight') next = event.shiftKey ? { ...next, w: next.w + step } : { ...next, x: next.x + step }
-    else if (event.key === 'ArrowUp') next = event.shiftKey ? { ...next, h: next.h - step } : { ...next, y: next.y - step }
-    else if (event.key === 'ArrowDown') next = event.shiftKey ? { ...next, h: next.h + step } : { ...next, y: next.y + step }
-    else return
-    event.preventDefault()
-    setCrop(clamp(next))
-  }
 
   const principles = [
     {
@@ -527,7 +452,7 @@ const CropV2Case = ({ onBack }) => {
     ['Hold the direction, trust the craft', 'My role was to make sure the team always knew what better meant, then get out of their way.'],
     ['Collect before you design', 'Scattered feedback became a shared evidence board and a problem the whole team could agree on.'],
     ['Design for the hardest case', 'An image hanging off a phone screen led to a model that works in every context.'],
-    ['Name the principle, not just the fix', 'Four principles made ten changes easier to review, build, and carry to other surfaces.'],
+    ['Name the principle, not just the fix', 'Four principles made twelve changes easier to review, build, and carry to other surfaces.'],
   ]
 
   return (
@@ -541,10 +466,12 @@ const CropV2Case = ({ onBack }) => {
         <motion.header className="crop-hero" {...reveal(0.1)}>
           <div className="crop-hero-copy">
             <p className="crop-kicker">Adobe Express · Imaging · 2026</p>
-            <h1>Crop V2: the frame is the control</h1>
+            <h1>Crop improvements: Give users precise control that leads to fewer redo steps</h1>
             <p className="crop-lede">
-              We rebuilt one of Adobe Express’s most-used edits around a single rule:
-              the frame stays put, and the photo moves beneath it.
+              Crop is one of the most-used edits in Adobe Express, but in the multi-element editor
+              it fought people at every step. We rebuilt it around one idea: the crop frame is the
+              control, and the image is the content inside it. More crops turned into finished
+              exports, and more people came back.
             </p>
             <div className="crop-meta">
               <span><b>Role</b> Design manager</span>
@@ -553,47 +480,11 @@ const CropV2Case = ({ onBack }) => {
             </div>
           </div>
 
-          <div className="crop-playground">
-            <div className="crop-photo" ref={photoRef}>
-              <svg viewBox="0 0 400 300" aria-hidden="true">
-                <defs>
-                  <linearGradient id="crop-sky" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="#7D5CFF" />
-                    <stop offset=".55" stopColor="#FF9FB2" />
-                    <stop offset="1" stopColor="#FFD39A" />
-                  </linearGradient>
-                </defs>
-                <rect width="400" height="300" fill="url(#crop-sky)" />
-                <circle cx="262" cy="150" r="44" fill="#FFF1C9" />
-                <path d="M0 210 C60 170 110 175 160 200 S260 160 320 185 S380 200 400 190 V300 H0Z" fill="#6B3FA8" />
-                <path d="M0 240 C70 215 130 230 190 245 S300 220 400 238 V300 H0Z" fill="#3E2470" />
-                <path d="M0 268 C90 255 170 262 250 272 S350 262 400 266 V300 H0Z" fill="#24143F" />
-              </svg>
-              <div
-                className={`crop-frame${dragging ? ' is-dragging' : ''}`}
-                role="group"
-                tabIndex="0"
-                aria-label="Interactive crop frame"
-                onPointerDown={startDrag}
-                onPointerMove={moveDrag}
-                onPointerUp={endDrag}
-                onPointerCancel={endDrag}
-                onKeyDown={onCropKeyDown}
-                style={{ left: `${crop.x}%`, top: `${crop.y}%`, width: `${crop.w}%`, height: `${crop.h}%` }}
-              >
-                <span className="crop-grid" />
-                {['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].map((handle) => (
-                  <span className={`crop-handle crop-handle--${handle}`} data-handle={handle} key={handle} />
-                ))}
-              </div>
-            </div>
-            <p className="crop-instruction">Try it — drag the frame or resize it</p>
-          </div>
         </motion.header>
 
         <motion.section className="crop-section" {...reveal(0.2)}>
           <p className="crop-kicker">The problem</p>
-          <h2>Crop was broken. The bug report disagreed.</h2>
+          <h2>Everyone used the crop tool, nobody liked it</h2>
           <p className="crop-body">
             Complaints came from research, internal testers, partner teams, and feedback.
             One partner team filed crop as a bug and it was closed as “working as designed.”
@@ -657,7 +548,7 @@ const CropV2Case = ({ onBack }) => {
 
         <motion.section className="crop-section" {...reveal(0.5)}>
           <p className="crop-kicker">The designs</p>
-          <h2>One mental model across desktop and mobile</h2>
+          <h2 className="crop-design-heading">One mental model across desktop and mobile</h2>
           <div className="crop-design-grid">
             {[
               ['Starting point', 'Frames drift apart, empty space appears, and controls disappear.'],
@@ -701,19 +592,19 @@ const CropV2Case = ({ onBack }) => {
           <p className="crop-kicker">The A/B test</p>
           <h2>Both metrics moved</h2>
           <p className="crop-body">
-            Existing crop was tested against Crop V2 for desktop and mobile users who opened crop,
-            August 14–September 11, 2026.
+            Existing crop was tested against the updated experience for desktop and mobile users
+            who opened crop, August 14–September 11, 2026.
           </p>
           <div className="crop-metrics">
             <article>
               <strong>+3.0%</strong>
               <h3>Export rate</h3>
-              <p>56.9% before → 58.6% with Crop V2</p>
+              <p>56.9% before → 58.6% with the update</p>
             </article>
             <article>
               <strong>+2.5%</strong>
               <h3>Day 2–7 retention</h3>
-              <p>44.1% before → 45.2% with Crop V2</p>
+              <p>44.1% before → 45.2% with the update</p>
             </article>
           </div>
         </motion.section>
@@ -762,7 +653,7 @@ const CropV2Case = ({ onBack }) => {
   )
 }
 
-/* ─── Native Image Editor case study ────────────────────────── */
+/* ─── Simplified image editor: Clear path from intent to result ── */
 const NativeImageEditorCase = ({ onBack }) => {
   const reduce = useReducedMotion()
 
@@ -788,9 +679,9 @@ const NativeImageEditorCase = ({ onBack }) => {
   ]
 
   const principles = [
-    ['Foundations first', 'The biggest lift came from a native build with no UX changes. Speed and focus came before AI, making the next phase possible.'],
+    ['Foundations first', 'The biggest lift came from a native build with a lean image editor. Speed and focus came before AI, making the next phase possible.'],
     ['AI earns trust through reliability', 'A follow-up planner experiment exposed timeouts, unsupported requests, and errors that cost exports. Those need fixing before it can scale.'],
-    ['The work travels', 'The Native Image Editor ships inside Nimbus for Android; the focused editor is also being tested on iOS.'],
+    ['The work travels', 'The simplified image editing experience is available in the Android app; the focused editor is also being tested on iOS.'],
   ]
 
   return (
@@ -804,7 +695,7 @@ const NativeImageEditorCase = ({ onBack }) => {
         <motion.header className="native-hero" {...reveal(0.1)}>
           <div className="native-hero-copy">
             <p className="native-kicker">Adobe Express · Imaging · 2026</p>
-            <h1>Native Image Editor: one photo, one job</h1>
+            <h1>Simplified image editor: Clear path from intent to result</h1>
             <p className="native-lede">
               Most people who open Express to fix one photo want a good-looking image, quickly.
               We built a focused native editor around that need. After making it fast and simple,
@@ -908,8 +799,9 @@ const NativeImageEditorCase = ({ onBack }) => {
           <p className="native-kicker">Phase 1 · Experiment</p>
           <h2>Faster, and more finished</h2>
           <p className="native-body">
-            A/B test with new Android users, April 28–May 18, 2026. The treatment was the native
-            build with no UX changes, isolating the impact of speed and focus.
+            A/B test with new Android users, April 28–May 18, 2026. The focused tooling, output
+            based options, and native build versus the web build, all led to a faster editor that
+            users returned to.
           </p>
           <div className="native-results">
             <article>
@@ -947,13 +839,13 @@ const NativeImageEditorCase = ({ onBack }) => {
           <p className="native-body">
             With a fast, focused editor in place, we could ask the bigger question: would people
             rather tap through tools or describe the edit? We designed a manual-first versus
-            prompt-first experiment, aligned to Nimbus so the winner could carry into the next-generation app.
+            prompt-first experiment so the winning approach could carry into the next-generation app.
           </p>
           <div className="native-decisions">
             <article><h3>Keep the tools in sight</h3><p>Manual tools mattered in user studies and usage data, so they stayed visible. The prompt joined them; it didn’t replace them.</p></article>
             <article><h3>Suggestions to get started</h3><p>Ready-made generative edits helped people past a blank text box. Prompts cached after first load to stay fast.</p></article>
             <article><h3>Preserve work through sign-in</h3><p>The image and manual edits survive whether sign-in happens before choosing a tool or after choosing a prompt.</p></article>
-            <article><h3>Draw on familiar patterns</h3><p>Prompt fields grow to a maximum height instead of showing a scrollbar. Processing animations were aligned with Nimbus and built once.</p></article>
+            <article><h3>Draw on familiar patterns</h3><p>Prompt fields grow to a maximum height instead of showing a scrollbar. Processing animations followed shared patterns and were built once.</p></article>
           </div>
           <p className="native-footnote">The experiment stayed narrow: one question, manual-first versus prompt-first, without adding unrelated features.</p>
         </motion.section>
@@ -1053,7 +945,7 @@ const NativeImageEditorCase = ({ onBack }) => {
   )
 }
 
-/* ─── Expressive Text case study ────────────────────────────── */
+/* ─── Visual text presets case study ───────────────────────── */
 const ExpressiveTextCase = ({ onBack }) => {
   const reduce = useReducedMotion()
 
@@ -1084,10 +976,10 @@ const ExpressiveTextCase = ({ onBack }) => {
     },
   ]
   const leadership = [
-    ['I framed the question', 'How might we turn a photo and a text message into a designed composition? Everything else was built to answer it.'],
-    ['I named the gap', 'People know how to edit text. They may not know what it can become. The goal shifted from more tools to showing the possibility.'],
-    ['I built a system, not a gallery', 'A recipe bundles the design decisions people lack into something a system can choose, adapt, and apply.'],
-    ['I set the guardrails for AI', 'AI can make the creative decision inside a design language, while the text stays editable.'],
+    ['Framed the question', 'How might we turn a photo and a text message into a designed composition? Everything else was built to answer it.'],
+    ['Named the gap', 'People know how to edit text. They may not know what it can become. The goal shifted from more tools to showing the possibility.'],
+    ['Built a system, not a gallery', 'A recipe bundles the design decisions people lack into something a system can choose, adapt, and apply.'],
+    ['Set the guardrails for AI', 'AI can make the creative decision inside a design language, while the text stays editable.'],
   ]
   const safeguards = [
     ['The right recipe for the image', 'Recommendations follow image and intent, using a map of 24 image types and traits against 14 recipes.'],
@@ -1107,7 +999,7 @@ const ExpressiveTextCase = ({ onBack }) => {
         <motion.header className="expressive-hero" {...reveal(0.1)}>
           <div>
             <p className="expressive-kicker">Adobe Express · Imaging · 2026</p>
-            <h1>Expressive text: what a caption can become</h1>
+            <h1>Visual text presets: Less trial and error, more confident choices</h1>
             <p className="expressive-lede">
               People can add text to a photo, but shaping it into a polished composition takes
               design judgment. This strategy explores how recipes can make those decisions easier
@@ -1125,12 +1017,13 @@ const ExpressiveTextCase = ({ onBack }) => {
           <p className="expressive-kicker">The strategy</p>
           <h2>From text tools to showing what text can become</h2>
           <p className="expressive-body">
-            I led the strategy and early exploration. The design team has since started a deep
-            dive on a full feature.
+            All the text tools were already present. Users just didn't know how to reach a
+            good-looking result. So we flipped the approach: show the outcome first through
+            presets or recipes, let users add their text, and keep editing simple.
           </p>
           <blockquote className="expressive-quote">
             <span>Strategy in one line</span>
-            People can edit text. Show them what it can become.
+            Users can already edit text. Our opportunity was to show them what it could become.
           </blockquote>
         </motion.section>
 
@@ -1255,12 +1148,20 @@ const ExpressiveTextCase = ({ onBack }) => {
         </motion.section>
 
         <motion.section className="expressive-section expressive-closing" {...reveal(1)}>
-          <p className="expressive-kicker">Key takeaways</p>
-          <h2>Name the gap. Give the system a vocabulary. Hand over with guardrails.</h2>
+          <h2>Key takeaways</h2>
           <div className="expressive-takeaways">
-            <p>What people couldn’t see mattered more than what they couldn’t do.</p>
-            <p>The recipe gave design, product, and AI one word to build on.</p>
-            <p>Strategy earns its keep when the next team can go further than I would have.</p>
+            <article>
+              <h3>Name the gap, not the feature</h3>
+              <p>What people couldn’t see mattered more than what they couldn’t do.</p>
+            </article>
+            <article>
+              <h3>Give the system a vocabulary</h3>
+              <p>The recipe gave design, product and AI one word to build on.</p>
+            </article>
+            <article>
+              <h3>Hand over with guardrails</h3>
+              <p>Strategy earns its keep when the next team can go further than I would have.</p>
+            </article>
           </div>
         </motion.section>
 
@@ -1365,6 +1266,19 @@ export default function App() {
   const [value, setValue] = useState('')
   const siteRef = useRef(null)
   const inputRef = useRef(null)
+  const cursorRef = useRef(null)
+
+  const moveCursor = (event) => {
+    const cursor = cursorRef.current
+    if (!cursor || event.pointerType === 'touch') return
+
+    cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`
+    cursor.style.opacity = '1'
+  }
+
+  const hideCursor = () => {
+    if (cursorRef.current) cursorRef.current.style.opacity = '0'
+  }
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -1386,15 +1300,34 @@ export default function App() {
 
   const goHome = () => {
     setView('home')
+    setEntered(false)
+    setOpenCase(null)
+    setFocus(false)
+    setValue('')
     siteRef.current?.scrollTo(0, 0)
     setHasScrolled(false)
   }
+
+  const goToWork = () => {
+    setView('home')
+    setOpenCase(null)
+    siteRef.current?.scrollTo(0, 0)
+    setHasScrolled(false)
+    if (!entered) window.setTimeout(() => inputRef.current?.focus(), 0)
+  }
+
+  const darkNav =
+    view === 'home' &&
+    entered &&
+    openCase === 'uprio'
 
   return (
     <div
       className="site"
       ref={siteRef}
       onScroll={(event) => setHasScrolled(event.currentTarget.scrollTop > 24)}
+      onPointerMove={moveCursor}
+      onPointerLeave={hideCursor}
     >
       {view === 'resume' ? (
         <ResumePage onReturn={goHome} />
@@ -1498,7 +1431,7 @@ export default function App() {
               <div className="landing-ways">
                 <article className="landing-way">
                   <h3>I give ambiguity a direction.</h3>
-                  <p>I turn open-ended opportunities into clear points of view, through competitive audits, vision work, and an imaging charter that gives the team a shared answer to “what are we building toward, and what are we not?”</p>
+                  <p>I turn open-ended opportunities into clear points of view, through competitive audits, vision work, and a north star goal that gives the team a shared answer to “what are we building toward, and what are we not?”</p>
                 </article>
                 <article className="landing-way">
                   <h3>I keep the quality bar visible.</h3>
@@ -1506,7 +1439,7 @@ export default function App() {
                 </article>
                 <article className="landing-way">
                   <h3>I build teams through experience, not mandate.</h3>
-                  <p>I would rather co-create than hand off, and I would rather design a moment that helps a team see a pattern than issue a directive about it. I hire carefully, give feedback that is specific and kind, and build the conditions in which designers grow.</p>
+                  <p>I would rather co-create than hand off, and I would rather design a moment that helps a team see a pattern than issue a directive about it. I give feedback that is specific and kind, and build the conditions in which designers grow.</p>
                 </article>
                 <article className="landing-way">
                   <h3>I treat the system as part of the design.</h3>
@@ -1556,29 +1489,28 @@ export default function App() {
               <ExpressiveTextCase onBack={() => setOpenCase(null)} />
             ) : (
               <div className="deck-inner">
-                <p className="deck-name">Pratishtha Aswal</p>
-
                 <div className="deck-center">
                   <h2 className="deck-title">Case Studies.</h2>
 
                   <div className="case-index">
                     {CASE_STUDIES.map((cs) => (
-                      <div
-                        className={cs.title ? 'case-row case-row--filled' : 'case-row'}
-                        key={cs.id}
-                      >
-                        <span className="case-numeral">{String(cs.id).padStart(2, '0')}</span>
-                        {cs.title ? (
-                          <button className="case-title case-title--link" onClick={() => setOpenCase(cs.slug)}>
-                            {cs.title}
-                          </button>
-                        ) : (
-                          <span className="case-title case-title--empty" aria-hidden="true" />
-                        )}
-                        {cs.title && (
+                      cs.title ? (
+                        <button
+                          className="case-row case-row--filled"
+                          key={cs.id}
+                          type="button"
+                          onClick={() => setOpenCase(cs.slug)}
+                        >
+                          <span className="case-numeral" aria-hidden="true">{String(cs.id).padStart(2, '0')}</span>
+                          <span className="case-title">{cs.title}</span>
                           <span className="case-chevron" aria-hidden="true">→</span>
-                        )}
-                      </div>
+                        </button>
+                      ) : (
+                        <div className="case-row" key={cs.id}>
+                          <span className="case-numeral">{String(cs.id).padStart(2, '0')}</span>
+                          <span className="case-title case-title--empty" aria-hidden="true" />
+                        </div>
+                      )
                     ))}
                   </div>
                 </div>
@@ -1603,6 +1535,12 @@ export default function App() {
           </motion.main>
         </>
       )}
+      <nav className={darkNav ? 'top-nav top-nav--dark' : 'top-nav'} aria-label="Primary navigation">
+        <button type="button" aria-current={view === 'home' && !entered ? 'page' : undefined} onClick={goHome}>Home</button>
+        <button type="button" aria-current={view === 'home' && entered ? 'page' : undefined} onClick={goToWork}>Work</button>
+        <button type="button" aria-current={view === 'resume' ? 'page' : undefined} onClick={goToResume}>Resume</button>
+      </nav>
+      <div className="custom-cursor" ref={cursorRef} aria-hidden="true" />
     </div>
   )
 }
