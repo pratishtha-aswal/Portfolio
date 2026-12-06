@@ -1962,3 +1962,22 @@
 .expressive-page .deck-return:hover {
   color: var(--ink);
 }
+
+.crop-page .crop-section h2 {
+  font-size: clamp(2rem, 3vw, 2.5rem);
+}
+
+.crop-page h3,
+.crop-page .crop-design figcaption b,
+.crop-page .crop-timeline b,
+.crop-page .crop-lede,
+.crop-page .crop-body,
+.crop-page .crop-quote,
+.crop-page .crop-notes blockquote,
+.crop-page .crop-design figcaption span,
+.crop-page .crop-principles p,
+.crop-page .crop-takeaways p,
+.crop-page .crop-metrics p,
+.crop-page .crop-timeline li {
+  font-size: 1rem;
+}
