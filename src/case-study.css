@@ -428,6 +428,34 @@
   letter-spacing: -.02em;
 }
 
+.crop-feedback-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.crop-feedback-card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--hairline);
+  background: #fff;
+}
+
+.crop-feedback-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.crop-feedback-card p {
+  font-size: .84rem;
+  line-height: 1.65;
+}
+
 .crop-quote {
   max-width: 680px;
   margin: var(--space-5) 0 0;
@@ -655,6 +683,10 @@
     grid-template-columns: 1fr;
   }
 
+  .crop-feedback-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .crop-notes,
   .crop-design-grid,
   .crop-principles,
@@ -673,6 +705,12 @@
 
   .crop-instruction {
     text-align: left;
+  }
+}
+
+@media (max-width: 520px) {
+  .crop-feedback-grid {
+    grid-template-columns: 1fr;
   }
 }
 
