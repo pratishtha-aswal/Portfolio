@@ -482,10 +482,45 @@ const CropV2Case = ({ onBack }) => {
   }
 
   const principles = [
-    ['Focus on the crop, not the clutter', 'Focus ghosting, clear frame, clean canvas, and thirds shown only while dragging.'],
-    ['Never lose the controls', 'Always-visible handles, side resize targets, guardrails, and bounded dragging.'],
-    ['Never leave the frame empty', 'Scale and rotate to fill, image snap, and rotation guardrails prevent empty corners.'],
-    ['Respect what you meant', 'Composition holds across image adjustments and aspect-ratio changes.'],
+    {
+      title: 'Focus on the crop, not the clutter',
+      changes: [
+        ['Focus ghosting', 'The active image stays sharp while everything else fades back.'],
+        ['Idle and active opacity', 'The area outside the crop dims differently at rest and mid-drag.'],
+        ['Clean frame', 'Decorations are hidden while you crop.'],
+        ['Grid on demand', "The thirds grid shows up only while you're dragging."],
+      ],
+      fixes: 'Noise and jumps',
+    },
+    {
+      title: 'Never lose the controls',
+      changes: [
+        ['Always-visible handles', "They stay on screen and can't be panned away."],
+        ['Side handles', 'Edges can be dragged, not just corners.'],
+        ['Handle guardrails', 'Handles stay within valid limits.'],
+        ['Bounded dragging', "Handles can't be pulled past the image."],
+      ],
+      fixes: 'Too many frames, lost handles',
+    },
+    {
+      title: 'Never leave the frame empty',
+      changes: [
+        ['Scale and rotate to fill', 'Rotating scales the image so no empty corners appear.'],
+        ['Image snap', 'The image always covers the crop area.'],
+        ['Rotate guardrails', 'Rotation stays in a valid range.'],
+      ],
+      fixes: 'The wrong mental model',
+    },
+    {
+      title: 'Respect what you meant',
+      changes: [
+        [
+          'Intent-aware cropping',
+          'Your composition holds when you adjust the image or switch aspect ratio, and the frame stays inside the image.',
+        ],
+      ],
+      fixes: 'The wrong mental model, format-first friction',
+    },
   ]
 
   const takeaways = [
@@ -633,13 +668,18 @@ const CropV2Case = ({ onBack }) => {
 
         <motion.section className="crop-section" {...reveal(0.6)}>
           <p className="crop-kicker">Principles</p>
-          <h2>Four principles, ten changes</h2>
+          <h2>Four principles, twelve changes</h2>
           <div className="crop-principles">
-            {principles.map(([title, text], index) => (
+            {principles.map(({ title, changes, fixes }, index) => (
               <article key={title}>
                 <span>{String(index + 1).padStart(2, '0')}</span>
                 <h3>{title}</h3>
-                <p>{text}</p>
+                <ul className="crop-principle-changes">
+                  {changes.map(([name, description]) => (
+                    <li key={name}><strong>{name}.</strong> {description}</li>
+                  ))}
+                </ul>
+                <p className="crop-principle-fixes"><strong>Fixes:</strong> {fixes}</p>
               </article>
             ))}
           </div>

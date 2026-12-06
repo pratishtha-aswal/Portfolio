@@ -556,6 +556,29 @@
   color: var(--copper);
 }
 
+.crop-principle-changes {
+  display: grid;
+  gap: var(--space-3);
+  padding-left: var(--space-4);
+  font-family: var(--font-sans);
+  font-size: .84rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.crop-principle-changes li::marker {
+  color: var(--copper);
+}
+
+.crop-principle-changes strong,
+.crop-principle-fixes strong {
+  color: var(--ink);
+}
+
+.crop-principle-fixes {
+  margin-top: var(--space-4);
+}
+
 .crop-principles h3,
 .crop-takeaways h3,
 .crop-metrics h3 {
