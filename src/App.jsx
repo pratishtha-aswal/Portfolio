@@ -1523,7 +1523,15 @@ export default function App() {
               </motion.section>
             </div>
 
-            <section id="landing-lead" className="landing-lead" aria-labelledby="landing-lead-heading">
+            <motion.section
+              id="landing-lead"
+              className="landing-lead"
+              aria-labelledby="landing-lead-heading"
+              initial={reduce ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: reduce ? 0 : 0.65, ease: EASE }}
+            >
               <h2 id="landing-lead-heading">How I lead</h2>
               <p className="landing-lead-intro">Four habits define how I lead.</p>
               <div className="landing-ways">
@@ -1544,7 +1552,7 @@ export default function App() {
                   <p>I work closely with product and engineering, and I fix process friction as readily as design problems, because good design needs a healthy system around it.</p>
                 </article>
               </div>
-            </section>
+            </motion.section>
 
             <footer className="foot">
               <button className="foot-resume" onClick={goToResume}>Resume</button>
