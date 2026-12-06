@@ -2199,3 +2199,30 @@
   font-style: normal;
   font-weight: 600;
 }
+
+.native-page .native-band--one {
+  gap: var(--space-3);
+  padding: var(--space-6);
+  padding-top: var(--space-8);
+}
+
+.native-page .native-band--one h2 {
+  max-width: none;
+  font-size: clamp(1.125rem, 3vw, 2rem);
+  white-space: nowrap;
+}
+
+.native-page .native-band--one .native-speed {
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.native-page .native-band--one .native-speed article {
+  gap: var(--space-2);
+  padding: 0;
+  border: 0;
+}
+
+.native-page .native-band--one .native-footnote {
+  margin-top: 0;
+}
