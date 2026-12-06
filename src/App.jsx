@@ -1121,7 +1121,86 @@ const ExpressiveTextCase = ({ onBack }) => {
           </div>
         </motion.header>
 
-        <motion.section className="expressive-section expressive-exploration" {...reveal(0.2)}>
+        <motion.section className="expressive-section" {...reveal(0.2)}>
+          <p className="expressive-kicker">The strategy</p>
+          <h2>From text tools to showing what text can become</h2>
+          <p className="expressive-body">
+            I led the strategy and early exploration. The design team has since started a deep
+            dive on a full feature.
+          </p>
+          <blockquote className="expressive-quote">
+            <span>Strategy in one line</span>
+            People can edit text. Show them what it can become.
+          </blockquote>
+        </motion.section>
+
+        <motion.section className="expressive-section" {...reveal(0.3)}>
+          <p className="expressive-kicker">Leadership</p>
+          <h2>How I led this</h2>
+          <div className="expressive-card-grid">
+            {leadership.map(([title, body]) => (
+              <article key={title}><h3>{title}</h3><p>{body}</p></article>
+            ))}
+          </div>
+        </motion.section>
+
+        <motion.section className="expressive-section" {...reveal(0.4)}>
+          <p className="expressive-kicker">Audience</p>
+          <h2>Intent decides what “good” looks like</h2>
+          <p className="expressive-body">
+            Images and goals create different expectations for a good text composition.
+            We grouped those expectations by intent.
+          </p>
+          <div className="expressive-intents">
+            {intents.map((segment) => (
+              <article key={segment.title}>
+                <h3>{segment.title}</h3>
+                <p className="expressive-intent">{segment.intent}</p>
+                <p>{segment.description}</p>
+                <ul>
+                  {segment.recipes.map((tag) => <li key={tag}>{tag}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </motion.section>
+
+        <motion.section className="expressive-section" {...reveal(0.5)}>
+          <p className="expressive-kicker">The skill gap</p>
+          <h2>Recipes take on the design judgement</h2>
+          <p className="expressive-body">
+            People arrive with a photo and know what to write. What they lack is the design
+            judgement in between. Each recipe handles a decision so they don’t have to.
+          </p>
+          <ol className="expressive-flow">
+            <li><b>Photo</b><span>I bring the image</span></li>
+            <li><b>Text</b><span>I know what to write</span></li>
+            <li className="is-gap"><b>Composition and styling</b><span>I have to figure it out</span></li>
+            <li><b>Edit</b><span>I refine it</span></li>
+          </ol>
+          <div className="expressive-decisions">
+            <article><b>Where should text go?</b><span>Placement: find open space, subject, surface, and depth.</span></article>
+            <article><b>How should text interact with the image?</b><span>Composition: behind the subject, along a contour, on the ground, or as a caption.</span></article>
+            <article><b>What combination works?</b><span>Typographic taste: bundle type, scale, colour, hierarchy, and treatment.</span></article>
+          </div>
+        </motion.section>
+
+        <motion.section className="expressive-section expressive-ladder" {...reveal(0.6)}>
+          <p className="expressive-kicker">Recipe intelligence</p>
+          <h2>One ladder, four steps of intelligence</h2>
+          <div className="expressive-ladder-grid">
+            {[
+              ['01', 'Generic', 'Fixed, predefined treatments.'],
+              ['02', 'Image-aware', 'Adapts to composition and negative space.'],
+              ['03', 'Intelligent', 'AI decides how text meets the image.'],
+              ['04', 'Bespoke', 'Generated from guardrails, intent, and the image.'],
+            ].map(([number, title, body]) => (
+              <article key={number}><span>{number}</span><h3>{title}</h3><p>{body}</p></article>
+            ))}
+          </div>
+        </motion.section>
+
+        <motion.section className="expressive-section expressive-exploration" {...reveal(0.7)}>
           <h2>The early exploration, in motion</h2>
           <p className="expressive-body">
             An early demo in the Express AI Photo Editor (beta): add a word, pick a recipe
@@ -1145,85 +1224,6 @@ const ExpressiveTextCase = ({ onBack }) => {
               About 1 min 35 sec.
             </figcaption>
           </figure>
-        </motion.section>
-
-        <motion.section className="expressive-section" {...reveal(0.3)}>
-          <p className="expressive-kicker">The strategy</p>
-          <h2>From text tools to showing what text can become</h2>
-          <p className="expressive-body">
-            I led the strategy and early exploration. The design team has since started a deep
-            dive on a full feature.
-          </p>
-          <blockquote className="expressive-quote">
-            <span>Strategy in one line</span>
-            People can edit text. Show them what it can become.
-          </blockquote>
-        </motion.section>
-
-        <motion.section className="expressive-section" {...reveal(0.4)}>
-          <p className="expressive-kicker">Leadership</p>
-          <h2>How I led this</h2>
-          <div className="expressive-card-grid">
-            {leadership.map(([title, body]) => (
-              <article key={title}><h3>{title}</h3><p>{body}</p></article>
-            ))}
-          </div>
-        </motion.section>
-
-        <motion.section className="expressive-section" {...reveal(0.5)}>
-          <p className="expressive-kicker">Audience</p>
-          <h2>Intent decides what “good” looks like</h2>
-          <p className="expressive-body">
-            Images and goals create different expectations for a good text composition.
-            We grouped those expectations by intent.
-          </p>
-          <div className="expressive-intents">
-            {intents.map((segment) => (
-              <article key={segment.title}>
-                <h3>{segment.title}</h3>
-                <p className="expressive-intent">{segment.intent}</p>
-                <p>{segment.description}</p>
-                <ul>
-                  {segment.recipes.map((tag) => <li key={tag}>{tag}</li>)}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </motion.section>
-
-        <motion.section className="expressive-section" {...reveal(0.6)}>
-          <p className="expressive-kicker">The skill gap</p>
-          <h2>Recipes take on the design judgement</h2>
-          <p className="expressive-body">
-            People arrive with a photo and know what to write. What they lack is the design
-            judgement in between. Each recipe handles a decision so they don’t have to.
-          </p>
-          <ol className="expressive-flow">
-            <li><b>Photo</b><span>I bring the image</span></li>
-            <li><b>Text</b><span>I know what to write</span></li>
-            <li className="is-gap"><b>Composition and styling</b><span>I have to figure it out</span></li>
-            <li><b>Edit</b><span>I refine it</span></li>
-          </ol>
-          <div className="expressive-decisions">
-            <article><b>Where should text go?</b><span>Placement: find open space, subject, surface, and depth.</span></article>
-            <article><b>How should text interact with the image?</b><span>Composition: behind the subject, along a contour, on the ground, or as a caption.</span></article>
-            <article><b>What combination works?</b><span>Typographic taste: bundle type, scale, colour, hierarchy, and treatment.</span></article>
-          </div>
-        </motion.section>
-
-        <motion.section className="expressive-section expressive-ladder" {...reveal(0.7)}>
-          <p className="expressive-kicker">Recipe intelligence</p>
-          <h2>One ladder, four steps of intelligence</h2>
-          <div className="expressive-ladder-grid">
-            {[
-              ['01', 'Generic', 'Fixed, predefined treatments.'],
-              ['02', 'Image-aware', 'Adapts to composition and negative space.'],
-              ['03', 'Intelligent', 'AI decides how text meets the image.'],
-              ['04', 'Bespoke', 'Generated from guardrails, intent, and the image.'],
-            ].map(([number, title, body]) => (
-              <article key={number}><span>{number}</span><h3>{title}</h3><p>{body}</p></article>
-            ))}
-          </div>
         </motion.section>
 
         <motion.section className="expressive-section" {...reveal(0.8)}>
