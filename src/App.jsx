@@ -34,7 +34,7 @@ const StatementLine = ({ children, delay, reduce }) => (
 const CASE_STUDIES = [
   { id: 1, title: 'Uprio', slug: 'uprio' },
   { id: 2, title: 'Crop V2', slug: 'crop-v2' },
-  { id: 3, title: null },
+  { id: 3, title: 'Native Image Editor', slug: 'native-image-editor' },
   { id: 4, title: null },
 ]
 
@@ -695,6 +695,309 @@ const CropV2Case = ({ onBack }) => {
   )
 }
 
+/* ─── Native Image Editor case study ────────────────────────── */
+const NativeImageEditorCase = ({ onBack }) => {
+  const reduce = useReducedMotion()
+  const [mode, setMode] = useState('prompt')
+  const [effect, setEffect] = useState('')
+  const [selectedTool, setSelectedTool] = useState('')
+
+  const reveal = (delay) => ({
+    initial: { opacity: 0, y: 14 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: reduce ? 0 : 0.7, ease: EASE, delay: reduce ? 0 : delay },
+  })
+
+  const filters = {
+    enhance: 'saturate(1.25) contrast(1.08)',
+    adjust: 'brightness(1.12) contrast(1.05)',
+    filter: 'sepia(.45) saturate(1.2)',
+    golden: 'sepia(.35) saturate(1.5) hue-rotate(-12deg) brightness(1.05)',
+    moody: 'contrast(1.35) saturate(.75) brightness(.85)',
+    bw: 'grayscale(1) contrast(1.15)',
+  }
+
+  const applyEdit = (key, tool = '') => {
+    setEffect(filters[key] || '')
+    setSelectedTool(tool)
+  }
+
+  const phases = [
+    ['01', 'Make single-image editing simple', 'Move photo editing out of the multi-element design editor and into a native, focused editor with everyday tools front and centre.'],
+    ['02', 'Make editing agentic', 'Add a prompt bar and suggestions so people can describe an edit, while keeping every manual tool one tap away.'],
+  ]
+
+  const tools = [
+    ['Erase', '+601%'],
+    ['Filters', '+256%'],
+    ['Auto-enhance', '+173%'],
+    ['Transform', '+133%'],
+    ['Adjustments', '+78%'],
+    ['Crop', '+64%'],
+    ['Remove background', '+30%'],
+  ]
+
+  const principles = [
+    ['Foundations first', 'The biggest lift came from a native build with no UX changes. Speed and focus came before AI, making the next phase possible.'],
+    ['AI earns trust through reliability', 'A follow-up planner experiment exposed timeouts, unsupported requests, and errors that cost exports. Those need fixing before it can scale.'],
+    ['The work travels', 'The Native Image Editor ships inside Nimbus for Android; the focused editor is also being tested on iOS.'],
+  ]
+
+  return (
+    <motion.div
+      className="native-case native-page"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: reduce ? 0 : 0.5, ease: 'linear' }}
+    >
+      <div className="native-case-inner">
+        <motion.header className="native-hero" {...reveal(0.1)}>
+          <div className="native-hero-copy">
+            <p className="native-kicker">Adobe Express · Imaging · 2026</p>
+            <h1>Native Image Editor: one photo, one job</h1>
+            <p className="native-lede">
+              Most people who open Express to fix one photo want a good-looking image, quickly.
+              We built a focused editor around the outcome, not the toolbox — first native and fast,
+              then conversational, with every tool still one tap away.
+            </p>
+            <div className="native-meta">
+              <span><b>Role</b> Design manager, strategy and direction</span>
+              <span><b>Team</b> Design team led hands-on execution</span>
+              <span><b>Surface</b> Android native editor</span>
+            </div>
+          </div>
+
+          <div className="native-demo">
+            <div className="native-mode" role="group" aria-label="Editor demo mode">
+              <button type="button" aria-pressed={mode === 'manual'} onClick={() => setMode('manual')}>Phase 1: tools</button>
+              <button type="button" aria-pressed={mode === 'prompt'} onClick={() => setMode('prompt')}>Phase 2: tools + prompt</button>
+            </div>
+            <div className="native-phone">
+              <div className="native-screen">
+                <div className="native-topbar"><span aria-hidden="true">←</span><b>Photo Editor</b><span className="native-export">Export</span></div>
+                <div className="native-canvas">
+                  <svg viewBox="0 0 300 380" role="img" aria-label="Illustration of a lake at sunset" style={{ filter: effect }}>
+                    <defs>
+                      <linearGradient id="native-sky" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stopColor="#3FA6C9" />
+                        <stop offset=".6" stopColor="#9FD6C8" />
+                        <stop offset="1" stopColor="#F7E4B0" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="300" height="380" fill="url(#native-sky)" />
+                    <circle cx="205" cy="150" r="34" fill="#FFF4CF" />
+                    <path d="M0 220 L60 160 L110 205 L170 140 L240 210 L300 170 V260 H0Z" fill="#2F6B5E" />
+                    <rect y="250" width="300" height="130" fill="#4F9DB3" />
+                    <path d="M0 262 H300 M20 290 H140 M170 300 H290 M40 330 H200" stroke="#BDE3EC" strokeWidth="3" opacity=".6" />
+                    <path d="M90 300 l40 -8 l40 8 l-6 10 h-68z" fill="#C7623F" />
+                  </svg>
+                </div>
+                {mode === 'prompt' && (
+                  <div className="native-prompt-area">
+                    <div className="native-suggestions" aria-label="Suggested edits">
+                      <button type="button" onClick={() => applyEdit('golden')}>✦ Golden hour</button>
+                      <button type="button" onClick={() => applyEdit('moody')}>✦ Moody</button>
+                      <button type="button" onClick={() => applyEdit('bw')}>✦ Black &amp; white</button>
+                    </div>
+                    <div className="native-prompt-input"><span>Describe your edit</span><button type="button" aria-label="Apply golden hour edit" onClick={() => applyEdit('golden')}>↑</button></div>
+                  </div>
+                )}
+                <div className="native-toolrow" aria-label="Editing tools">
+                  {[
+                    ['enhance', 'Enhance'],
+                    ['crop', 'Crop'],
+                    ['adjust', 'Adjust'],
+                    ['filter', 'Filters'],
+                    ['erase', 'Erase'],
+                  ].map(([key, label]) => (
+                    <button
+                      type="button"
+                      className={selectedTool === key ? 'is-selected' : ''}
+                      aria-pressed={selectedTool === key}
+                      key={key}
+                      onClick={() => applyEdit(key, key)}
+                    >
+                      <i aria-hidden="true" />{label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <p className="native-demo-caption">Tap a tool or try a suggestion. Both paths stay open.</p>
+          </div>
+        </motion.header>
+
+        <motion.section className="native-section" {...reveal(0.2)}>
+          <p className="native-kicker">Strategy</p>
+          <h2>One image, one job, done well</h2>
+          <p className="native-body">
+            People editing a single photo shouldn’t have to cross an editor built for whole designs.
+            Success meant a completed edit: a good-looking photo, exported. Export rate became the
+            measure because finishing one job well is the best first taste of what Express can do.
+          </p>
+          <blockquote className="native-quote">
+            <span>North star</span>
+            Help people who aren’t experts get professional-quality results without having to learn professional tools.
+          </blockquote>
+          <p className="native-body">
+            I shaped the strategy and sequencing with product, and protected the focus. The design
+            team brought the editor to native, closed gaps found in every build, and designed and
+            tested the prompt bar.
+          </p>
+        </motion.section>
+
+        <motion.section className="native-section" {...reveal(0.3)}>
+          <p className="native-kicker">Sequencing</p>
+          <h2>Two phases, in the right order</h2>
+          <p className="native-body">
+            We didn’t jump straight to AI. A prompt bar on a slow, cluttered editor would only add
+            a text box to the problem. First make sure the focused editor works; then make outcomes
+            conversational.
+          </p>
+          <div className="native-phases">
+            {phases.map(([number, title, text]) => (
+              <article key={number}>
+                <span>{number}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </motion.section>
+
+        <motion.section className="native-section native-band native-band--one" {...reveal(0.4)}>
+          <p className="native-kicker">Phase 1 · Native focused mode</p>
+          <h2>Speed was the first feature</h2>
+          <p className="native-body">
+            Android single-image edits ran through a web focused editor or the full design editor,
+            built for multi-element layouts. We brought the focused experience to a native Android
+            build on Adobe’s ImageCore engine. Engineering moved from research spikes to production
+            in about six weeks; design closed gaps like crop padding, overlay colours, and inconsistent trays.
+          </p>
+          <div className="native-speed">
+            <article><strong>3×</strong><span>faster load time than the web focused editor</span></article>
+            <article><strong>4×</strong><span>faster background removal</span></article>
+            <article><strong>2×</strong><span>faster export</span></article>
+          </div>
+          <p className="native-footnote">Stable from day one: 99.8% crash-free users, and most edits finish in about a second.</p>
+        </motion.section>
+
+        <motion.section className="native-section" {...reveal(0.5)}>
+          <p className="native-kicker">Phase 1 · Experiment</p>
+          <h2>Faster, and more finished</h2>
+          <p className="native-body">
+            A/B test with new Android users, April 28–May 18, 2026. The treatment was the native
+            build with no UX changes, isolating the impact of speed and focus.
+          </p>
+          <div className="native-results">
+            <article>
+              <strong>+51%</strong>
+              <h3>Overall export rate</h3>
+              <p>12.85% web → 19.46% native · statistically significant at 95%</p>
+            </article>
+            <article>
+              <strong>+3.7%</strong>
+              <h3>Day 2–7 return rate</h3>
+              <p>10.8% → 11.2% · directionally positive, significant at 90%, not 95%</p>
+            </article>
+          </div>
+          <div className="native-tool-lifts">
+            <h3>Exports rose. So did editing.</h3>
+            <p className="native-muted">Tool usage lift, native vs. before (all significant at 95%)</p>
+            {tools.map(([name, value], index) => (
+              <div className="native-lift" key={name}>
+                <span>{name}</span>
+                <span className="native-lift-track"><i style={{ width: `${[100, 43, 29, 22, 13, 11, 5][index]}%` }} /></span>
+                <b>{value}</b>
+              </div>
+            ))}
+          </div>
+          <p className="native-body">
+            Exports from the old design-editor path fell about 29%: editing moved to where it
+            belonged, while total exports and nearly every tool’s usage rose. The treatment was
+            rolled out to everyone.
+          </p>
+        </motion.section>
+
+        <motion.section className="native-section native-band native-band--two" {...reveal(0.6)}>
+          <p className="native-kicker">Phase 2 · Prompt bar in the native editor</p>
+          <h2>Tools or prompt: which should lead?</h2>
+          <p className="native-body">
+            With a fast, focused editor in place, we could ask the bigger question: would people
+            rather tap through tools or describe the edit? We designed a manual-first versus
+            prompt-first experiment, aligned to Nimbus so the winner could carry into the next-generation app.
+          </p>
+          <div className="native-decisions">
+            <article><h3>Keep the tools in sight</h3><p>Manual tools mattered in user studies and usage data, so they stayed visible. The prompt joined them; it didn’t replace them.</p></article>
+            <article><h3>Suggestions to get started</h3><p>Ready-made generative edits helped people past a blank text box. Prompts cached after first load to stay fast.</p></article>
+            <article><h3>Preserve work through sign-in</h3><p>The image and manual edits survive whether sign-in happens before choosing a tool or after choosing a prompt.</p></article>
+            <article><h3>Draw on familiar patterns</h3><p>Prompt fields grow to a maximum height instead of showing a scrollbar. Processing animations were aligned with Nimbus and built once.</p></article>
+          </div>
+          <p className="native-footnote">The experiment stayed narrow: one question, manual-first versus prompt-first, without adding unrelated features.</p>
+        </motion.section>
+
+        <motion.section className="native-section" {...reveal(0.7)}>
+          <p className="native-kicker">Phase 2 · Results</p>
+          <h2>Far more people started editing</h2>
+          <p className="native-body">
+            After reviewing the results in Amplitude, the team raised the prompt bar experiment to
+            100% of new users in late June. It has since rolled out fully.
+          </p>
+          <div className="native-results">
+            <article><strong>+93.8%</strong><h3>First-time action rate</h3><p>Nearly twice as many people took their first editing action.</p></article>
+            <article><strong>+2.0%</strong><h3>Export rate</h3><p>A further lift on top of Phase 1’s gains.</p></article>
+          </div>
+          <blockquote className="native-quote native-quote--small">
+            The FY26 Imaging review called the prompt bar one of the year’s top Generative AI retention wins, adding about 3,300 retained users per quarter.
+          </blockquote>
+        </motion.section>
+
+        <motion.section className="native-section" {...reveal(0.8)}>
+          <p className="native-kicker">Learnings and next steps</p>
+          <h2>Keep the foundation reliable</h2>
+          <div className="native-learnings">
+            {principles.map(([title, text]) => (
+              <article key={title}><h3>{title}</h3><p>{text}</p></article>
+            ))}
+          </div>
+          <ol className="native-timeline">
+            {[
+              ['Feb–Apr', 'Native build goes from research spike to release in about six weeks'],
+              ['Apr 10', 'Native editor released to 2% of new users'],
+              ['Apr 28', 'Phase 1 A/B test begins'],
+              ['May 28', 'Results: +51% exports; rollout begins'],
+              ['May–Jun', 'Prompt bar designed and tested'],
+              ['Late Jun', 'Prompt bar reaches 100% of new users'],
+            ].map(([date, text]) => (
+              <li key={date}><b>{date}</b><span>{text}</span></li>
+            ))}
+          </ol>
+        </motion.section>
+
+        <motion.section className="native-section native-closing" {...reveal(0.9)}>
+          <p className="native-kicker">Why it worked</p>
+          <h2>One image. One job. One good outcome.</h2>
+          <p className="native-body">
+            We resisted putting AI on top of an editor that wasn’t ready. Phase 1 proved a fast,
+            single-purpose editor changes behaviour on its own. Phase 2 asked one clear question:
+            tools or prompt? The answer was both, side by side.
+          </p>
+          <p className="native-body native-muted">
+            A follow-up planner-based prompt experiment did not support full rollout. Timeouts,
+            unsupported requests, and errors reduced exports; those reliability issues need fixing
+            before it is tested again.
+          </p>
+        </motion.section>
+
+        <motion.footer className="foot foot--deck" {...reveal(1)}>
+          <button className="deck-return" onClick={onBack}>← All work</button>
+          <span>© 2026</span>
+        </motion.footer>
+      </div>
+    </motion.div>
+  )
+}
+
 /* ─── Resume page ────────────────────────────────────────────── */
 const ResumePage = ({ onReturn }) => {
   const reduce = useReducedMotion()
@@ -922,6 +1225,8 @@ export default function App() {
               <UprioCase onBack={() => setOpenCase(null)} />
             ) : openCase === 'crop-v2' ? (
               <CropV2Case onBack={() => setOpenCase(null)} />
+            ) : openCase === 'native-image-editor' ? (
+              <NativeImageEditorCase onBack={() => setOpenCase(null)} />
             ) : (
               <div className="deck-inner">
                 <p className="deck-name">Pratishtha Aswal</p>
