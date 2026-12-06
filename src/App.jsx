@@ -33,7 +33,7 @@ const StatementLine = ({ children, delay, reduce }) => (
 /* ─── Case studies — the dark room behind the gate ───────────── */
 const CASE_STUDIES = [
   { id: 1, title: 'Uprio', slug: 'uprio' },
-  { id: 2, title: null },
+  { id: 2, title: 'Crop V2', slug: 'crop-v2' },
   { id: 3, title: null },
   { id: 4, title: null },
 ]
@@ -396,6 +396,305 @@ const UprioCase = ({ onBack }) => {
   )
 }
 
+/* ─── Crop V2 case study view ───────────────────────────────── */
+const CropV2Case = ({ onBack }) => {
+  const reduce = useReducedMotion()
+  const photoRef = useRef(null)
+  const dragRef = useRef(null)
+  const [crop, setCrop] = useState({ x: 18, y: 16, w: 52, h: 62 })
+  const [dragging, setDragging] = useState(false)
+
+  const reveal = (delay) => ({
+    initial: { opacity: 0, y: 14 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: reduce ? 0 : 0.7, ease: EASE, delay: reduce ? 0 : delay },
+  })
+
+  const clamp = (next) => {
+    const w = Math.max(18, Math.min(100, next.w))
+    const h = Math.max(18, Math.min(100, next.h))
+    return {
+      w,
+      h,
+      x: Math.max(0, Math.min(100 - w, next.x)),
+      y: Math.max(0, Math.min(100 - h, next.y)),
+    }
+  }
+
+  const pointerPercent = (event) => {
+    const bounds = photoRef.current.getBoundingClientRect()
+    return {
+      x: ((event.clientX - bounds.left) / bounds.width) * 100,
+      y: ((event.clientY - bounds.top) / bounds.height) * 100,
+    }
+  }
+
+  const startDrag = (event) => {
+    const handle = event.target.dataset.handle || 'move'
+    dragRef.current = {
+      handle,
+      start: pointerPercent(event),
+      original: crop,
+    }
+    setDragging(true)
+    event.currentTarget.setPointerCapture(event.pointerId)
+  }
+
+  const moveDrag = (event) => {
+    const drag = dragRef.current
+    if (!drag) return
+    const point = pointerPercent(event)
+    const dx = point.x - drag.start.x
+    const dy = point.y - drag.start.y
+    const original = drag.original
+
+    if (drag.handle === 'move') {
+      setCrop(clamp({ ...original, x: original.x + dx, y: original.y + dy }))
+      return
+    }
+
+    let left = original.x
+    let top = original.y
+    let right = original.x + original.w
+    let bottom = original.y + original.h
+    if (drag.handle.includes('w')) left = Math.max(0, Math.min(right - 18, original.x + dx))
+    if (drag.handle.includes('e')) right = Math.min(100, Math.max(left + 18, right + dx))
+    if (drag.handle.includes('n')) top = Math.max(0, Math.min(bottom - 18, original.y + dy))
+    if (drag.handle.includes('s')) bottom = Math.min(100, Math.max(top + 18, bottom + dy))
+    setCrop({ x: left, y: top, w: right - left, h: bottom - top })
+  }
+
+  const endDrag = () => {
+    dragRef.current = null
+    setDragging(false)
+  }
+
+  const onCropKeyDown = (event) => {
+    const step = event.shiftKey ? 5 : 2
+    let next = { ...crop }
+    if (event.key === 'ArrowLeft') next = event.shiftKey ? { ...next, w: next.w - step } : { ...next, x: next.x - step }
+    else if (event.key === 'ArrowRight') next = event.shiftKey ? { ...next, w: next.w + step } : { ...next, x: next.x + step }
+    else if (event.key === 'ArrowUp') next = event.shiftKey ? { ...next, h: next.h - step } : { ...next, y: next.y - step }
+    else if (event.key === 'ArrowDown') next = event.shiftKey ? { ...next, h: next.h + step } : { ...next, y: next.y + step }
+    else return
+    event.preventDefault()
+    setCrop(clamp(next))
+  }
+
+  const principles = [
+    ['Focus on the crop, not the clutter', 'Focus ghosting, clear frame, clean canvas, and thirds shown only while dragging.'],
+    ['Never lose the controls', 'Always-visible handles, side resize targets, guardrails, and bounded dragging.'],
+    ['Never leave the frame empty', 'Scale and rotate to fill, image snap, and rotation guardrails prevent empty corners.'],
+    ['Respect what you meant', 'Composition holds across image adjustments and aspect-ratio changes.'],
+  ]
+
+  const takeaways = [
+    ['Hold the direction, trust the craft', 'My role was to make sure the team always knew what better meant, then get out of their way.'],
+    ['Collect before you design', 'Scattered feedback became a shared evidence board and a problem the whole team could agree on.'],
+    ['Design for the hardest case', 'An image hanging off a phone screen led to a model that works in every context.'],
+    ['Name the principle, not just the fix', 'Four principles made ten changes easier to review, build, and carry to other surfaces.'],
+  ]
+
+  return (
+    <motion.div
+      className="crop-case crop-page"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: reduce ? 0 : 0.5, ease: 'linear' }}
+    >
+      <div className="crop-case-inner">
+        <motion.header className="crop-hero" {...reveal(0.1)}>
+          <div className="crop-hero-copy">
+            <p className="crop-kicker">Adobe Express · Imaging · 2026</p>
+            <h1>Crop V2: the frame is the control</h1>
+            <p className="crop-lede">
+              We rebuilt one of Adobe Express’s most-used edits around a single rule:
+              the frame stays put, and the photo moves beneath it.
+            </p>
+            <div className="crop-meta">
+              <span><b>Role</b> Design manager</span>
+              <span><b>Scope</b> Desktop and mobile</span>
+              <span><b>Timeline</b> March–October 2026</span>
+            </div>
+          </div>
+
+          <div className="crop-playground">
+            <div className="crop-photo" ref={photoRef}>
+              <svg viewBox="0 0 400 300" aria-hidden="true">
+                <defs>
+                  <linearGradient id="crop-sky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stopColor="#7D5CFF" />
+                    <stop offset=".55" stopColor="#FF9FB2" />
+                    <stop offset="1" stopColor="#FFD39A" />
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="300" fill="url(#crop-sky)" />
+                <circle cx="262" cy="150" r="44" fill="#FFF1C9" />
+                <path d="M0 210 C60 170 110 175 160 200 S260 160 320 185 S380 200 400 190 V300 H0Z" fill="#6B3FA8" />
+                <path d="M0 240 C70 215 130 230 190 245 S300 220 400 238 V300 H0Z" fill="#3E2470" />
+                <path d="M0 268 C90 255 170 262 250 272 S350 262 400 266 V300 H0Z" fill="#24143F" />
+              </svg>
+              <div
+                className={`crop-frame${dragging ? ' is-dragging' : ''}`}
+                role="group"
+                tabIndex="0"
+                aria-label="Interactive crop frame"
+                onPointerDown={startDrag}
+                onPointerMove={moveDrag}
+                onPointerUp={endDrag}
+                onPointerCancel={endDrag}
+                onKeyDown={onCropKeyDown}
+                style={{ left: `${crop.x}%`, top: `${crop.y}%`, width: `${crop.w}%`, height: `${crop.h}%` }}
+              >
+                <span className="crop-grid" />
+                {['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].map((handle) => (
+                  <span className={`crop-handle crop-handle--${handle}`} data-handle={handle} key={handle} />
+                ))}
+              </div>
+            </div>
+            <p className="crop-instruction">Try it — drag the frame or resize it</p>
+          </div>
+        </motion.header>
+
+        <motion.section className="crop-section" {...reveal(0.2)}>
+          <p className="crop-kicker">Direction</p>
+          <h2>Who led it, and what the team delivered</h2>
+          <p className="crop-body">
+            I led Crop V2 as design manager. The design team owned the execution:
+            interaction details, edge cases, and the desktop and mobile designs that went to build.
+          </p>
+          <blockquote className="crop-quote">
+            <span>North star</span>
+            Help people who aren’t experts get professional-quality results without having to learn professional tools.
+          </blockquote>
+        </motion.section>
+
+        <motion.section className="crop-section" {...reveal(0.3)}>
+          <p className="crop-kicker">The problem</p>
+          <h2>Crop was broken. The bug report disagreed.</h2>
+          <p className="crop-body">
+            Complaints came from research, internal testers, partner teams, and feedback.
+            One partner team filed crop as a bug and it was closed as “working as designed.”
+            The controls did what they were built to do. They did not do what people expected.
+          </p>
+          <div className="crop-notes">
+            <blockquote>“I can't figure out where I can edit it from here.”</blockquote>
+            <blockquote>“I want to see it fully — what it's going to look like as a viewer.”</blockquote>
+            <blockquote>“Two separate frames create confusion about which frame to interact with.”</blockquote>
+          </div>
+        </motion.section>
+
+        <motion.section className="crop-section crop-insight" {...reveal(0.4)}>
+          <p className="crop-kicker">Key insight</p>
+          <h2>Anchor the frame. Move the photo.</h2>
+          <p className="crop-body">
+            Handles pinned to the image meant every control depended on whether the image happened
+            to be fully visible. We flipped the model: the crop frame stays anchored and on screen,
+            while the image moves beneath it.
+          </p>
+        </motion.section>
+
+        <motion.section className="crop-section" {...reveal(0.5)}>
+          <p className="crop-kicker">The designs</p>
+          <h2>One mental model across desktop and mobile</h2>
+          <div className="crop-design-grid">
+            {[
+              ['Starting point', 'Frames drift apart, empty space appears, and controls disappear.'],
+              ['One frame', 'A single bounding box makes the crop control obvious.'],
+              ['Always filled', 'The image is contained, covered, and ready to export.'],
+              ['Focus mode', 'The active image stays sharp while everything else fades back.'],
+              ['Gestures', 'Drag, pinch, twist, and resize with one consistent frame.'],
+              ['Edge cases', 'If a frame nears an edge, the canvas pans instead of losing handles.'],
+            ].map(([title, text]) => (
+              <figure className="crop-design" key={title}>
+                <div className="crop-design-preview">
+                  <span />
+                  <span />
+                </div>
+                <figcaption><b>{title}</b><span>{text}</span></figcaption>
+              </figure>
+            ))}
+          </div>
+        </motion.section>
+
+        <motion.section className="crop-section" {...reveal(0.6)}>
+          <p className="crop-kicker">Principles</p>
+          <h2>Four principles, ten changes</h2>
+          <div className="crop-principles">
+            {principles.map(([title, text], index) => (
+              <article key={title}>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </motion.section>
+
+        <motion.section className="crop-section" {...reveal(0.7)}>
+          <p className="crop-kicker">The A/B test</p>
+          <h2>Both metrics moved</h2>
+          <p className="crop-body">
+            Existing crop was tested against Crop V2 for desktop and mobile users who opened crop,
+            August 14–September 11, 2026.
+          </p>
+          <div className="crop-metrics">
+            <article>
+              <strong>+3.0%</strong>
+              <h3>Export rate</h3>
+              <p>56.9% before → 58.6% with Crop V2</p>
+            </article>
+            <article>
+              <strong>+2.5%</strong>
+              <h3>Day 2–7 retention</h3>
+              <p>44.1% before → 45.2% with Crop V2</p>
+            </article>
+          </div>
+        </motion.section>
+
+        <motion.section className="crop-section" {...reveal(0.8)}>
+          <p className="crop-kicker">Outcome</p>
+          <h2>Roll it out to everyone</h2>
+          <p className="crop-body">
+            Data science recommended global rollout. Snap and guardrails removed the
+            fiddly, error-prone parts, helping people land the crop they meant and finish.
+            Next were global rollout and measurement across monthly active users and month-one retention.
+          </p>
+          <ol className="crop-timeline">
+            {[
+              ['Jan', 'Crop identified as a major pain point'],
+              ['Feb', 'Feedback consolidated'],
+              ['Mar', 'Single-frame model proposed'],
+              ['Apr', 'Desktop and mobile handed off'],
+              ['Aug', 'A/B test launched'],
+              ['Oct', 'Rollout recommended'],
+            ].map(([month, text]) => (
+              <li key={month}><b>{month}</b><span>{text}</span></li>
+            ))}
+          </ol>
+        </motion.section>
+
+        <motion.section className="crop-section crop-closing" {...reveal(0.9)}>
+          <p className="crop-kicker">Key takeaways</p>
+          <div className="crop-takeaways">
+            {takeaways.map(([title, text]) => (
+              <article key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </motion.section>
+
+        <motion.footer className="foot foot--deck" {...reveal(1)}>
+          <button className="deck-return" onClick={onBack}>← All work</button>
+          <span>© 2026</span>
+        </motion.footer>
+      </div>
+    </motion.div>
+  )
+}
+
 /* ─── Resume page ────────────────────────────────────────────── */
 const ResumePage = ({ onReturn }) => {
   const reduce = useReducedMotion()
@@ -621,6 +920,8 @@ export default function App() {
           >
             {openCase === 'uprio' ? (
               <UprioCase onBack={() => setOpenCase(null)} />
+            ) : openCase === 'crop-v2' ? (
+              <CropV2Case onBack={() => setOpenCase(null)} />
             ) : (
               <div className="deck-inner">
                 <p className="deck-name">Pratishtha Aswal</p>
