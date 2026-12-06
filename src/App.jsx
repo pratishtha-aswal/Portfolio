@@ -35,7 +35,7 @@ const CASE_STUDIES = [
   { id: 1, title: 'Uprio', slug: 'uprio' },
   { id: 2, title: 'Crop V2', slug: 'crop-v2' },
   { id: 3, title: 'Native Image Editor', slug: 'native-image-editor' },
-  { id: 4, title: null },
+  { id: 4, title: 'Expressive Text', slug: 'expressive-text' },
 ]
 
 /* ─── Uprio — distilled from CaseStudy- Uprio/Content/Text.md ── */
@@ -998,6 +998,317 @@ const NativeImageEditorCase = ({ onBack }) => {
   )
 }
 
+/* ─── Expressive Text case study ────────────────────────────── */
+const ExpressiveTextCase = ({ onBack }) => {
+  const reduce = useReducedMotion()
+  const [text, setText] = useState('Santorini')
+  const [recipe, setRecipe] = useState('editorial')
+  const [size, setSize] = useState(100)
+  const [opacity, setOpacity] = useState(100)
+
+  const reveal = (delay) => ({
+    initial: { opacity: 0, y: 14 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: reduce ? 0 : 0.7, ease: EASE, delay: reduce ? 0 : delay },
+  })
+
+  const compositionText = text.trim().toUpperCase() || ' '
+  const fontSize = (max, width, factor) => Math.max(10, Math.min(max, width / (compositionText.length * factor))) * size / 100
+  const recipeDetails = {
+    editorial: ['Image-aware', 'Finds the open sky and places the text there, guided by the composition.'],
+    behind: ['AI-assisted', 'Segmentation and depth put the text behind the subject, so the photo stays in front.'],
+    ground: ['Image-aware and AI-assisted', 'Detects the water surface and anchors the text to it in perspective.'],
+  }
+  const intents = [
+    {
+      title: 'Product and commercial',
+      intent: 'Promote, sell, announce',
+      description: 'High-impact promotional type, bold colour, strong hierarchy; the product stays dominant.',
+      recipes: ['Oversized type', 'Badge', 'Behind product', 'Around subject', 'Integrated type', 'Editorial'],
+    },
+    {
+      title: 'Personal and lifestyle',
+      intent: 'Express, tell a story, capture a moment',
+      description: 'Expressive display type and environmental placement make the text part of the image.',
+      recipes: ['Around subject', 'Over image', 'Behind subject', 'Along path', 'Type as graphic', 'Playful type', 'Perspective aligned'],
+    },
+    {
+      title: 'Personal branding and creator',
+      intent: 'Introduce, express, connect',
+      description: 'Subtle, consistent, repeatable compositions.',
+      recipes: ['Watermark', 'Sign', 'Handwritten', 'Over image', 'Around subject', 'Framing'],
+    },
+  ]
+  const leadership = [
+    ['I framed the question', 'How might we turn a photo and a text message into a designed composition? Everything else was built to answer it.'],
+    ['I named the gap', 'People know how to edit text. They may not know what it can become. The goal shifted from more tools to showing the possibility.'],
+    ['I built a system, not a gallery', 'A recipe bundles the design decisions people lack into something a system can choose, adapt, and apply.'],
+    ['I set the guardrails for AI', 'AI can make the creative decision inside a design language, while the text stays editable.'],
+  ]
+  const safeguards = [
+    ['The right recipe for the image', 'Recommendations follow image and intent, using a map of 24 image types and traits against 14 recipes.'],
+    ['A predictable look', 'AI reads the image. Designed rules render the text, so the same recipe behaves consistently.'],
+    ['Guardrails on generation', 'Where AI composes, it must preserve the subject, keep the text readable, and hold the hierarchy.'],
+    ['Always refinable', 'Text and design properties stay editable, so a good starting point can always be improved.'],
+  ]
+
+  return (
+    <motion.div
+      className="expressive-case expressive-page"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: reduce ? 0 : 0.5, ease: 'linear' }}
+    >
+      <div className="expressive-inner">
+        <motion.header className="expressive-hero" {...reveal(0.1)}>
+          <div>
+            <p className="expressive-kicker">Adobe Express · Imaging · 2026</p>
+            <h1>Expressive text: what a caption can become</h1>
+            <p className="expressive-lede">
+              People can edit text on a photo. They can’t see what it could become.
+              This strategy turns a photo and a short message into a designed composition
+              — and shapes the roadmap to make it real.
+            </p>
+            <div className="expressive-meta">
+              <span><b>Role</b> Design manager, Imaging</span>
+              <span><b>Focus</b> Strategy and early exploration</span>
+              <span><b>Next</b> Full feature deep dive with the design team</span>
+            </div>
+          </div>
+
+          <div className="expressive-demo">
+            <div className="expressive-stage">
+              <svg viewBox="0 0 400 300" role="img" aria-label="Interactive text recipes over a coastal scene with a domed building">
+                <defs>
+                  <linearGradient id="expressive-sky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stopColor="#7DB6DA" />
+                    <stop offset="1" stopColor="#D4E9F4" />
+                  </linearGradient>
+                  <linearGradient id="expressive-sea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stopColor="#3A78AC" />
+                    <stop offset="1" stopColor="#1B4A78" />
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="150" fill="url(#expressive-sky)" />
+                <rect y="150" width="400" height="150" fill="url(#expressive-sea)" />
+                <path d="M0 150 H400" stroke="#E8F3F9" strokeOpacity=".6" />
+                {recipe === 'behind' && (
+                  <text
+                    x="200"
+                    y="220"
+                    textAnchor="middle"
+                    fontFamily="Georgia, serif"
+                    fontWeight="900"
+                    fontSize={fontSize(108, 372, .78)}
+                    fill="#fff"
+                    opacity={opacity / 100}
+                  >{compositionText}</text>
+                )}
+                <g aria-hidden="true">
+                  <rect x="30" y="200" width="165" height="100" fill="#F7F9FB" />
+                  <rect x="195" y="232" width="34" height="68" fill="#EDF1F5" />
+                  <path d="M65 200 A50 50 0 0 1 165 200 Z" fill="#2B5DB8" />
+                  <rect x="110" y="138" width="10" height="14" fill="#F7F9FB" />
+                  <rect x="52" y="226" width="14" height="22" rx="7" fill="#3C4A63" fillOpacity=".55" />
+                  <rect x="92" y="226" width="14" height="22" rx="7" fill="#3C4A63" fillOpacity=".55" />
+                  <rect x="132" y="226" width="14" height="22" rx="7" fill="#3C4A63" fillOpacity=".55" />
+                </g>
+                {recipe === 'editorial' && (
+                  <g fill="#14233A" opacity={opacity / 100}>
+                    <text
+                      x="24"
+                      y="84"
+                      fontFamily="Georgia, serif"
+                      fontWeight="700"
+                      fontSize={fontSize(56, 340, .8)}
+                      letterSpacing="1.5"
+                    >{compositionText}</text>
+                    <rect x="24" y="98" width="56" height="2.5" />
+                  </g>
+                )}
+                {recipe === 'ground' && (
+                  <text
+                    x="305"
+                    y="268"
+                    textAnchor="middle"
+                    transform="translate(305 268) scale(1 .42) skewX(-28) translate(-305 -268)"
+                    fontFamily="Georgia, serif"
+                    fontWeight="700"
+                    fontSize={fontSize(40, 170, .8)}
+                    letterSpacing="1"
+                    fill="#fff"
+                    opacity={(opacity / 100) * .8}
+                  >{compositionText}</text>
+                )}
+              </svg>
+            </div>
+            <div className="expressive-controls">
+              <label className="expressive-text-input">
+                <span>Your text</span>
+                <input
+                  type="text"
+                  value={text}
+                  maxLength={14}
+                  autoComplete="off"
+                  spellCheck="false"
+                  onChange={(event) => setText(event.target.value)}
+                />
+              </label>
+              <div className="expressive-recipes" role="group" aria-label="Composition recipe">
+                {[
+                  ['editorial', 'Editorial'],
+                  ['behind', 'Behind subject'],
+                  ['ground', 'Ground'],
+                ].map(([key, label]) => (
+                  <button
+                    type="button"
+                    key={key}
+                    aria-pressed={recipe === key}
+                    onClick={() => setRecipe(key)}
+                  >{label}</button>
+                ))}
+              </div>
+              <div className="expressive-sliders">
+                <label>Size <span>{size}%</span><input type="range" min="60" max="130" value={size} onChange={(event) => setSize(Number(event.target.value))} /></label>
+                <label>Opacity <span>{opacity}%</span><input type="range" min="30" max="100" value={opacity} onChange={(event) => setOpacity(Number(event.target.value))} /></label>
+              </div>
+              <p className="expressive-readout" aria-live="polite">
+                <b>{recipeDetails[recipe][0]}.</b> {recipeDetails[recipe][1]}
+              </p>
+            </div>
+          </div>
+        </motion.header>
+
+        <motion.section className="expressive-section" {...reveal(0.2)}>
+          <p className="expressive-kicker">The strategy</p>
+          <h2>From text tools to showing what text can become</h2>
+          <p className="expressive-body">
+            I led the strategy and early exploration. The design team has since started a deep
+            dive on a full feature.
+          </p>
+          <blockquote className="expressive-quote">
+            <span>Strategy in one line</span>
+            People can edit text. Show them what it can become.
+          </blockquote>
+          <p className="expressive-body expressive-muted">
+            North star: help people who aren’t experts get professional-quality results without
+            having to learn professional tools.
+          </p>
+        </motion.section>
+
+        <motion.section className="expressive-section" {...reveal(0.3)}>
+          <p className="expressive-kicker">Leadership</p>
+          <h2>How I led this</h2>
+          <div className="expressive-card-grid">
+            {leadership.map(([title, body]) => (
+              <article key={title}><h3>{title}</h3><p>{body}</p></article>
+            ))}
+          </div>
+        </motion.section>
+
+        <motion.section className="expressive-section" {...reveal(0.4)}>
+          <p className="expressive-kicker">Audience</p>
+          <h2>Intent decides what “good” looks like</h2>
+          <p className="expressive-body">
+            Images and goals create different expectations for a good text composition.
+            We grouped those expectations by intent.
+          </p>
+          <div className="expressive-intents">
+            {intents.map((segment) => (
+              <article key={segment.title}>
+                <h3>{segment.title}</h3>
+                <p className="expressive-intent">{segment.intent}</p>
+                <p>{segment.description}</p>
+                <ul>
+                  {segment.recipes.map((tag) => <li key={tag}>{tag}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </motion.section>
+
+        <motion.section className="expressive-section" {...reveal(0.5)}>
+          <p className="expressive-kicker">The skill gap</p>
+          <h2>Recipes take on the design judgement</h2>
+          <p className="expressive-body">
+            People arrive with a photo and know what to write. What they lack is the design
+            judgement in between. Each recipe handles a decision so they don’t have to.
+          </p>
+          <ol className="expressive-flow">
+            <li><b>Photo</b><span>I bring the image</span></li>
+            <li><b>Text</b><span>I know what to write</span></li>
+            <li className="is-gap"><b>Composition and styling</b><span>I have to figure it out</span></li>
+            <li><b>Edit</b><span>I refine it</span></li>
+          </ol>
+          <div className="expressive-decisions">
+            <article><b>Where should text go?</b><span>Placement: find open space, subject, surface, and depth.</span></article>
+            <article><b>How should text interact with the image?</b><span>Composition: behind the subject, along a contour, on the ground, or as a caption.</span></article>
+            <article><b>What combination works?</b><span>Typographic taste: bundle type, scale, colour, hierarchy, and treatment.</span></article>
+          </div>
+        </motion.section>
+
+        <motion.section className="expressive-section expressive-ladder" {...reveal(0.6)}>
+          <p className="expressive-kicker">Recipe intelligence</p>
+          <h2>One ladder, four steps of intelligence</h2>
+          <div className="expressive-ladder-grid">
+            {[
+              ['01', 'Generic', 'Fixed, predefined treatments.'],
+              ['02', 'Image-aware', 'Adapts to composition and negative space.'],
+              ['03', 'Intelligent', 'AI decides how text meets the image.'],
+              ['04', 'Bespoke', 'Generated from guardrails, intent, and the image.'],
+            ].map(([number, title, body]) => (
+              <article key={number}><span>{number}</span><h3>{title}</h3><p>{body}</p></article>
+            ))}
+          </div>
+        </motion.section>
+
+        <motion.section className="expressive-section" {...reveal(0.7)}>
+          <p className="expressive-kicker">Good results, reliably</p>
+          <h2>A system, not a lucky try</h2>
+          <p className="expressive-body">
+            AI can propose the creative decision. A consistent design language and editable
+            output make the result dependable and refinable.
+          </p>
+          <div className="expressive-card-grid">
+            {safeguards.map(([title, body]) => (
+              <article key={title}><h3>{title}</h3><p>{body}</p></article>
+            ))}
+          </div>
+        </motion.section>
+
+        <motion.section className="expressive-section expressive-roadmap" {...reveal(0.8)}>
+          <p className="expressive-kicker">The roadmap</p>
+          <h2>How the strategy shaped what comes next</h2>
+          <p className="expressive-body">
+            The intelligence ladder gave the roadmap its order. The open questions gave it its first decisions.
+          </p>
+          <div className="expressive-roadmap-grid">
+            <article><h3>Climb the ladder in order</h3><p>Start with recipes that need the least image understanding, then add image-aware and AI-assisted ones. Generated compositions are the long bet.</p></article>
+            <article><h3>Go deep on one full feature</h3><p>The design team is taking the strategy into a deep dive before widening scope.</p></article>
+            <article><h3>Editable by default</h3><p>All 14 recipes keep text editable. The roadmap treats editability as the default.</p></article>
+          </div>
+          <p className="expressive-open"><b>Still open:</b> how expressive text behaves across surfaces.</p>
+        </motion.section>
+
+        <motion.section className="expressive-section expressive-closing" {...reveal(0.9)}>
+          <p className="expressive-kicker">Key takeaways</p>
+          <h2>Name the gap. Give the system a vocabulary. Hand over with guardrails.</h2>
+          <div className="expressive-takeaways">
+            <p>What people couldn’t see mattered more than what they couldn’t do.</p>
+            <p>The recipe gave design, product, and AI one word to build on.</p>
+            <p>Strategy earns its keep when the next team can go further than I would have.</p>
+          </div>
+        </motion.section>
+
+        <motion.footer className="foot foot--deck" {...reveal(1)}>
+          <button className="deck-return" onClick={onBack}>← All work</button>
+          <span>© 2026</span>
+        </motion.footer>
+      </div>
+    </motion.div>
+  )
+}
+
 /* ─── Resume page ────────────────────────────────────────────── */
 const ResumePage = ({ onReturn }) => {
   const reduce = useReducedMotion()
@@ -1227,6 +1538,10 @@ export default function App() {
               <CropV2Case onBack={() => setOpenCase(null)} />
             ) : openCase === 'native-image-editor' ? (
               <NativeImageEditorCase onBack={() => setOpenCase(null)} />
+            ) : openCase === 'expressive-text' ? (
+              <ExpressiveTextCase onBack={() => setOpenCase(null)} />
+            ) : openCase === 'expressive-text' ? (
+              <ExpressiveTextCase onBack={() => setOpenCase(null)} />
             ) : (
               <div className="deck-inner">
                 <p className="deck-name">Pratishtha Aswal</p>
