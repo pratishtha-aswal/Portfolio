@@ -1660,3 +1660,238 @@
     transition: none;
   }
 }
+
+/* Light theme for the three Imaging case studies. */
+
+.crop-page,
+.native-page,
+.expressive-page {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.crop-page .crop-lede,
+.crop-page .crop-body,
+.crop-page .crop-meta span,
+.crop-page .crop-instruction,
+.crop-page .crop-design figcaption span,
+.crop-page .crop-principles p,
+.crop-page .crop-takeaways p,
+.crop-page .crop-metrics p,
+.crop-page .crop-timeline li {
+  color: var(--ink-soft);
+}
+
+.crop-page .crop-meta span,
+.crop-page .crop-section,
+.crop-page .crop-notes blockquote,
+.crop-page .crop-insight,
+.crop-page .crop-design,
+.crop-page .crop-principles article,
+.crop-page .crop-takeaways article,
+.crop-page .crop-metrics article,
+.crop-page .crop-timeline {
+  border-color: var(--hairline);
+}
+
+.crop-page .crop-meta b,
+.crop-page .crop-timeline b {
+  color: var(--ink);
+}
+
+.crop-page .crop-quote,
+.crop-page .crop-notes blockquote,
+.crop-page .crop-insight {
+  background: #fff;
+}
+
+.crop-page .crop-design-preview {
+  background: #ebe8e2;
+}
+
+.crop-page .crop-design-preview::before {
+  border-color: rgba(26, 25, 23, .3);
+}
+
+.crop-page .crop-kicker,
+.crop-page .crop-quote span,
+.crop-page .crop-principles article > span,
+.crop-page .crop-metrics strong {
+  color: var(--copper);
+}
+
+.native-page .native-lede,
+.native-page .native-body,
+.native-page .native-meta span,
+.native-page .native-demo-caption,
+.native-page .native-phases p,
+.native-page .native-decisions p,
+.native-page .native-learnings p,
+.native-page .native-speed span,
+.native-page .native-footnote,
+.native-page .native-muted,
+.native-page .native-results p,
+.native-page .native-lift,
+.native-page .native-timeline li {
+  color: var(--ink-soft);
+}
+
+.native-page .native-section,
+.native-page .native-meta span,
+.native-page .native-phases article,
+.native-page .native-decisions article,
+.native-page .native-learnings article,
+.native-page .native-speed article,
+.native-page .native-results article,
+.native-page .native-lift,
+.native-page .native-timeline {
+  border-color: var(--hairline);
+}
+
+.native-page .native-meta b,
+.native-page .native-lift b,
+.native-page .native-timeline b {
+  color: var(--ink);
+}
+
+.native-page .native-mode button {
+  border-color: rgba(26, 25, 23, .2);
+  color: var(--ink-soft);
+}
+
+.native-page .native-mode button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.native-page .native-quote,
+.native-page .native-results article {
+  background: #fff;
+}
+
+.native-page .native-band {
+  border-color: var(--hairline);
+  background: #eeece6;
+}
+
+.native-page .native-band--two {
+  background: #f0eef8;
+}
+
+.native-page .native-lift-track {
+  background: rgba(26, 25, 23, .1);
+}
+
+.native-page .native-kicker,
+.native-page .native-phases article > span,
+.native-page .native-speed strong,
+.native-page .native-results strong {
+  color: var(--copper);
+}
+
+.expressive-page .expressive-lede,
+.expressive-page .expressive-body,
+.expressive-page .expressive-meta span,
+.expressive-page .expressive-text-input,
+.expressive-page .expressive-sliders label,
+.expressive-page .expressive-readout,
+.expressive-page .expressive-card-grid p,
+.expressive-page .expressive-intents p,
+.expressive-page .expressive-ladder-grid p,
+.expressive-page .expressive-roadmap-grid p,
+.expressive-page .expressive-intents li,
+.expressive-page .expressive-flow span,
+.expressive-page .expressive-decisions span,
+.expressive-page .expressive-open,
+.expressive-page .expressive-takeaways p {
+  color: var(--ink-soft);
+}
+
+.expressive-page .expressive-meta span,
+.expressive-page .expressive-demo,
+.expressive-page .expressive-recipes button,
+.expressive-page .expressive-readout,
+.expressive-page .expressive-card-grid article,
+.expressive-page .expressive-intents article,
+.expressive-page .expressive-ladder-grid article,
+.expressive-page .expressive-roadmap-grid article,
+.expressive-page .expressive-flow li {
+  border-color: var(--hairline);
+}
+
+.expressive-page .expressive-meta b,
+.expressive-page .expressive-readout b,
+.expressive-page .expressive-decisions b {
+  color: var(--ink);
+}
+
+.expressive-page .expressive-demo,
+.expressive-page .expressive-quote,
+.expressive-page .expressive-roadmap {
+  background: #fff;
+}
+
+.expressive-page .expressive-text-input input {
+  border-color: var(--hairline);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.expressive-page .expressive-recipes button {
+  color: var(--ink-soft);
+}
+
+.expressive-page .expressive-recipes button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.expressive-page .expressive-sliders label span {
+  color: var(--ink);
+}
+
+.expressive-page .expressive-section,
+.expressive-page .expressive-readout,
+.expressive-page .expressive-decisions,
+.expressive-page .expressive-decisions article,
+.expressive-page .expressive-takeaways p {
+  border-color: var(--hairline);
+}
+
+.expressive-page .expressive-intents li {
+  border-color: var(--hairline);
+  background: #fff;
+}
+
+.expressive-page .expressive-flow li.is-gap {
+  border-color: var(--copper);
+  background: #f4e9e3;
+}
+
+.expressive-page .expressive-kicker,
+.expressive-page .expressive-quote span,
+.expressive-page .expressive-intents .expressive-intent,
+.expressive-page .expressive-ladder-grid article > span {
+  color: var(--copper);
+}
+
+.crop-page .foot--deck,
+.native-page .foot--deck,
+.expressive-page .foot--deck {
+  border-color: var(--hairline);
+  color: var(--ink-soft);
+}
+
+.crop-page .deck-return,
+.native-page .deck-return,
+.expressive-page .deck-return {
+  color: var(--ink-soft);
+}
+
+.crop-page .deck-return:hover,
+.native-page .deck-return:hover,
+.expressive-page .deck-return:hover {
+  color: var(--ink);
+}
