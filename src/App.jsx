@@ -1121,7 +1121,33 @@ const ExpressiveTextCase = ({ onBack }) => {
           </div>
         </motion.header>
 
-        <motion.section className="expressive-section" {...reveal(0.2)}>
+        <motion.section className="expressive-section expressive-exploration" {...reveal(0.2)}>
+          <h2>The early exploration, in motion</h2>
+          <p className="expressive-body">
+            An early demo in the Express AI Photo Editor (beta): add a word, pick a recipe
+            suggested for the layout, then tune its design properties.
+          </p>
+          <figure className="expressive-exploration-media">
+            <video
+              className="expressive-exploration-video"
+              controls
+              playsInline
+              preload="metadata"
+              poster="/case-studies/expressive/early-exploration-poster.jpg"
+              aria-label="Early design exploration in the Express AI Photo Editor"
+            >
+              <source src="/case-studies/expressive/early-exploration.mp4" type="video/mp4" />
+              Your browser does not support embedded video.
+            </video>
+            <figcaption>
+              Recipes are suggested from the image layout, and the text stays editable throughout.
+              Each recipe has its own controls, such as spacing, echoes, size, shadow and opacity.
+              About 1 min 35 sec.
+            </figcaption>
+          </figure>
+        </motion.section>
+
+        <motion.section className="expressive-section" {...reveal(0.3)}>
           <p className="expressive-kicker">The strategy</p>
           <h2>From text tools to showing what text can become</h2>
           <p className="expressive-body">
@@ -1134,7 +1160,7 @@ const ExpressiveTextCase = ({ onBack }) => {
           </blockquote>
         </motion.section>
 
-        <motion.section className="expressive-section" {...reveal(0.3)}>
+        <motion.section className="expressive-section" {...reveal(0.4)}>
           <p className="expressive-kicker">Leadership</p>
           <h2>How I led this</h2>
           <div className="expressive-card-grid">
@@ -1144,7 +1170,7 @@ const ExpressiveTextCase = ({ onBack }) => {
           </div>
         </motion.section>
 
-        <motion.section className="expressive-section" {...reveal(0.4)}>
+        <motion.section className="expressive-section" {...reveal(0.5)}>
           <p className="expressive-kicker">Audience</p>
           <h2>Intent decides what “good” looks like</h2>
           <p className="expressive-body">
@@ -1165,7 +1191,7 @@ const ExpressiveTextCase = ({ onBack }) => {
           </div>
         </motion.section>
 
-        <motion.section className="expressive-section" {...reveal(0.5)}>
+        <motion.section className="expressive-section" {...reveal(0.6)}>
           <p className="expressive-kicker">The skill gap</p>
           <h2>Recipes take on the design judgement</h2>
           <p className="expressive-body">
@@ -1185,7 +1211,7 @@ const ExpressiveTextCase = ({ onBack }) => {
           </div>
         </motion.section>
 
-        <motion.section className="expressive-section expressive-ladder" {...reveal(0.6)}>
+        <motion.section className="expressive-section expressive-ladder" {...reveal(0.7)}>
           <p className="expressive-kicker">Recipe intelligence</p>
           <h2>One ladder, four steps of intelligence</h2>
           <div className="expressive-ladder-grid">
@@ -1200,7 +1226,7 @@ const ExpressiveTextCase = ({ onBack }) => {
           </div>
         </motion.section>
 
-        <motion.section className="expressive-section" {...reveal(0.7)}>
+        <motion.section className="expressive-section" {...reveal(0.8)}>
           <p className="expressive-kicker">Good results, reliably</p>
           <h2>A system, not a lucky try</h2>
           <p className="expressive-body">
@@ -1214,7 +1240,7 @@ const ExpressiveTextCase = ({ onBack }) => {
           </div>
         </motion.section>
 
-        <motion.section className="expressive-section expressive-roadmap" {...reveal(0.8)}>
+        <motion.section className="expressive-section expressive-roadmap" {...reveal(0.9)}>
           <p className="expressive-kicker">The roadmap</p>
           <h2>How the strategy shaped what comes next</h2>
           <p className="expressive-body">
@@ -1228,7 +1254,7 @@ const ExpressiveTextCase = ({ onBack }) => {
           <p className="expressive-open"><b>Still open:</b> how expressive text behaves across surfaces.</p>
         </motion.section>
 
-        <motion.section className="expressive-section expressive-closing" {...reveal(0.9)}>
+        <motion.section className="expressive-section expressive-closing" {...reveal(1)}>
           <p className="expressive-kicker">Key takeaways</p>
           <h2>Name the gap. Give the system a vocabulary. Hand over with guardrails.</h2>
           <div className="expressive-takeaways">
@@ -1238,7 +1264,7 @@ const ExpressiveTextCase = ({ onBack }) => {
           </div>
         </motion.section>
 
-        <motion.footer className="foot foot--deck" {...reveal(1)}>
+        <motion.footer className="foot foot--deck" {...reveal(1.1)}>
           <button className="deck-return" onClick={onBack}>← All work</button>
           <span>© 2026</span>
         </motion.footer>
