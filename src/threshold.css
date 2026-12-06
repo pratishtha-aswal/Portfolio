@@ -78,7 +78,6 @@
   width: min(100%, 760px);
   margin: 0 auto;
   padding: clamp(2.5rem, 6vw, 4.5rem) 0;
-  border-top: 1px solid var(--hairline);
 }
 
 .landing-lead h2 {
