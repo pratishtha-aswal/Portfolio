@@ -5,24 +5,79 @@
 .site {
   height: 100dvh;
   position: relative;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 /* ——— Composition: one column, centred, quiet ——— */
 .threshold {
-  height: 100dvh;
-  display: grid;
-  grid-template-rows: 1fr auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   padding: clamp(2rem, 5vw, 4rem);
 }
 
 .threshold-inner {
   align-self: center;
+  flex: 1;
   max-width: 540px;
   width: 100%;
   margin: 0 auto;
   display: grid;
+  align-content: center;
   gap: clamp(2.25rem, 5vh, 3.5rem);
+}
+
+.landing-lead {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.landing-lead h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.landing-lead-intro {
+  margin-top: 0.6rem;
+  color: var(--ink-soft);
+}
+
+.landing-ways {
+  margin-top: 2rem;
+}
+
+.landing-way {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 1rem 3rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.landing-way h3 {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.landing-way p {
+  max-width: 38rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 720px) {
+  .landing-way {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
 }
 
 /* ——— Identity ——— */

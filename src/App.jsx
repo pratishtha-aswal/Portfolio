@@ -1455,9 +1455,9 @@ export default function App() {
                 </motion.p>
 
                 <p className="statement">
-                  <StatementLine delay={1.65} reduce={reduce}>Design leadership,</StatementLine>
-                  <StatementLine delay={1.78} reduce={reduce}>practiced across teams</StatementLine>
-                  <StatementLine delay={1.91} reduce={reduce}>and outcomes.</StatementLine>
+                  <StatementLine delay={1.65} reduce={reduce}>My work sits where product strategy,</StatementLine>
+                  <StatementLine delay={1.78} reduce={reduce}>craft and team health meet,</StatementLine>
+                  <StatementLine delay={1.91} reduce={reduce}>because they are one job, not three.</StatementLine>
                 </p>
               </section>
 
@@ -1514,6 +1514,29 @@ export default function App() {
                 </form>
               </motion.section>
             </div>
+
+            <section className="landing-lead" aria-labelledby="landing-lead-heading">
+              <h2 id="landing-lead-heading">How I lead</h2>
+              <p className="landing-lead-intro">Four habits define how I lead.</p>
+              <div className="landing-ways">
+                <article className="landing-way">
+                  <h3>I give ambiguity a direction.</h3>
+                  <p>I turn open-ended opportunities into clear points of view, through competitive audits, vision work, and an imaging charter that gives the team a shared answer to “what are we building toward, and what are we not?”</p>
+                </article>
+                <article className="landing-way">
+                  <h3>I keep the quality bar visible.</h3>
+                  <p>I stay hands-on with strategy and prototyping, so my feedback comes from the work itself, not from opinion.</p>
+                </article>
+                <article className="landing-way">
+                  <h3>I build teams through experience, not mandate.</h3>
+                  <p>I would rather co-create than hand off, and I would rather design a moment that helps a team see a pattern than issue a directive about it. I hire carefully, give feedback that is specific and kind, and build the conditions in which designers grow.</p>
+                </article>
+                <article className="landing-way">
+                  <h3>I treat the system as part of the design.</h3>
+                  <p>I work closely with product and engineering, and I fix process friction as readily as design problems, because good design needs a healthy system around it.</p>
+                </article>
+              </div>
+            </section>
 
             <footer className="foot">
               <button className="foot-resume" onClick={goToResume}>Resume</button>
