@@ -1,0 +1,255 @@
+/* ═══════════════════════════════════════════════════════════
+   Case Study — the dark room's editorial scroll
+   ═══════════════════════════════════════════════════════════ */
+
+.case-page {
+  height: 100dvh;
+  overflow-y: auto;
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(var(--space-10), 6vw, var(--space-20)) clamp(var(--space-6), 5vw, var(--space-16));
+  overscroll-behavior: contain;
+}
+
+.case-inner {
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  gap: clamp(var(--space-10), 6vh, var(--space-16));
+}
+
+/* ——— Masthead ——— */
+
+.case-masthead {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.case-logo {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  filter: grayscale(1) brightness(1.4);
+  opacity: 0.85;
+}
+
+.case-name {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+}
+
+.case-meta {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(246, 244, 239, 0.6);
+}
+
+/* ——— Lede ——— */
+
+.case-lede {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.2rem, 2.6vw, 1.5rem);
+  line-height: 1.62;
+  color: var(--paper);
+}
+
+.case-lede-em {
+  color: var(--copper);
+}
+
+/* ——— Sections ——— */
+
+.case-section {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.case-kicker {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(246, 244, 239, 0.55);
+}
+
+.case-body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: rgba(246, 244, 239, 0.82);
+  max-width: 56ch;
+}
+
+.case-body + .case-body {
+  margin-top: var(--space-3);
+}
+
+/* ——— Data rows — concise list language ——— */
+
+.case-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-list li {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: rgba(246, 244, 239, 0.82);
+  padding-left: var(--space-4);
+  position: relative;
+}
+
+.case-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 4px;
+  height: 1px;
+  background: rgba(246, 244, 239, 0.35);
+}
+
+/* ——— Metric pair — quiet numbers for genuine data ——— */
+
+.case-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(246, 244, 239, 0.14);
+}
+
+.case-metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.case-metric-value {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  line-height: 1;
+  color: var(--paper);
+}
+
+.case-metric-label {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  color: rgba(246, 244, 239, 0.6);
+}
+
+/* ——— Figures — full-bleed in column, with restraint ——— */
+
+.case-figure {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-3) 0;
+}
+
+.case-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  display: block;
+}
+
+.case-figure-caption {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: rgba(246, 244, 239, 0.5);
+}
+
+/* ——— Persona pair ——— */
+
+.case-personas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid rgba(246, 244, 239, 0.14);
+}
+
+.case-persona {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.case-persona-name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--paper);
+}
+
+.case-persona-body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: rgba(246, 244, 239, 0.72);
+}
+
+.case-persona-label {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+
+/* ——— Closing ——— */
+
+.case-closing {
+  padding-top: var(--space-2);
+}
+
+.case-closing-kicker {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(246, 244, 239, 0.55);
+}
+
+/* ——— Responsive ——— */
+
+@media (max-width: 640px) {
+  .case-personas {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+}
+
+/* ——— Reduced motion ——— */
+
+@media (prefers-reduced-motion: reduce) {
+  .case-page {
+    transition: none;
+  }
+}

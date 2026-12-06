@@ -1,0 +1,418 @@
+/* ═══════════════════════════════════════════════════════════
+   Threshold — the public face
+   ═══════════════════════════════════════════════════════════ */
+
+.site {
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ——— Composition: one column, centred, quiet ——— */
+.threshold {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: clamp(2rem, 5vw, 4rem);
+}
+
+.threshold-inner {
+  align-self: center;
+  max-width: 540px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  gap: clamp(2.25rem, 5vh, 3.5rem);
+}
+
+/* ——— Identity ——— */
+
+.name-wrap {
+  overflow: hidden; /* line-mask needs a hard clip */
+}
+
+.name {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.9rem, 8vw, 5.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  will-change: transform;
+}
+
+.meta {
+  margin-top: clamp(0.85rem, 2vh, 1.25rem);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ——— Identity-led statement, in the serif's second voice ——— */
+
+.statement {
+  margin-top: clamp(1.4rem, 3.5vh, 2.2rem);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em; /* keeps descenders from clipping */
+  margin-bottom: -0.08em;
+}
+
+.line-mask-inner {
+  display: block;
+  will-change: transform;
+}
+
+/* ——— The gate ——— */
+
+.zone-access {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.gate {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.gate-label {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.gate-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  position: relative;
+}
+
+.gate-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  padding: 0.7rem 0 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  caret-color: var(--copper);
+  outline: none;
+  transition: border-color 0.4s var(--ease-out-soft);
+}
+
+.gate-input::placeholder {
+  color: transparent;
+}
+
+.gate-input:focus {
+  border-bottom-color: rgba(26, 25, 23, 0.45);
+}
+
+/* The copper sentinel — appears only here, only on focus */
+.gate-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--copper);
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity 0.35s var(--ease-out-soft),
+    transform 0.35s var(--ease-out-soft);
+}
+
+.gate-dot--visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gate-enter {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0.7rem 0 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.35s var(--ease-out-soft),
+    transform 0.35s var(--ease-out-soft);
+}
+
+.gate-enter--visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.gate-enter:hover {
+  color: var(--copper);
+}
+
+/* Error — one precise shake, then silence */
+.gate-row--error .gate-input {
+  animation: threshold-shake 0.45s var(--ease-out-soft);
+  border-bottom-color: rgba(196, 87, 46, 0.55);
+}
+
+@keyframes threshold-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+
+.gate-error {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--copper);
+}
+
+/* ——— Provenance ——— */
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* The Resume footer link — quiet, hairline draws beneath on hover */
+.foot-resume {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  cursor: pointer;
+  position: relative;
+  padding-bottom: 3px;
+  transition: color 0.35s var(--ease-out-soft);
+}
+
+.foot-resume::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease-out-soft);
+}
+
+.foot-resume:hover {
+  color: var(--ink);
+}
+
+.foot-resume:hover::after {
+  transform: scaleX(1);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   The deck — lifts from below, one seamless sheet
+   ═══════════════════════════════════════════════════════════ */
+
+.deck {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: var(--ink);
+  color: var(--paper);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: clamp(2rem, 5vw, 4rem);
+  will-change: transform;
+}
+
+.deck-inner {
+  align-self: center;
+  max-width: 620px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  gap: 2.5rem;
+}
+
+.deck-name {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-style: italic;
+  color: rgba(246, 244, 239, 0.65);
+}
+
+.deck-center {
+  display: grid;
+  gap: 2.5rem;
+}
+
+/* ——— Case studies index — the dark room, blank pattern ——— */
+
+.case-index {
+  display: grid;
+  border-top: 1px solid rgba(246, 244, 239, 0.14);
+}
+
+.case-row {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid rgba(246, 244, 239, 0.14);
+  min-height: 72px;
+}
+
+.case-numeral {
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: rgba(246, 244, 239, 0.4);
+  min-width: 2ch;
+}
+
+.case-title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.15;
+  color: rgba(246, 244, 239, 0.9);
+}
+
+.case-title--link {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.15;
+  text-align: left;
+  color: rgba(246, 244, 239, 0.9);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.case-title--link:hover {
+  color: var(--paper);
+}
+
+.case-title--empty {
+  flex: 1;
+  height: 1em;
+  border-bottom: 1px solid rgba(246, 244, 239, 0.12);
+  max-width: 220px;
+}
+
+.case-chevron {
+  margin-left: auto;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: rgba(246, 244, 239, 0.35);
+}
+
+.deck-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  line-height: 1.05;
+}
+
+.deck-return {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(246, 244, 239, 0.65);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.deck-return:hover {
+  color: var(--paper);
+}
+
+.foot--deck {
+  border-top-color: rgba(246, 244, 239, 0.14);
+  color: rgba(246, 244, 239, 0.5);
+}
+
+/* ——— Reduced motion: everything instant, silent ——— */
+@media (prefers-reduced-motion: reduce) {
+  .gate-row--error .gate-input {
+    animation: none;
+  }
+
+  .gate-dot,
+  .gate-enter,
+  .foot-resume,
+  .foot-resume::after {
+    transition: none;
+  }
+}
+/* ——— Case view inside the deck — plain block, case scrolls ——— */
+.deck--case {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+}
+
+.deck--case .hairline {
+  background: rgba(246, 244, 239, 0.14);
+}

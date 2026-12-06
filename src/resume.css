@@ -1,0 +1,296 @@
+/* ═══════════════════════════════════════════════════════════
+   Resume — the private becomes public, in the same voice
+   ═══════════════════════════════════════════════════════════ */
+
+.resume-page {
+  height: 100dvh;
+  overflow-y: auto;
+  background: var(--paper);
+  color: var(--ink);
+  padding: clamp(var(--space-10), 6vw, var(--space-20)) clamp(var(--space-6), 5vw, var(--space-16));
+  overscroll-behavior: contain;
+}
+
+.resume-inner {
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  gap: clamp(var(--space-10), 6vh, var(--space-16));
+}
+
+/* ——— Header ——— */
+
+.resume-header {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.resume-name {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.resume-title {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ——— Summary — the opening paragraph ——— */
+
+.resume-summary {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+.resume-summary-line {
+  display: block;
+}
+
+/* ——— Section kicker ——— */
+
+.resume-kicker {
+  margin: 0 0 var(--space-5);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ——— Selected metrics — three quiet numbers ——— */
+
+.resume-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--hairline);
+}
+
+.resume-metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.resume-metric-value {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.resume-metric-label {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.resume-metric-context {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+/* ——— Experience — hairline rows ——— */
+
+.resume-rows {
+  display: grid;
+}
+
+.resume-row {
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--hairline);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.resume-rows .resume-row:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* Dateline: role left, period right */
+.resume-row-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.resume-row-role {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.resume-row-period {
+  margin-left: auto;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+/* Company on its own quiet line */
+.resume-row-company {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.resume-row-note {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 52ch;
+}
+
+/* ——— Formation ——— */
+
+.resume-section--formation {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-1);
+}
+
+.resume-formation {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.resume-formation-degree {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  color: var(--ink);
+}
+
+.resume-formation-school {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+/* ——— Footer — Return left, LinkedIn right ——— */
+
+.resume-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--hairline);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.resume-foot-right {
+  display: flex;
+  align-items: center;
+}
+
+/* LinkedIn link — quiet, hairline draws beneath on hover */
+.resume-link {
+  color: var(--ink-soft);
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 3px;
+  transition: color 0.35s var(--ease-out-soft);
+}
+
+.resume-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease-out-soft);
+}
+
+.resume-link:hover {
+  color: var(--ink);
+}
+
+.resume-link:hover::after {
+  transform: scaleX(1);
+}
+
+.resume-return {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 0.35s var(--ease-out-soft);
+}
+
+.resume-return:hover {
+  color: var(--ink);
+}
+
+/* ——— Responsive ——— */
+
+@media (max-width: 640px) {
+  .resume-metrics {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .resume-row-period {
+    margin-left: 0;
+  }
+
+  .resume-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+}
+
+/* ——— Reduced motion ——— */
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-link,
+  .resume-link::after,
+  .resume-return {
+    transition: none;
+  }
+}
