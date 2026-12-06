@@ -1676,6 +1676,7 @@
 
 .expressive-page .expressive-flow li.is-gap {
   border-color: var(--copper);
+  border-width: 2px;
   background: #f4e9e3;
 }
 
