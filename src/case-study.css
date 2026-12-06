@@ -2218,6 +2218,7 @@
 }
 
 .native-page .native-band--one .native-speed article {
+  align-content: start;
   align-items: start;
   gap: 2px;
   padding: 0;
