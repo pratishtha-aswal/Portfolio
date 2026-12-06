@@ -415,7 +415,6 @@
   display: grid;
   gap: var(--space-5);
   padding-top: var(--space-12);
-  border-top: 1px solid rgba(246, 244, 239, .14);
 }
 
 .crop-section h2 {
@@ -1743,7 +1742,6 @@
 }
 
 .crop-page .crop-meta span,
-.crop-page .crop-section,
 .crop-page .crop-notes blockquote,
 .crop-page .crop-insight,
 .crop-page .crop-design,
