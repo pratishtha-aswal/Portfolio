@@ -318,7 +318,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  margin-top: var(--space-7);
+  margin-top: var(--space-6);
   font-family: var(--font-sans);
   font-size: .68rem;
   color: rgba(246, 244, 239, .58);
