@@ -1764,9 +1764,12 @@
 }
 
 .crop-page .crop-notes blockquote {
+  display: flex;
+  align-items: center;
+  min-height: 7rem;
   border-color: var(--copper);
   background: var(--copper);
-  color: var(--ink);
+  color: #fff;
 }
 
 .crop-page .crop-design-preview {
