@@ -978,7 +978,6 @@ const NativeImageEditorCase = ({ onBack }) => {
             <article><strong>4×</strong><span>faster background removal</span></article>
             <article><strong>2×</strong><span>faster export</span></article>
           </div>
-          <p className="native-footnote">Stable from day one: 99.8% crash-free users, and most edits finish in about a second.</p>
         </motion.section>
 
         <motion.section className="native-section" {...reveal(0.5)}>
