@@ -2215,7 +2215,7 @@
 
 .native-page .native-band--one .native-speed {
   gap: var(--space-3);
-  margin: 0;
+  margin: var(--space-1) 0 0;
 }
 
 .native-page .native-band--one .native-speed article {
