@@ -742,6 +742,7 @@ const CropV2Case = ({ onBack }) => {
 
         <motion.section className="crop-section crop-closing" {...reveal(0.9)}>
           <p className="crop-kicker">Key takeaways</p>
+          <h2>What I'm taking with me</h2>
           <div className="crop-takeaways">
             {takeaways.map(([title, text]) => (
               <article key={title}>
