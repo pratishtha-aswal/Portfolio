@@ -2203,6 +2203,7 @@
 .native-page .native-band--one {
   gap: var(--space-3);
   padding: var(--space-6);
+  padding-bottom: var(--space-8);
   padding-top: var(--space-8);
 }
 
