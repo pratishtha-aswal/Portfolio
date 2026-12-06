@@ -1132,10 +1132,6 @@ const ExpressiveTextCase = ({ onBack }) => {
             <span>Strategy in one line</span>
             People can edit text. Show them what it can become.
           </blockquote>
-          <p className="expressive-body expressive-muted">
-            North star: help people who aren’t experts get professional-quality results without
-            having to learn professional tools.
-          </p>
         </motion.section>
 
         <motion.section className="expressive-section" {...reveal(0.3)}>
