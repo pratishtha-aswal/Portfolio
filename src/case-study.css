@@ -1669,8 +1669,9 @@
 }
 
 .expressive-page .expressive-intents li {
-  border-color: var(--hairline);
-  background: #fff;
+  border-color: var(--copper);
+  background: var(--copper);
+  color: #fff;
 }
 
 .expressive-page .expressive-flow li.is-gap {
