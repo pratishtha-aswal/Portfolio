@@ -1056,10 +1056,6 @@ const NativeImageEditorCase = ({ onBack }) => {
 /* ─── Expressive Text case study ────────────────────────────── */
 const ExpressiveTextCase = ({ onBack }) => {
   const reduce = useReducedMotion()
-  const [text, setText] = useState('Santorini')
-  const [recipe, setRecipe] = useState('editorial')
-  const [size, setSize] = useState(100)
-  const [opacity, setOpacity] = useState(100)
 
   const reveal = (delay) => ({
     initial: { opacity: 0, y: 14 },
@@ -1067,13 +1063,6 @@ const ExpressiveTextCase = ({ onBack }) => {
     transition: { duration: reduce ? 0 : 0.7, ease: EASE, delay: reduce ? 0 : delay },
   })
 
-  const compositionText = text.trim().toUpperCase() || ' '
-  const fontSize = (max, width, factor) => Math.max(10, Math.min(max, width / (compositionText.length * factor))) * size / 100
-  const recipeDetails = {
-    editorial: ['Image-aware', 'Finds the open sky and places the text there, guided by the composition.'],
-    behind: ['AI-assisted', 'Segmentation and depth put the text behind the subject, so the photo stays in front.'],
-    ground: ['Image-aware and AI-assisted', 'Detects the water surface and anchors the text to it in perspective.'],
-  }
   const intents = [
     {
       title: 'Product and commercial',
@@ -1120,116 +1109,14 @@ const ExpressiveTextCase = ({ onBack }) => {
             <p className="expressive-kicker">Adobe Express · Imaging · 2026</p>
             <h1>Expressive text: what a caption can become</h1>
             <p className="expressive-lede">
-              People can edit text on a photo. They can’t see what it could become.
-              This strategy turns a photo and a short message into a designed composition
-              — and shapes the roadmap to make it real.
+              People can add text to a photo, but shaping it into a polished composition takes
+              design judgment. This strategy explores how recipes can make those decisions easier
+              and shapes the roadmap to bring the idea to life.
             </p>
             <div className="expressive-meta">
               <span><b>Role</b> Design manager, Imaging</span>
               <span><b>Focus</b> Strategy and early exploration</span>
               <span><b>Next</b> Full feature deep dive with the design team</span>
-            </div>
-          </div>
-
-          <div className="expressive-demo">
-            <div className="expressive-stage">
-              <svg viewBox="0 0 400 300" role="img" aria-label="Interactive text recipes over a coastal scene with a domed building">
-                <defs>
-                  <linearGradient id="expressive-sky" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="#7DB6DA" />
-                    <stop offset="1" stopColor="#D4E9F4" />
-                  </linearGradient>
-                  <linearGradient id="expressive-sea" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="#3A78AC" />
-                    <stop offset="1" stopColor="#1B4A78" />
-                  </linearGradient>
-                </defs>
-                <rect width="400" height="150" fill="url(#expressive-sky)" />
-                <rect y="150" width="400" height="150" fill="url(#expressive-sea)" />
-                <path d="M0 150 H400" stroke="#E8F3F9" strokeOpacity=".6" />
-                {recipe === 'behind' && (
-                  <text
-                    x="200"
-                    y="220"
-                    textAnchor="middle"
-                    fontFamily="Georgia, serif"
-                    fontWeight="900"
-                    fontSize={fontSize(108, 372, .78)}
-                    fill="#fff"
-                    opacity={opacity / 100}
-                  >{compositionText}</text>
-                )}
-                <g aria-hidden="true">
-                  <rect x="30" y="200" width="165" height="100" fill="#F7F9FB" />
-                  <rect x="195" y="232" width="34" height="68" fill="#EDF1F5" />
-                  <path d="M65 200 A50 50 0 0 1 165 200 Z" fill="#2B5DB8" />
-                  <rect x="110" y="138" width="10" height="14" fill="#F7F9FB" />
-                  <rect x="52" y="226" width="14" height="22" rx="7" fill="#3C4A63" fillOpacity=".55" />
-                  <rect x="92" y="226" width="14" height="22" rx="7" fill="#3C4A63" fillOpacity=".55" />
-                  <rect x="132" y="226" width="14" height="22" rx="7" fill="#3C4A63" fillOpacity=".55" />
-                </g>
-                {recipe === 'editorial' && (
-                  <g fill="#14233A" opacity={opacity / 100}>
-                    <text
-                      x="24"
-                      y="84"
-                      fontFamily="Georgia, serif"
-                      fontWeight="700"
-                      fontSize={fontSize(56, 340, .8)}
-                      letterSpacing="1.5"
-                    >{compositionText}</text>
-                    <rect x="24" y="98" width="56" height="2.5" />
-                  </g>
-                )}
-                {recipe === 'ground' && (
-                  <text
-                    x="305"
-                    y="268"
-                    textAnchor="middle"
-                    transform="translate(305 268) scale(1 .42) skewX(-28) translate(-305 -268)"
-                    fontFamily="Georgia, serif"
-                    fontWeight="700"
-                    fontSize={fontSize(40, 170, .8)}
-                    letterSpacing="1"
-                    fill="#fff"
-                    opacity={(opacity / 100) * .8}
-                  >{compositionText}</text>
-                )}
-              </svg>
-            </div>
-            <div className="expressive-controls">
-              <label className="expressive-text-input">
-                <span>Your text</span>
-                <input
-                  type="text"
-                  value={text}
-                  maxLength={14}
-                  autoComplete="off"
-                  spellCheck="false"
-                  onChange={(event) => setText(event.target.value)}
-                />
-              </label>
-              <div className="expressive-recipes" role="group" aria-label="Composition recipe">
-                {[
-                  ['editorial', 'Editorial'],
-                  ['behind', 'Behind subject'],
-                  ['ground', 'Ground'],
-                ].map(([key, label]) => (
-                  <button
-                    type="button"
-                    key={key}
-                    aria-pressed={recipe === key}
-                    onClick={() => setRecipe(key)}
-                  >{label}</button>
-                ))}
-              </div>
-              <div className="expressive-sliders">
-                <label>Size <span>{size}%</span><input type="range" min="60" max="130" value={size} onChange={(event) => setSize(Number(event.target.value))} /></label>
-                <label>Opacity <span>{opacity}%</span><input type="range" min="30" max="100" value={opacity} onChange={(event) => setOpacity(Number(event.target.value))} /></label>
-              </div>
-              <p className="expressive-readout" aria-live="polite">
-                <b>{recipeDetails[recipe][0]}.</b> {recipeDetails[recipe][1]}
-              </p>
             </div>
           </div>
         </motion.header>
