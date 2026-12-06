@@ -14,18 +14,57 @@
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding: clamp(2rem, 5vw, 4rem);
+  padding: clamp(4rem, 9vh, 7rem) clamp(2rem, 5vw, 4rem) 2rem;
 }
 
 .threshold-inner {
   align-self: center;
-  flex: 1;
+  position: relative;
+  flex: 1 0 auto;
+  min-height: 100dvh;
   max-width: 540px;
   width: 100%;
   margin: 0 auto;
   display: grid;
   align-content: center;
   gap: clamp(2.25rem, 5vh, 3.5rem);
+}
+
+.scroll-cue {
+  position: fixed;
+  z-index: 5;
+  left: 50%;
+  bottom: clamp(1.1rem, 3vh, 1.8rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.scroll-cue--hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.scroll-cue-arrow {
+  font-size: 1rem;
+  line-height: 1;
+  animation: scroll-cue-nudge 1.8s ease-in-out infinite;
+}
+
+@keyframes scroll-cue-nudge {
+  0%, 100% { transform: translateY(0); opacity: 0.65; }
+  50% { transform: translateY(4px); opacity: 1; }
 }
 
 .landing-lead {
@@ -77,6 +116,12 @@
   .landing-way {
     grid-template-columns: 1fr;
     gap: 0.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue-arrow {
+    animation: none;
   }
 }
 

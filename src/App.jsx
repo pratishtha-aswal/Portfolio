@@ -1395,9 +1395,11 @@ export default function App() {
   const [view, setView] = useState('home')
   const [entered, setEntered] = useState(false)
   const [openCase, setOpenCase] = useState(null) // null = index
+  const [hasScrolled, setHasScrolled] = useState(false)
   const [focus, setFocus] = useState(false)
   const [error, setError] = useState(false)
   const [value, setValue] = useState('')
+  const siteRef = useRef(null)
   const inputRef = useRef(null)
 
   const handleSubmit = (e) => {
@@ -1414,16 +1416,22 @@ export default function App() {
 
   const goToResume = () => {
     setView('resume')
-    window.scrollTo(0, 0)
+    siteRef.current?.scrollTo(0, 0)
+    setHasScrolled(false)
   }
 
   const goHome = () => {
     setView('home')
-    window.scrollTo(0, 0)
+    siteRef.current?.scrollTo(0, 0)
+    setHasScrolled(false)
   }
 
   return (
-    <div className="site">
+    <div
+      className="site"
+      ref={siteRef}
+      onScroll={(event) => setHasScrolled(event.currentTarget.scrollTop > 24)}
+    >
       {view === 'resume' ? (
         <ResumePage onReturn={goHome} />
       ) : (
@@ -1515,7 +1523,7 @@ export default function App() {
               </motion.section>
             </div>
 
-            <section className="landing-lead" aria-labelledby="landing-lead-heading">
+            <section id="landing-lead" className="landing-lead" aria-labelledby="landing-lead-heading">
               <h2 id="landing-lead-heading">How I lead</h2>
               <p className="landing-lead-intro">Four habits define how I lead.</p>
               <div className="landing-ways">
@@ -1543,6 +1551,18 @@ export default function App() {
               <span>© 2026</span>
             </footer>
           </div>
+
+          {view === 'home' && (
+            <a
+              className={`scroll-cue${hasScrolled || entered ? ' scroll-cue--hidden' : ''}`}
+              href="#landing-lead"
+              aria-hidden={hasScrolled || entered}
+              tabIndex={hasScrolled || entered ? -1 : 0}
+            >
+              <span>Scroll</span>
+              <span className="scroll-cue-arrow" aria-hidden="true">↓</span>
+            </a>
+          )}
 
           {/* ——— The deck — lifts from the paper, one seamless sheet ——— */}
           <motion.main
