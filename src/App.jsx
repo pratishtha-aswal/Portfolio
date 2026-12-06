@@ -906,6 +906,38 @@ const NativeImageEditorCase = ({ onBack }) => {
             <span>North star</span>
             Help people who aren’t experts get professional-quality results without having to learn professional tools.
           </blockquote>
+          <div className="native-decisions">
+            <article>
+              <h3>Know who it’s for</h3>
+              <p>
+                Our segment isn’t creative professionals. They’re people who want their photos to look
+                good and don’t want to learn a toolbox to get there. Every decision was checked against
+                that person.
+              </p>
+            </article>
+            <article>
+              <h3>Outcomes over tools</h3>
+              <p>
+                The editor is built around what someone wants to end up with, not the tools that get them
+                there. The everyday tools sit in one row, and the prompt bar later led with ready-made
+                outcomes such as “Make it golden hour.”
+              </p>
+            </article>
+            <article>
+              <h3>Route intent to the right door</h3>
+              <p>
+                Someone who opens Express to fix one photo shouldn’t have to wade through an editor built
+                for whole designs. Landing them in a focused editor was the first job.
+              </p>
+            </article>
+            <article>
+              <h3>A finished job is the first taste of Express</h3>
+              <p>
+                Success meant a completed edit: a good-looking photo, exported. We chose export rate as
+                the measure because finishing one job well is the best flavour of what Express can do.
+              </p>
+            </article>
+          </div>
           <p className="native-body">
             I shaped the strategy and sequencing with product, and protected the focus. The design
             team brought the editor to native, closed gaps found in every build, and designed and
