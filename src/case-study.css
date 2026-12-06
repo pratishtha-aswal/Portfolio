@@ -725,11 +725,11 @@
 }
 
 .native-case-inner {
-  max-width: 900px;
+  max-width: 860px;
   width: 100%;
   margin: 0 auto;
   display: grid;
-  gap: clamp(var(--space-12), 10vh, var(--space-20));
+  gap: var(--space-12);
 }
 
 .native-hero {
@@ -740,10 +740,10 @@
 }
 
 .native-hero h1 {
-  max-width: 13ch;
+  max-width: 12ch;
   margin: var(--space-4) 0 var(--space-6);
   font-family: var(--font-serif);
-  font-size: clamp(2.8rem, 7vw, 5.2rem);
+  font-size: clamp(2.8rem, 7vw, 5.4rem);
   font-weight: 400;
   line-height: .98;
   letter-spacing: -.025em;
@@ -981,22 +981,21 @@
   margin: var(--space-4) 0 0;
   text-align: center;
   font-family: var(--font-sans);
-  font-size: .7rem;
+  font-size: .72rem;
   color: rgba(246, 244, 239, .48);
 }
 
 .native-section {
   display: grid;
   gap: var(--space-5);
-  padding-top: var(--space-8);
-  border-top: 1px solid rgba(246, 244, 239, .14);
+  padding-top: var(--space-12);
 }
 
 .native-section h2 {
-  max-width: 20ch;
+  max-width: 18ch;
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(2rem, 3vw, 2.5rem);
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: -.02em;
@@ -1270,11 +1269,11 @@
 }
 
 .expressive-inner {
-  max-width: 940px;
+  max-width: 860px;
   width: 100%;
   margin: 0 auto;
   display: grid;
-  gap: clamp(var(--space-12), 10vh, var(--space-20));
+  gap: var(--space-12);
 }
 
 .expressive-hero {
@@ -1288,7 +1287,7 @@
   max-width: 12ch;
   margin: var(--space-4) 0 var(--space-6);
   font-family: var(--font-serif);
-  font-size: clamp(2.7rem, 6.5vw, 5rem);
+  font-size: clamp(2.8rem, 7vw, 5.4rem);
   font-weight: 400;
   line-height: .98;
   letter-spacing: -.025em;
@@ -1332,7 +1331,7 @@
   border-radius: 999px;
   padding: .45rem .72rem;
   font-family: var(--font-sans);
-  font-size: .66rem;
+  font-size: .68rem;
   color: rgba(246, 244, 239, .62);
 }
 
@@ -1461,15 +1460,14 @@
 .expressive-section {
   display: grid;
   gap: var(--space-5);
-  padding-top: var(--space-8);
-  border-top: 1px solid rgba(246, 244, 239, .14);
+  padding-top: var(--space-12);
 }
 
 .expressive-section h2 {
-  max-width: 22ch;
+  max-width: 18ch;
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(2rem, 3vw, 2.5rem);
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: -.02em;
@@ -1819,7 +1817,6 @@
   color: var(--ink-soft);
 }
 
-.native-page .native-section,
 .native-page .native-meta span,
 .native-page .native-phases article,
 .native-page .native-decisions article,
@@ -1859,7 +1856,7 @@
 }
 
 .native-page .native-band--two {
-  background: #f0eef8;
+  background: #eeece6;
 }
 
 .native-page .native-lift-track {
@@ -1935,7 +1932,6 @@
   color: var(--ink);
 }
 
-.expressive-page .expressive-section,
 .expressive-page .expressive-readout,
 .expressive-page .expressive-decisions,
 .expressive-page .expressive-decisions article,
@@ -2008,4 +2004,100 @@
 .crop-page .crop-metrics p,
 .crop-page .crop-timeline li {
   font-size: 1rem;
+}
+
+.native-page .native-section h2,
+.expressive-page .expressive-section h2 {
+  font-size: clamp(2rem, 3vw, 2.5rem);
+}
+
+.native-page h3,
+.expressive-page h3,
+.native-page .native-timeline b,
+.expressive-page .expressive-flow b,
+.expressive-page .expressive-ladder-grid article > span {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.native-page .native-phases article > span {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.native-page .native-lede,
+.native-page .native-body,
+.native-page .native-quote,
+.native-page .native-phases p,
+.native-page .native-decisions p,
+.native-page .native-learnings p,
+.native-page .native-speed span,
+.native-page .native-results p,
+.native-page .native-lift,
+.native-page .native-timeline li,
+.expressive-page .expressive-lede,
+.expressive-page .expressive-body,
+.expressive-page .expressive-quote,
+.expressive-page .expressive-card-grid p,
+.expressive-page .expressive-intents p,
+.expressive-page .expressive-ladder-grid p,
+.expressive-page .expressive-roadmap-grid p,
+.expressive-page .expressive-flow span,
+.expressive-page .expressive-decisions,
+.expressive-page .expressive-open,
+.expressive-page .expressive-takeaways p {
+  font-size: 1rem;
+}
+
+.native-page .native-lede,
+.native-page .native-quote,
+.expressive-page .expressive-lede,
+.expressive-page .expressive-quote,
+.expressive-page .expressive-takeaways p {
+  font-family: var(--font-sans);
+}
+
+.native-page .native-quote,
+.expressive-page .expressive-quote {
+  border-left: 0;
+  background: var(--copper);
+  color: #fff;
+}
+
+.native-page .native-quote > span,
+.expressive-page .expressive-quote span {
+  color: #fff;
+}
+
+.native-page .native-phases p,
+.native-page .native-decisions p,
+.native-page .native-learnings p,
+.native-page .native-speed span,
+.native-page .native-results p,
+.native-page .native-lift,
+.native-page .native-timeline li,
+.expressive-page .expressive-card-grid p,
+.expressive-page .expressive-intents p,
+.expressive-page .expressive-ladder-grid p,
+.expressive-page .expressive-roadmap-grid p,
+.expressive-page .expressive-flow span,
+.expressive-page .expressive-decisions span,
+.expressive-page .expressive-open,
+.expressive-page .expressive-takeaways p,
+.expressive-page .expressive-muted {
+  color: var(--ink-soft);
+}
+
+.expressive-page .expressive-decisions b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.expressive-page .expressive-intents .expressive-intent {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 600;
 }
