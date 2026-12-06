@@ -557,19 +557,6 @@ const CropV2Case = ({ onBack }) => {
         </motion.header>
 
         <motion.section className="crop-section" {...reveal(0.2)}>
-          <p className="crop-kicker">Direction</p>
-          <h2>Who led it, and what the team delivered</h2>
-          <p className="crop-body">
-            I led Crop V2 as design manager. The design team owned the execution:
-            interaction details, edge cases, and the desktop and mobile designs that went to build.
-          </p>
-          <blockquote className="crop-quote">
-            <span>North star</span>
-            Help people who aren’t experts get professional-quality results without having to learn professional tools.
-          </blockquote>
-        </motion.section>
-
-        <motion.section className="crop-section" {...reveal(0.3)}>
           <p className="crop-kicker">The problem</p>
           <h2>Crop was broken. The bug report disagreed.</h2>
           <p className="crop-body">
@@ -582,6 +569,33 @@ const CropV2Case = ({ onBack }) => {
             <blockquote>“I want to see it fully — what it's going to look like as a viewer.”</blockquote>
             <blockquote>“Two separate frames create confusion about which frame to interact with.”</blockquote>
           </div>
+        </motion.section>
+
+        <motion.section className="crop-section" {...reveal(0.3)}>
+          <h2>What all that feedback added up to</h2>
+          <p className="crop-body">
+            <strong>The wrong mental model</strong><br />
+            People arrived with photo-editing expectations. The editor treated crop as a layout
+            operation, so it felt unpredictable.
+          </p>
+          <p className="crop-body">
+            <strong>Hard to find</strong><br />
+            No visible label, and some people had to pick a format size before they could crop at all.
+          </p>
+          <p className="crop-body">
+            <strong>Too many frames</strong><br />
+            The image and crop frames moved independently, so nobody could tell what a drag would move.
+            Edges didn't respond, only corners did.
+          </p>
+          <p className="crop-body">
+            <strong>Lost handles on mobile</strong><br />
+            When an image hung off the canvas, its handles went off-screen with it, and the rotate icon
+            got hidden.
+          </p>
+          <p className="crop-body">
+            <strong>Noise and jumps</strong><br />
+            Unexpected zooms, images shifting on the first drag, and a crowded canvas during a precise edit.
+          </p>
         </motion.section>
 
         <motion.section className="crop-section crop-insight" {...reveal(0.4)}>
