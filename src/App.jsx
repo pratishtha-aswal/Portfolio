@@ -32,10 +32,10 @@ const StatementLine = ({ children, delay, reduce }) => (
 
 /* ─── Case studies — the dark room behind the gate ───────────── */
 const CASE_STUDIES = [
-  { id: 1, title: 'Uprio', slug: 'uprio' },
-  { id: 2, title: 'Crop V2', slug: 'crop-v2' },
-  { id: 3, title: 'Native Image Editor', slug: 'native-image-editor' },
-  { id: 4, title: 'Expressive Text', slug: 'expressive-text' },
+  { id: 1, title: 'Crop V2', slug: 'crop-v2' },
+  { id: 2, title: 'Native Image Editor', slug: 'native-image-editor' },
+  { id: 3, title: 'Expressive Text', slug: 'expressive-text' },
+  { id: 4, title: 'Uprio', slug: 'uprio' },
 ]
 
 /* ─── Uprio — distilled from CaseStudy- Uprio/Content/Text.md ── */
