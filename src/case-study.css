@@ -1763,6 +1763,12 @@
   background: #fff;
 }
 
+.crop-page .crop-notes blockquote {
+  border-color: var(--copper);
+  background: var(--copper);
+  color: var(--ink);
+}
+
 .crop-page .crop-design-preview {
   background: #ebe8e2;
 }
