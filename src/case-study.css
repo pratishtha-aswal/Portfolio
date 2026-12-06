@@ -309,7 +309,6 @@
 }
 
 .crop-lede {
-  font-family: var(--font-serif);
   font-size: clamp(1.05rem, 2vw, 1.32rem);
   line-height: 1.58;
   color: var(--paper);
