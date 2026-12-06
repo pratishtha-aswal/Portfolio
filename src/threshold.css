@@ -3,6 +3,9 @@
    ═══════════════════════════════════════════════════════════ */
 
 .site {
+  --threshold-top-padding: clamp(4rem, 9vh, 7rem);
+  --scroll-cue-bottom: clamp(1.1rem, 3vh, 1.8rem);
+  --scroll-cue-height: 2rem;
   height: 100dvh;
   position: relative;
   overflow-x: hidden;
@@ -14,7 +17,7 @@
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding: clamp(4rem, 9vh, 7rem) clamp(2rem, 5vw, 4rem) 2rem;
+  padding: var(--threshold-top-padding) clamp(2rem, 5vw, 4rem) 2rem;
 }
 
 .threshold-inner {
@@ -22,6 +25,10 @@
   position: relative;
   flex: 1 0 auto;
   min-height: 100dvh;
+  padding-bottom: calc(
+    var(--threshold-top-padding) + var(--threshold-top-padding) +
+    var(--scroll-cue-bottom) + var(--scroll-cue-height)
+  );
   max-width: 540px;
   width: 100%;
   margin: 0 auto;
@@ -34,7 +41,7 @@
   position: fixed;
   z-index: 5;
   left: 50%;
-  bottom: clamp(1.1rem, 3vh, 1.8rem);
+  bottom: var(--scroll-cue-bottom);
   display: flex;
   flex-direction: column;
   align-items: center;
