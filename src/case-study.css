@@ -1799,6 +1799,10 @@
   padding: var(--space-6);
 }
 
+.expressive-page .expressive-quote {
+  padding: var(--space-6);
+}
+
 .native-page .native-quote > span,
 .expressive-page .expressive-quote span {
   color: #fff;
