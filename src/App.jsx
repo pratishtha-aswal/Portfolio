@@ -1459,7 +1459,7 @@ export default function App() {
                   animate={{ opacity: 1 }}
                   transition={{ duration: reduce ? 0 : 0.6, ease: 'linear', delay: reduce ? 0 : 1.45 }}
                 >
-                  Product Design Manager — Adobe
+                  I’m a Design Manager at Adobe. I lead the design team behind image editing in Adobe Express
                 </motion.p>
 
                 <p className="statement">
@@ -1475,8 +1475,6 @@ export default function App() {
                 animate={{ opacity: 1 }}
                 transition={{ duration: reduce ? 0 : 0.8, ease: 'linear', delay: reduce ? 0 : 2.05 }}
               >
-                <div className="hairline" />
-
                 <form className="gate" onSubmit={handleSubmit} noValidate>
                   <label className="gate-label" htmlFor="deck-password">Password</label>
 
